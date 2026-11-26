@@ -1,0 +1,12 @@
+Introduction to PHP
+Lab 5, Project 1
+
+Here are your instructions:
+
+Convert the receipt project from lesson 3 to use a function called
+select_beverage($dinner)
+
+The entree chosen through your HTML form should be passed into the $dinner parameter, and the result should be returned to your program to be processed with the rest of the receipt.
+
+When finished, hand in both your HTML and PHP files.
+

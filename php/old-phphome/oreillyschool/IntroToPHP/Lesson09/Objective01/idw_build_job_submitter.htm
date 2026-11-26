@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+   <title>BuildSystem Launcher</title>
+   <style type="text/css">
+      .style2
+      {
+         width: 663px;
+      }
+      #Select1
+      {
+         width: 504px;
+         height: 20px;
+      }
+      #TextArea1
+      {
+         height: 117px;
+         width: 504px;
+      }
+      .style3
+      {
+         width: 149px;
+         text-align: center;
+      }
+      #build_script_description
+      {
+         height: 77px;
+         width: 504px;
+      }
+      #Select2
+      {
+         height: 30px;
+         width: 504px;
+      }
+      #vss_database_select
+      {
+         width: 504px;
+      }
+      #Text1
+      {
+         width: 504px;
+      }
+      #version_label_text
+      {
+         width: 240px;
+      }
+      #launch_button
+      {
+         text-align: center;
+      }
+      #toolset_selection
+      {
+         width: 240px;
+      }
+   </style>
+</head>
+<body style="font-family: Arial, Helvetica, sans-serif">
+   <form action="submit_python_build_script.php" method="post">
+   <table style="width: 78%;">
+      <tr>
+         <td class="style2">
+            Script:
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            <select id="script_name" name="script_name" style="font-family: 'Courier New', Courier, monospace;
+               width: 504px;">
+               <option value="IDWorks_v4">IDWorks_v4</option>
+               <option value="!IDWorks2XCard">!IDWorks2XCard></option>
+               <option value="!OneCard_ICap.py">!OneCard_ICap.py></option>
+               <option value="!OneCard_Icap_Sign.py">!OneCard_Icap_Sign.py></option>
+               <option value="!OneCard_PSCOTS_XCard">!OneCard_PSCOTS_XCard></option>
+               <option value="!OneCard_Xcard.py">!OneCard_Xcard.py></option>
+               <option value="AddOn_SmartCardDesignerTool_65.py">AddOn_SmartCardDesignerTool_65.py></option>
+               <option value="AdvocateSameDayRegistration.PY">AdvocateSameDayRegistration.PY></option>
+               <option value="BuildBiosMetronServerSide.py">BuildBiosMetronServerSide.py></option>
+               <option value="CapturePlugIn_PhotoPointe_71.py">CapturePlugIn_PhotoPointe_71.py></option>
+               <option value="CapturePlugIn_SignaturePointe_65.py">CapturePlugIn_SignaturePointe_65.py></option>
+               <option value="CapturePlugIn_TruPhoto_71.py">CapturePlugIn_TruPhoto_71.py></option>
+               <option value="CapturePlugIn_TruPhoto_DSLR.py">CapturePlugIn_TruPhoto_DSLR.py></option>
+               <option value="CapturePlugIn_TruSignature_65.py">CapturePlugIn_TruSignature_65.py></option>
+               <option value="CapturePlugIn_Twain2_65.py">CapturePlugIn_Twain2_65.py></option>
+               <option value="DatacardEnroll.py">DatacardEnroll.py></option>
+               <option value="IDCentre_FullCD_60.py">IDCentre_FullCD_60.py></option>
+               <option value="IDCentre_FullCD_65.py">IDCentre_FullCD_65.py></option>
+               <option value="IDCentre_SDK_65.py">IDCentre_SDK_65.py></option>
+               <option value="IDCentre_VisitorPointe_65.py">IDCentre_VisitorPointe_65.py></option>
+               <option value="IDWorks_FullCD_60.py">IDWorks_FullCD_60.py></option>
+               <option value="IDWorks_FullCD_65.py">IDWorks_FullCD_65.py></option>
+               <option value="IDWorks_SDK_60.py">IDWorks_SDK_60.py></option>
+               <option value="IDWorks_SDK_65.py">IDWorks_SDK_65.py></option>
+               <option value="IDWorks_VisitorManager_65.py">IDWorks_VisitorManager_65.py></option>
+               <option value="MongoliaSecuraClient.py">MongoliaSecuraClient.py></option>
+               <option value="PivSecuraClient.py">PivSecuraClient.py></option>
+               <option value="Polaroid_IDCardMaker_FullCD_60.py">Polaroid_IDCardMaker_FullCD_60.py></option>
+               <option value="Polaroid_IDCardMaker_FullCD_65.py">Polaroid_IDCardMaker_FullCD_65.py></option>
+               <option value="Polaroid_ImageCapture_71.PY">Polaroid_ImageCapture_71.PY></option>
+               <option value="Polaroid_ImageCapture_DSLR.py">Polaroid_ImageCapture_DSLR.py></option>
+               <option value="Polaroid_SignatureCapture_65.py">Polaroid_SignatureCapture_65.py></option>
+               <option value="PrinterPlugIn_R4.py">PrinterPlugIn_R4.py></option>
+               <option value="PrinterPlugIn_RP90PlusE_51.py">PrinterPlugIn_RP90PlusE_51.py></option>
+               <option value="PrinterPlugIn_Xps.py">PrinterPlugIn_Xps.py></option>
+               <option value="SecuraClient.py">SecuraClient.py></option>
+               <option value="Special_Skin42_IDWStandard_65.py">Special_Skin42_IDWStandard_65.py></option>
+               <option value="Special_Skin42_Servers_65.py">Special_Skin42_Servers_65.py></option>
+               <option value="Util_CheckedOutFiles.py">Util_CheckedOutFiles.py></option>
+               <option value="Util_UtilityApps.py">Util_UtilityApps.py></option>
+            </select>
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            Description:
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            <textarea id="build_script_description" name="build_script_description" style="font-family: 'Courier New', Courier, monospace"
+               rows="1" cols="1" readonly="readonly">todo: retreive script description from existing MS Access .MDB file. Use PHP to populate this field based on script_name above.</textarea>
+         </td>
+         <td class="style3">
+            &nbsp; &nbsp;
+            <input id="launch_button" name="launch_button" type="submit" value="launch build script" />
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            VSS Database:
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            <select id="vss_database_select" name="vss_database_select" style="font-family: 'Courier New', Courier, monospace">
+               <option value="IDWorksTrunk">IDWorksTrunk</option>
+               <option value="IDWorks_v6">IDWorks_v6</option>
+               <option value="IDWorks_v5">IDWorks_v5</option>
+               <option value="IDWorks_v4">IDWorks_v4</option>
+               <option value="IDWorksOEM">IDWorksOEM</option>
+               <option value="OneCard">OneCard</option>
+               <option value="PSCOTS_XCard">PSCOTS_XCard</option>
+               <option value="SecuraClient">SecuraClient</option>
+               <option value="XCard">XCard</option>
+            </select>
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            Version Label:
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            <input id="version_label_text" name="version_label_text" style="font-family: 'Courier New', Courier, monospace"
+               type="text" value="tip" />
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            Build machine working folder:
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            <input id="working_folder" name="working_folder" style="width: 504px; font-family: 'Courier New', Courier, monospace;"
+               type="text" value="c:\temp\idworks_builds" />
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            Toolset:
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            <select id="toolset_selection" name="toolset_selection" style="font-family: 'Courier New', Courier, monospace">
+               <option value="vs2010">vs2010</option>
+               <option value="vs2008">vs2008</option>
+               <option value="vs2005">vs2005</option>
+               <option value="vs2003">vs2003</option>
+            </select>
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            email completion results:
+            <input id="send_results_checkbox" name="send_results_checkbox" type="checkbox" /><br />
+            to:<br />
+            <input id="email_address" name="email_address" style="font-family: 'Courier New', Courier, monospace" type="text"
+               value="builds@datacard.com" />
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+      <tr>
+         <td class="style2">
+            priority:&nbsp;
+            <input id="normal_priority_radio" checked="checked" name="priority_group" type="radio"
+               value="normal_priority" />normal&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <input id="low_priority_radio" name="priority_group" type="radio" value="low_priority" />low
+         </td>
+         <td class="style3">
+            &nbsp;
+         </td>
+      </tr>
+   </table>
+   </form>
+</body>
+</html>

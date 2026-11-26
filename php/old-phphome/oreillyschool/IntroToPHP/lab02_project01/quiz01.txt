@@ -1,0 +1,14 @@
+1) We want to see the doublequotes around the word 'eggplant';
+
+2) $tax_rate is a valid variable name...not $tax-rate.
+
+3) We want to see the "$" as part of the base price output. The '$' character belongs outside the PHP code.
+
+4) line 21 needs '*/' as a comment delimeter.
+
+5) need to assign the tax amount to the $tax variable.
+
+see the results at: http://dfellman.userworld.com/IntroToPHPLesson2/quiz1.php
+
+see the PHP source code here: http://dfellman.userworld.com/IntroToPHPLesson2/quiz1.php.txt
+

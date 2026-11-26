@@ -1,0 +1,2965 @@
+<html>
+    <head>
+        <meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+        <meta name=Generator content="Microsoft Word 12 (filtered)">
+        <style>
+            <!--
+            /* Font Definitions */
+            @font-face
+            {font-family:Wingdings;
+             panose-1:5 0 0 0 0 0 0 0 0 0;}
+            @font-face
+            {font-family:"Cambria Math";
+             panose-1:2 4 5 3 5 4 6 3 2 4;}
+            @font-face
+            {font-family:Calibri;
+             panose-1:2 15 5 2 2 2 4 3 2 4;}
+            @font-face
+            {font-family:Tahoma;
+             panose-1:2 11 6 4 3 5 4 4 2 4;}
+            /* Style Definitions */
+            p.MsoNormal, li.MsoNormal, div.MsoNormal
+            {margin-top:0in;
+             margin-right:0in;
+             margin-bottom:10.0pt;
+             margin-left:0in;
+             line-height:115%;
+             font-size:11.0pt;
+             font-family:"Calibri","sans-serif";}
+            a:link, span.MsoHyperlink
+            {color:blue;
+             text-decoration:underline;}
+            a:visited, span.MsoHyperlinkFollowed
+            {color:purple;
+             text-decoration:underline;}
+            p
+            {margin-right:0in;
+             margin-left:0in;
+             font-size:12.0pt;
+             font-family:"Times New Roman","serif";}
+            pre
+            {mso-style-link:"HTML Preformatted Char";
+             margin:0in;
+             margin-bottom:.0001pt;
+             font-size:10.0pt;
+             font-family:"Courier New";}
+            p.MsoAcetate, li.MsoAcetate, div.MsoAcetate
+            {mso-style-link:"Balloon Text Char";
+             margin:0in;
+             margin-bottom:.0001pt;
+             font-size:8.0pt;
+             font-family:"Tahoma","sans-serif";}
+            span.blue
+            {mso-style-name:blue;}
+            span.HTMLPreformattedChar
+            {mso-style-name:"HTML Preformatted Char";
+             mso-style-link:"HTML Preformatted";
+             font-family:"Courier New";}
+            span.red
+            {mso-style-name:red;}
+            span.green
+            {mso-style-name:green;}
+            span.BalloonTextChar
+            {mso-style-name:"Balloon Text Char";
+             mso-style-link:"Balloon Text";
+             font-family:"Tahoma","sans-serif";}
+            .MsoPapDefault
+            {margin-bottom:10.0pt;
+             line-height:115%;}
+            @page WordSection1
+            {size:8.5in 11.0in;
+             margin:.5in .5in .5in .5in;}
+            div.WordSection1
+            {page:WordSection1;}
+            /* List Definitions */
+            ol
+            {margin-bottom:0in;}
+            ul
+            {margin-bottom:0in;}
+            -->
+        </style>
+
+    </head>
+
+    <body lang=EN-US link=blue vlink=purple>
+
+        <div class=WordSection1>
+
+            <table class=MsoNormalTable border=0 cellpadding=0>
+                <tr>
+                    <td style='padding:.75pt .75pt .75pt .75pt'></td>
+                    <td style='padding:.75pt .75pt .75pt .75pt'>
+                        <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                           normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Strings<br>
+                                Introduction to PHP Lesson 7</span></p>
+                    </td>
+                </tr>
+            </table>
+
+            <div class=MsoNormal align=center style='margin-bottom:0in;margin-bottom:.0001pt;
+                 text-align:center;line-height:normal'><span style='font-size:12.0pt;font-family:
+                    "Times New Roman","serif"'>
+
+                    <hr size=2 width="100%" align=center>
+
+                </span></div>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Welcome back. So, you already know that <b>strings</b>
+                    are one type of PHP <b>variable</b>. And you've been using strings throughout
+                    the last five lessons with echo, the concat operator (.), and in all kinds of
+                    functions and loops. You've got strings down, baby. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>So why spend an entire lesson on the
+                    letters, numbers, and symbols that make up strings? </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>The truth is, we've only explored the
+                    tip of the proverbial iceberg when it comes to strings. In fact, they are the
+                    cornerstones of many a web-based, database-driven application. Like piranha,
+                    you should never underestimate the feisty little critters. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>So get your waist-high galoshes on, fire
+                    up <b>PHP Mode</b> in CodeRunner, and let's get cracking. </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><a name="h_01"></a><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>What's
+                    a string anyway?</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>And what is it hiding from us? String <i>is</i>
+                    its real name, right? Let's see what's going on here. Remember our LAMP
+                    acronym?: </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into a new PHP file in CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$lamp_l =
+                    &quot;Linux&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$lamp_a =
+                    &quot;Apache&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$lamp_m =
+                    &quot;MySQL&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$lamp_p =
+                    &quot;PHP&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;The stack begins with &quot;.$lamp_l.&quot;, and goes on to
+                    include &quot;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>    .$lamp_a.&quot;,
+                    &quot;.$lamp_m.&quot;, and &quot;.$lamp_p.&quot;!&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//These
+                    supposedly simple strings are hiding something...</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;Gimme an L!  &quot;.$lamp_l[0].&quot;!&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;Gimme an A!  &quot;.$lamp_a[0].&quot;!&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;Gimme an M!  &quot;.$lamp_m[0].&quot;!&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;Gimme a P!  &quot;.$lamp_p[0].&quot;!&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Save it as <b>strings.php</b>, then
+                    click the PREVIEW button. You should see this: </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Wait a minute. Why were we just able to
+                    use the array operator <b>[]</b> to access the first letters of the LAMP
+                    acronym? Aha, now the truth comes forth. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>That sneaky string doesn't want you to
+                    know it has a secret identity. You see, a <b>string</b> is a special type of <i>array</i>,
+                    one where each <b>character</b> --letter, number, symbol, newline, whatever
+                    takes up <a href="http://www-ccs.ucsd.edu/c/charset.html" target="_blank">one
+                        byte of space</a> -- is assigned a numerical key index. Here's what the string
+                    &quot;Linux&quot; would look like in our pillbox representation from the arrays
+                    lesson: </span></p>
+
+            <p class=MsoNormal style='margin-bottom:12.0pt;line-height:normal'><span
+                    style='font-size:12.0pt;font-family:"Times New Roman","serif"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'><img
+                        border=0 width=384 height=47 id="Picture 2"
+                        src="lessontext01_files/image001.jpg"
+                        alt="http://coderunner.oreillyschool.com/cert/introphp/linux_array.jpg"></span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>&nbsp;</span></p>
+
+            <table class=MsoNormalTable border=0 cellpadding=0>
+                <tr>
+                    <td style='padding:.75pt .75pt .75pt .75pt'>
+                        <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                           normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Note</span></p>
+                    </td>
+                    <td style='padding:.75pt .75pt .75pt .75pt'>
+                        <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                           normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>The
+                                last box you see contains simply the <b>NULL</b> character, which has always
+                                been used to <i>terminate</i> strings in the C language - the language PHP is
+                                based upon. (<a href="http://us2.php.net/history" target="_blank">Check out
+                                    the history of PHP.</a>) </span></p>
+                    </td>
+                </tr>
+            </table>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><a name="h_02"></a><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Manipulating
+                    Strings</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Let's
+                    explore strings further. We're going to make a new PHP file called <b>bologna.php</b>.
+                </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    spell_me($mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   $i = 0;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   while
+                    ($mystring[$i] != null) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      if ($i
+                    == 0) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    $mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    &quot; - &quot;.$mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      $i++;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;bologna&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;oscar&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3 =
+                    $string_2;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[0] =
+                    'm';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[1] =
+                    'a';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[2] =
+                    'y';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[3] =
+                    'e';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//Sing along
+                    if you remember the commercial!</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    &quot;.$string_1.&quot; has a first name, it's &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_2);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    &quot;.$string_1.&quot; has a second name, it's &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_3);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>Oh I love to
+                    eat it every day, &lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>And if you ask
+                    me, why I'll say...&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;That &quot;.$string_2.&quot; &quot;.$string_3.&quot; has a way&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      With
+                    &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;!&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <table class=MsoNormalTable border=0 cellpadding=0>
+                <tr>
+                    <td style='padding:.75pt .75pt .75pt .75pt'>
+                        <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                           normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Note</span></p>
+                    </td>
+                    <td style='padding:.75pt .75pt .75pt .75pt'>
+                        <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                           normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>For
+                                reference here's the Oscar Mayer <a
+                                    href="http://www.geocities.com/foodedge/sounds/oscarmyr.wav" target="_blank">bologna
+                                    song</a> </span></p>
+                    </td>
+                </tr>
+            </table>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Preview for the lyrics of the song:</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Through the power of commercial jingles,
+                    we're able to uncover two more truths about strings: not only can we <i>access</i>
+                    the characters within a string using the <b>[]</b> operator, but we can use the
+                    same operator to <i>traverse</i> and <i>manipulate</i> strings, just like
+                    arrays. </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Take
+                    another look:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    spell_me($mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   $i = 0;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   <b>while
+                        ($mystring[$i] != null) {</b></span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      if ($i
+                    == 0) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    $mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    &quot; - &quot;.$mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      $i++;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   <b>}</b></span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;bologna&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;oscar&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3 =
+                    $string_2;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[0]
+                        = 'm';</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[1]
+                        = 'a';</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[2]
+                        = 'y';</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[3]
+                        = 'e';</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>.</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>.</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>.</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>In our function <b>spell_me()</b>, we
+                    used a <b>while loop</b> to <i>traverse</i> the string parameter, stopping when
+                    we reached the null character. Then we <i>manipulated</i> $string_3 by <i>assigning</i>
+                    new characters to the indices we wanted to change. In no time,
+                    &quot;oscar&quot; turned to &quot;mayer,&quot; and all were spelled correctly. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Go ahead, keep humming the tune - we
+                    don't mind. </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><a name="s_01"></a><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Other
+                    nifty string shortcuts</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the BLUE stuff into your document in CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    spell_me($mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   $i = 0;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   while
+                    ($mystring[$i] != null) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      if ($i
+                    == 0) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    $mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    &quot; - &quot;.$mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      $i++;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;bologna&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;oscar&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3 =
+                    $string_2;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[0] =
+                    'm';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[1] =
+                    'a';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[2] =
+                    'y';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[3] =
+                    'e';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//Sing along
+                    if you remember the commercial!</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    $string_1 has a first name, it's &quot;;  //we took out the concat operators</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_2);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    $string_1 has a second name, it's &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_3);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>Oh I love to
+                    eat it every day, &lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>And if you ask
+                    me, why I'll say...&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;That
+                    $string_2 $string_3 has a way&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      With
+                    &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;!&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Preview this. Nothing changed, right?
+                    This is a cool shortcut created especially for strings in PHP, called <i>embedding
+                        variables</i>. Since you'll most likely use PHP in web pages, you can thank us
+                    later for showing you this shortcut. It provides a more intuitive method of creating
+                    and outputting dynamic strings without the need for all those annoying concat
+                    operators and quotation marks. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>There's only one small complication with
+                    this shortcut. What happens if you want to display an actual dollar sign (<b>$</b>)
+                    along with all the embedded variables? </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    spell_me($mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   $i = 0;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   while
+                    ($mystring[$i] != null) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      if ($i
+                    == 0) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    $mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    &quot; - &quot;.$mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      $i++;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;bologna&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;oscar&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3 =
+                    $string_2;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[0] =
+                    'm';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[1] =
+                    'a';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[2] =
+                    'y';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[3] =
+                    'e';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//Sing along
+                    if you remember the commercial!</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    $string_1 has a first name, it's &quot;;  //we took out the concat operators</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_2);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    $string_1 has a second name, it's &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_3);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>Oh I love to
+                    eat it every day, &lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>And if you ask
+                    me, why I'll say...&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;That $string_2 $string_3 has a way&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      With
+                    &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;!&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;As you can see, $string_1 was passed into the parameter
+                    $mystring.&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>You should get something like this: </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Well, that's a bunch of bologna. While
+                    we wanted to output the actual variable names, the echo command tried to
+                    replace them with their values instead. This happens anytime echo sees a dollar
+                    sign (<b>$</b>) followed by something that could pass as a variable name. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>How can we stop it? <i>Escape</i> it.</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    spell_me($mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   $i = 0;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   while
+                    ($mystring[$i] != null) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      if ($i
+                    == 0) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    $mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    &quot; - &quot;.$mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      $i++;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;bologna&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;oscar&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3 =
+                    $string_2;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[0] =
+                    'm';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[1] =
+                    'a';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[2] =
+                    'y';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[3] =
+                    'e';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//Sing along
+                    if you remember the commercial!</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    $string_1 has a first name, it's &quot;;  //we took out the concat operators</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_2);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    $string_1 has a second name, it's &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_3);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>Oh I love to
+                    eat it every day, &lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>And if you ask
+                    me, why I'll say...&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;That $string_2 $string_3 has a way&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      With
+                    &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;!&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;As you can see, <b>\</b>$string_1 was passed into the
+                    parameter <b>\</b>$mystring.&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>You should get this: </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Ah, much better. Just by adding a little
+                    backslash (<b>\</b>) before each dollar sign (<b>$</b>), we're able to tell PHP
+                    that we really do want the name itself displayed, not the value. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>That backslash is handy for <i>escaping</i>
+                    several other characters too. Refer to your book or to <a
+                        href="http://us2.php.net/manual/en/language.types.string.php" target="_blank">php.net</a>
+                    to embed them all into your subconscious. </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><a name="h_03"></a><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Built-in
+                    String functions</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>&quot;String functions?&quot; you say,
+                    &quot;I don't need no stinking string functions. I could use all the built-in
+                    array functions on strings too!&quot; </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>While that may be true in C, PHP treats
+                    strings as a different <b>type</b> with its own set of built-in functions,
+                    generally keeping their secret identity under wraps. Try using an array
+                    function to traverse a string: </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    spell_me($mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   for ($i =
+                    0; $i &lt; count($mystring); $i++) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      if ($i
+                    == 0) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    $mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    &quot; - &quot;.$mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;bologna&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;oscar&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3 =
+                    $string_2;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[0] =
+                    'm';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[1] =
+                    'a';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[2] =
+                    'y';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[3] =
+                    'e';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//Sing along
+                    if you remember the commercial!</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    $string_1 has a first name, it's &quot;;  //we took out the concat operators</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_2);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    $string_1 has a second name, it's &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_3);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>Oh I love to
+                    eat it every day, &lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>And if you ask
+                    me, why I'll say...&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;That $string_2 $string_3 has a way&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      With
+                    &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;!&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;As you can see, \$string_1 was passed into the parameter
+                    \$mystring.&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Preview it and you should get this: </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Not exactly the catchiest lyrics
+                    anymore. Now try it with a built-in string function.</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    spell_me($mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   for ($i =
+                    0; $i &lt; strlen($mystring); $i++) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      if ($i
+                    == 0) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    $mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    &quot; - &quot;.$mystring[$i];</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;bologna&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;oscar&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3 =
+                    $string_2;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[0] =
+                    'm';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[1] =
+                    'a';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[2] =
+                    'y';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3[3] =
+                    'e';</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//Sing along
+                    if you remember the commercial!</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    $string_1 has a first name, it's &quot;;  //we took out the concat operators</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_2);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    $string_1 has a second name, it's &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_3);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>Oh I love to
+                    eat it every day, &lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>And if you ask
+                    me, why I'll say...&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;That $string_2 $string_3 has a way&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      With
+                    &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;!&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;As you can see, \$string_1 was passed into the parameter
+                    \$mystring.&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>You should get this: </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>See, it's not such a bad thing. Having
+                    specialized string functions means they'll be faster, easier, and more
+                    intuitive to use. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Soon we'll be working with HTML forms
+                    and dynamic inputs, which really flex the muscles of built-in PHP string
+                    functions. However, even without forms, string functions have thousands of
+                    uses. Here we have peppered our oscar mayer song with a plethora of useful
+                    string functions. Play, experiment, and refer back to your book or to <a
+                        href="http://us2.php.net/manual/en/function.substr.php" target="_blank">php.net</a>
+                    as much as you need. Try out the code below. Can you figure out how they all
+                    work? </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    spell_me($mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   for ($i =
+                    0; $i &lt; strlen($mystring); $i++) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      if ($i
+                    == 0) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo <b>strtoupper($mystring[$i])</b>;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>         echo
+                    &quot; - &quot;.<b>strtoupper($mystring[$i])</b>;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;bologna&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;oscar mayer&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>$space_index
+                        = strpos($string_2, &quot; &quot;);</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//let's spell
+                    boloney how we really say it...</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My <b>&quot;.str_replace('gna','ney',$string_1).&quot;</b>
+                    has a first name, it's &quot;;  </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me(<b>substr($string_2,0,$space_index)</b>);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo &quot;My
+                    $string_1 has a second name, it's &quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me(<b>substr($string_2,$space_index+1)</b>);
+                    //notice this has only two parameters</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>Oh I love to
+                    eat it every day, &lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>And if you ask
+                    me, why I'll say...&lt;br/&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//we're tired
+                    of putting in the HTML &lt;br/&gt; tags...</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;That $string_2 <b>&quot;.nl2br(&quot;has a way</b></span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>      With
+                        &quot;)</span></b><span style='font-size:10.0pt;font-family:"Courier New"'>;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>spell_me($string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;!&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$sale_price =
+                    1;  //a dollar</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;&lt;br/&gt;<b>On sale for &quot;.number_format($sale_price,
+                        2).&quot;!&quot;</b>;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Before
+                    we move on, experiment with these questions in CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;line-height:normal'><span
+                    style='font-size:10.0pt;font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    </span></span><span style='font-size:10.0pt;font-family:"Courier New"'>Does it
+                    matter whether you use single quotation marks (<b>'</b>) or double quotation
+                    marks (<b>&quot;</b>) with strings?</span></p>
+
+            <p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;line-height:normal'><span
+                    style='font-size:10.0pt;font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    </span></span><span style='font-size:10.0pt;font-family:"Courier New"'>Can you
+                    mix the two types of quotation marks?  Do you have to escape them if you do?</span></p>
+
+            <p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;line-height:normal'><span
+                    style='font-size:10.0pt;font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    </span></span><span style='font-size:10.0pt;font-family:"Courier New"'>Are
+                    there any built-in array functions that <i>do</i> work with strings?</span></p>
+
+            <p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;line-height:normal'><span
+                    style='font-size:10.0pt;font-family:Symbol'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    </span></span><span style='font-size:10.0pt;font-family:"Courier New"'>Would
+                    you have built the substr() function differently?</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><a name="h_04"></a><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Regular
+                    Expressions</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Not many subjects can make a programmer
+                    groan like that of <b>regular expressions</b>. They are immensely useful, yes -
+                    they are used to create &quot;wildcard&quot; strings so that you can, say,
+                    verify that someone has entered a valid email address or a correct phone number
+                    format. However, learning &quot;Regex&quot; patterns can sometimes feel as
+                    though you're deciphering the Rosetta Stone. Even the ever-helpful <a
+                        href="http://us2.php.net/manual/en/ref.regex.php" target="_blank">php.net</a>
+                    pawns you off to a cryptic &quot;man page&quot; when dealing with Regex rules.
+                    Aargh. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>But hey! We've got &quot;learning by
+                    doing&quot; on our side. And when we learn by doing, we can accomplish
+                    anything. </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into a new PHP file in CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//here's a
+                    simple function to check Regex patterns against string parameters</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    check_regex($myregex, $mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   if (<b>preg_match(&quot;/$myregex/&quot;,
+                        $mystring)</b>) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is NOT found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$regex_1 =
+                    &quot;log&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;bologna&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>You should get: </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Here we have an example of a <b>regular
+                        expression</b> -- a simple string: &quot;log.&quot; And by using the built-in
+                    PHP function <b>preg_match()</b>, we are simply checking to see if a
+                    &quot;log&quot; is found in &quot;bologna.&quot; Of course it is. Notice the
+                    quotes and forward slashes needed around the $myregex variable. These are
+                    needed because preg_match is a PERL style regex matching function and regex's
+                    in PERL must have forward slashes. See what happens if you remove the slashes. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>So, you may wonder why we didn't just
+                    use the built-in string function <b>strpos()</b>. We could have. But here's
+                    where it gets interesting... </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>The
+                    plot thickens. Type the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//here's a
+                    simple function to check Regex patterns against string parameters</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    check_regex($myregex, $mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   if (<b>preg_match(&quot;/$myregex/&quot;,
+                        $mystring)</b>) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is NOT found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>$regex_1 =
+                        &quot;log$&quot;;</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;bologna&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;catalog&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_2);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Preview this: </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Now THIS result we could not get from <b>strpos</b>.
+                    Since when is a dollar sign (<b>$</b>) found in the word &quot;catalog&quot;? </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>As it turns out, the dollar sign has a
+                    special meaning in regular expressions, and it's different from the meaning it
+                    usually has for PHP variables. In regular expressions, placing a dollar sign (<b>$</b>)
+                    after a string means <i>&quot;at the end of the string&quot;</i>. </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Take
+                    another look:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>.</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>.</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>.</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>$regex_1 =
+                        &quot;log$&quot;;</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;bologna&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                        $string_1);</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;catalog&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                        $string_2);</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Because we specified <b>$regex_1</b> to
+                    be <b>&quot;log$&quot;</b> and not just <b>&quot;log&quot;</b>, our function <b>check_regex()</b>
+                    now checks to see if <b>&quot;log&quot;</b> is found at the <b><i>end</i></b>
+                    of each of our strings. This is why it returned true for &quot;catalog,&quot;
+                    but false for &quot;bologna.&quot; </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>This is the key to regular expressions.
+                    More than just a random string tool, regular expressions are an entirely
+                    different language for creating and comparing strings with very specific
+                    patterns in mind: the presence of specific characters, the number of occurrences
+                    of each character, and their location in the string. In this case, we were
+                    concerned with the location of the string &quot;log.&quot; Let's try another
+                    one... </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//here's a
+                    simple function to check Regex patterns against string parameters</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    check_regex($myregex, $mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   if (<b>preg_match(/&quot;$myregex&quot;/,
+                        $mystring)</b>) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is NOT found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>$regex_1 =
+                        &quot;^cat&quot;;</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;concatenate&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;catalog&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_2);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>You guessed it. Placing a carat (<b>^</b>)
+                    in front of your Regex string means <i>&quot;at the beginning of the
+                        string.&quot;</i> </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><a name="s_02"></a><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Character
+                    Ranges and Number of Occurrences</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//here's a
+                    simple function to check Regex patterns against string parameters</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    check_regex($myregex, $mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   if (<b>preg_match(&quot;/$myregex/&quot;,
+                        $mystring)</b>) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is NOT found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>$regex_1 =
+                        &quot;cat.*a&quot;;</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;concatenate&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;catalog&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_2);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Preview this: </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Whoa. That is a crazy Regex pattern. Yet
+                    it was found in the strings &quot;concatenate&quot; AND &quot;catalog.&quot;
+                    What gives? </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>And speaking of concatenate, isn't that
+                    period (<b>.</b>) the concatenate operator in PHP? Not this time. Just like the
+                    dollar sign (<b>$</b>), the period (<b>.</b>) has a much different meaning when
+                    it comes to regular expressions. In this case, it represents <i>any</i> character,
+                    like a wildcard. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>As for the asterisk (<b>*</b>), that
+                    means <i>&quot;zero or more&quot;</i>. Put it all together, and the regular
+                    expression <b>&quot;cat.*a&quot;</b> means <i>&quot;the string 'cat,' followed
+                        by zero or more characters, followed by an 'a'&quot;</i>. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Is that found in <b>&quot;concatenate&quot;</b>?
+                    Yes: the string <b>'cat'</b> is found, followed by two characters <b>'e'</b>
+                    and <b>'n'</b>, followed by an <b>'a'</b>. How about <b>&quot;catalog&quot;</b>?
+                    Yep: <b>'cat'</b> is followed by zero characters, followed by an <b>'a'</b>.
+                    Let's try a REALLY crazy Regex: </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//here's a
+                    simple function to check Regex patterns against string parameters</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    check_regex($myregex, $mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   if (<b>preg_match(&quot;/$myregex/&quot;,
+                        $mystring)</b>) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is NOT found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><b><span style='font-size:10.0pt;font-family:"Courier New"'>$regex_1 =
+                        &quot;cat(a|e)+[a-z]{2,5}&quot;;</span></b></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_1 =
+                    &quot;concatenate&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_2 =
+                    &quot;catalog&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_2);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_3 =
+                    &quot;catamaran&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_3);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_4 =
+                    &quot;scathing&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_4);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$string_5 =
+                    &quot;pontificates&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>check_regex($regex_1,
+                    $string_5);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Preview this: </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Now, this may seem overwhelming, but
+                    it's actually just a series of simple Regex patterns. Let's break them down:</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                   font-family:"Times New Roman","serif"'>cat(a|e)+[a-z]{2,5}</span></b><span
+                    style='font-size:12.0pt;font-family:"Times New Roman","serif"'> </span></p>
+
+            <ul type=disc>
+                <li class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                        font-family:"Times New Roman","serif"'>(a|e)</span></b><span
+                        style='font-size:12.0pt;font-family:"Times New Roman","serif"'>: The pipe
+                        character (<b>|</b>) in regular expressions means <b><i>OR</i></b>, so in
+                        this case we're looking for <i>&quot;either an 'a' or an 'e'&quot;</i>.
+                        Parentheses(<b>()</b>) are used to separate out expressions when we are <i>nesting</i>
+                        them, just like always.</span></li>
+                <li class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                        font-family:"Times New Roman","serif"'>+</span></b><span style='font-size:
+                                        12.0pt;font-family:"Times New Roman","serif"'>: The plus sign (<b>+</b>)
+                        is just like the asterisk (<b>*</b>), except it's looking for <b>one or
+                            more</b> of the characters it follows. Since we preceded it with the expression
+                        <b>(a|e)</b>, in this case it means <i>&quot;one or more of either 'a' or
+                            'e'&quot;</i>.</span></li>
+                <li class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                        font-family:"Times New Roman","serif"'>[a-z]</span></b><span
+                        style='font-size:12.0pt;font-family:"Times New Roman","serif"'>: To allow
+                        entire ranges of characters as a shortcut, we use square brackets (<b>[]</b>)
+                        and the dash (<b>-</b>). So in this case, we're looking for <i>&quot;any
+                            lowercase letter from 'a' to 'z'&quot;</i>.</span></li>
+                <li class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                        font-family:"Times New Roman","serif"'>{2,5}</span></b><span
+                        style='font-size:12.0pt;font-family:"Times New Roman","serif"'>: Curly
+                        braces (<b>{}</b>) are used like the plus sign and asterisk, indicating a
+                        range of occurrences of the preceding expression. In this case, because <b>{2,5}</b>
+                        follows <b>[a-z]</b>, we're looking for <i>&quot;2 to 5 occurrences of any
+                            lowercase letter from 'a' to 'z'&quot;</i>.</span></li>
+            </ul>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Put
+                    it all together, and we find that the pattern <b>cat(a|e)+[a-z]{2,5}</b> in
+                    Regex-speak means <i>&quot;The string <b>'cat'</b>, followed by <b>one or more</b>
+                        <b>'a'</b>s or <b>'e'</b>s, followed by <b>at least 2, but not more than 5</b>
+                        lowercase letters, from <b>'a'</b> to <b>'z'</b>.&quot;</i> </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Can you figure out why it's not found in
+                    <b>&quot;scathing&quot;</b> or <b>&quot;pontificates&quot;</b>?</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><a name="s_03"></a><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Excluding
+                    Characters</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Now, if you thought THAT was confusing,
+                    consider this: What if you had the all-important task of, say, <i>removing</i>
+                    funky characters from a file name and <i>replacing</i> them with something
+                    benign? Here's where things REALLY get screwy. </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//here's a
+                    simple function to check Regex patterns against string parameters</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    check_regex($myregex, $mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   if (<b>preg_match(&quot;/$myregex/&quot;,
+                        $mystring)</b>) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is NOT found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//here's a
+                    function that takes in a file name, and replaces all funky characters with an
+                    underscore &quot;_&quot;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    clean_filename($file_name) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   <b>$bad_characters
+                        = &quot;[^a-zA-Z0-9.]&quot;;</b></span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>  
+                    $new_filename = <b>preg_replace(&quot;/$bad_characters/&quot;, &quot;_&quot;,
+                        $file_name)</b>;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   return
+                    $new_filename;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$bad_filename
+                    = &quot;file[3*1 name.doc&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$good_filename
+                    = clean_filename($bad_filename);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                    &quot;'$bad_filename' has been changed to '$good_filename'.&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Preview this: </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>We know, we know, this makes no sense at
+                    all. First of all, the carat (<b>^</b>) is supposed to mean <i>&quot;at the
+                        beginning of the string.&quot;</i> The period (<b>.</b>) is supposed to
+                    represent a wildcard character. And what's with the ranges of characters -- <b>a-z</b>,
+                    <b>A-Z</b>, and <b>0-9</b> -- stuck together like that? Groan. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Well, as it turns out, when it comes to
+                    whatever's in the square brackets (<b>[]</b>), the rules change. Let's take a
+                    closer look at brackets in regular expressions. </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                   font-family:"Times New Roman","serif"'>[^a-zA-Z0-9.]</span></b><span
+                    style='font-size:12.0pt;font-family:"Times New Roman","serif"'> </span></p>
+
+            <ul type=disc>
+                <li class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                        font-family:"Times New Roman","serif"'>^</span></b><span style='font-size:
+                                        12.0pt;font-family:"Times New Roman","serif"'>: When used within square
+                        brackets, the carat (<b>^</b>) <i>negates</i> everything after it - just
+                        like the exclamation point(<b>!</b>) in PHP. So in this case it's looking
+                        for characters that DON'T match what's inside the brackets.</span></li>
+                <li class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                        font-family:"Times New Roman","serif"'>a-zA-Z0-9</span></b><span
+                        style='font-size:12.0pt;font-family:"Times New Roman","serif"'>:
+                        Everything within square brackets comes together to represent only one
+                        character. Therefore, characters placed within the brackets are treated as
+                        if a pipe character (<b>|</b>) was inserted in between each one. For
+                        instance, <b>[abcd]</b> is the same as <b>(a|b|c|d)</b>, and in this case,
+                        <b>a-zA-Z0-9</b> is the same as <b>([a-z]|[A-Z]|[0-9])</b>, or more
+                        simply, <i>&quot;any alphanumeric character&quot;</i>.</span></li>
+                <li class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                        font-family:"Times New Roman","serif"'>.</span></b><span style='font-size:
+                                        12.0pt;font-family:"Times New Roman","serif"'>: Within square brackets,
+                        every character except for the carat(<b>^</b>), the dash(<b>-</b>), and
+                        the right bracket itself(<b>]</b>) is taken as a literal character -
+                        including the period(<b>.</b>) that would normally be considered a
+                        wildcard character.</span></li>
+            </ul>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Put
+                    it all together, and we find that the pattern <b>[^a-zA-Z0-9.]</b> actually
+                    means <i>&quot;any character which is NOT an alphanumeric character or a period.&quot;</i>.
+                </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><a name="s_04"></a><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Escaping
+                    Characters</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                   font-family:"Times New Roman","serif"'>Regular Expressions</span></b><span
+                    style='font-size:12.0pt;font-family:"Times New Roman","serif"'> are extremely
+                    useful in PHP - especially since you'll be doing a lot of HTML form processing.
+                    For instance, how can you ensure that someone's entered their phone number
+                    properly? </span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>Type
+                    the following into CodeRunner:</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//here's a
+                    simple function to check Regex patterns against string parameters</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    check_regex($myregex, $mystring) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   if (<b>preg_match(&quot;/$myregex/&quot;,
+                        $mystring)</b>) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   else {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>      echo
+                    &quot;The pattern '$myregex' is NOT found in $mystring.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//here's a
+                    function that takes in a file name, and replaces all funky characters with an
+                    underscore &quot;_&quot;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    clean_filename($file_name) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   <b>$bad_characters
+                        = &quot;[^a-zA-Z0-9.]&quot;;</b></span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>  
+                    $new_filename = <b>preg_replace(&quot;/$bad_characters/&quot;, &quot;_&quot;,
+                        $file_name)</b>;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   return
+                    $new_filename;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//here's a
+                    function which validates an American phone number</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>function
+                    validate_phone($phone_number) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   <b>$good_phone
+                        = &quot;^\(?[0-9]{3}\)?( |-|.)[0-9]{3}(-|.)[0-9]{4}$&quot;;</b></span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   if
+                    (preg_match(&quot;/$good_phone/&quot;, $phone_number)) {</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>          echo
+                    &quot;$phone_number is valid.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   }</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>   else echo
+                    &quot;$phone_number is NOT valid.&lt;br/&gt;&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>}</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$phone_number1
+                    = &quot;34x.d98.1123&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>validate_phone($phone_number1);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$phone_number2
+                    = &quot;(217) 555-1212&quot;;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>validate_phone($phone_number2);</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Preview this: </span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Let's break this down: <b>^\(?[0-9]{3}\)?(
+                        |-|\.)[0-9]{3}(-|\.)[0-9]{4}$</b> </span></p>
+
+            <ul type=disc>
+                <li class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                        font-family:"Times New Roman","serif"'>^</span></b><span style='font-size:
+                                        12.0pt;font-family:"Times New Roman","serif"'>: Since we're outside any
+                        square brackets, the carat (<b>^</b>) takes on its original meaning -- <i>&quot;at
+                            the beginning of the string.&quot;</i> By the same token, we use the
+                        dollar sign (<b>$</b>) to mean &quot;<i>at the end of the string,</i>&quot;
+                        so that we have an exact match.</span></li>
+                <li class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                        font-family:"Times New Roman","serif"'>\(?</span></b><span
+                        style='font-size:12.0pt;font-family:"Times New Roman","serif"'>: Some
+                        Americans use parentheses (<b>()</b>) to enclose the 3-digit area code of
+                        their phone numbers. To allow this possibility, we use the question mark (<b>?</b>)
+                        much like the asterisk or plus sign, only this time to denote <i>&quot;zero
+                            or one&quot;</i> of the leading parenthesis (<b>(</b>). However, because
+                        parentheses usually mean <i>nesting</i>, we use a backslash (<b>\</b>) to <i>escape</i>
+                        the character. This must always be done when not within the square
+                        brackets. The same is true with <b>\)?</b>.</span></li>
+                <li class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                        font-family:"Times New Roman","serif"'>[0-9]{3}</span></b><span
+                        style='font-size:12.0pt;font-family:"Times New Roman","serif"'>: Since the
+                        area code of the American phone number system uses exactly 3 digits, we
+                        use <b>{3}</b> to require exactly <b>3</b> of any digit, denoted by <b>[0-9]</b>.
+                        We use the same logic with the 3-digit prefix, as well as the ending 4
+                        digits of the phone number.</span></li>
+                <li class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                        font-family:"Times New Roman","serif"'>( |-|\.)</span></b><span
+                        style='font-size:12.0pt;font-family:"Times New Roman","serif"'>: Usually
+                        between the area code and the prefix of a phone number, folks use either a
+                        space (&quot; &quot;), a dash (<b>-</b>), or a period(<b>.</b>).
+                        Therefore, we use the parentheses(<b>()</b>) along with the pipe character
+                        (<b>|</b>) to say <i>&quot;either a space or a dash or a period.&quot;</i>
+                        And guess what? We have to <i>escape</i> the period(<b>.</b>) with the
+                        backslash(<b>\</b>), because we're not within brackets. Why don't we have
+                        to escape the dash(<b>-</b>)?</span></li>
+            </ul>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>In case your eyes are crossing right
+                    now, remember that <b>regular expressions</b> take a lot of patience, practice,
+                    and trial-and-error to get right. Refer back to this lesson, to books you may
+                    have, or to the web often. <a
+                        href="http://www.phpbuilder.com/columns/dario19990616.php3" target="_blank">Here's
+                        a great article on regular expressions in PHP.</a> </span></p>
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Times New Roman","serif"'>Whew! We've covered a lot of ground.
+                    Don't forget to <b>save</b> your work and hand in your <b>assignments</b> from
+                    your syllabus. See you in the next lesson! </span></p>
+
+            <div class=MsoNormal align=center style='margin-bottom:0in;margin-bottom:.0001pt;
+                 text-align:center;line-height:normal'><span style='font-size:12.0pt;font-family:
+                    "Times New Roman","serif"'>
+                    <hr size=2 width="100%" align=center>
+                </span></div>
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'>©
+                    O'Reilly Media, Inc. - 1998-2010. All rights reserved. </span></p>
+
+            <p class=MsoNormal><span style='font-size:12.0pt;line-height:115%;font-family:
+                "Times New Roman","serif"'><script language="JavaScript">
+                    bodyLoaded();
+                    </script></span>&nbsp;</p>
+        </div>
+    </body>
+</html>

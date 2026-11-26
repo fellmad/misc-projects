@@ -1,0 +1,15 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>todo: replace with company name</title>
+    <link rel="stylesheet" href="./styles/01.css" type="text/css" />
+</head>
+
+<body>
+<div class="topbar">todo: replace with company name</div>
+
+<table>
+<tr><td class="sidebar" valign=top>
+todo: add links here
+</td><td class="content">

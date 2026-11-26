@@ -1,0 +1,98 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+
+<script language="JavaScript">
+
+function switchme() {
+   num = parseInt(this.document.myForm.ANSWERS.value);
+
+   for (i = 1; i <= num; i++) {
+      if (!(this.document.myForm.elements['ANSWER'+i+'DUMMY'].value == '**nontext**')) {
+         this.document.myForm.elements['ANSWER' + i].value  = this.document.myForm.elements['ANSWER'+i+'DUMMY'].value;
+         goahead = 'yes';
+
+         while (goahead == 'yes'){
+            thevalue = this.document.myForm.elements['ANSWER' + i].value;
+            theindex = thevalue.indexOf("&");
+
+            if (theindex != -1) {
+               first = thevalue.substring(0,theindex);
+               last = thevalue.substring(theindex + 1,thevalue.length);
+               this.document.myForm.elements['ANSWER' + i].value = first + "**trishamp**" + last;
+            } else {
+               goahead = 'no';
+            }
+         }
+
+         goahead = 'yes';
+
+         while (goahead == 'yes'){
+            thevalue = this.document.myForm.elements['ANSWER' + i].value;
+            theindex = thevalue.indexOf("+");
+
+            if (theindex != -1){
+               first = thevalue.substring(0,theindex);
+               last = thevalue.substring(theindex + 1,thevalue.length);
+               this.document.myForm.elements['ANSWER' + i].value = first + "**trishplus**" + last;
+            } else { 
+               goahead = 'no';
+            }
+         }
+      }
+   }
+   this.document.myForm.submit();
+}
+
+</script>
+<title>introphp Lab 13, Quiz 1</title>
+</head><body link="darkblue" bgcolor="#e9e6d4" vlink="blue">
+<center>
+<font size="+2" color="#660000" face="arial,helvetica">
+<b>Introduction to PHP<br>
+Lab 13, Quiz 1</b>
+</font>
+</center>
+<form action="handinquiz.php" name="myForm" method="post">
+<input name="ENTRYID" value="3070" type="hidden">
+<input name="ANSWERS" value="1" type="hidden">
+<input name="CLASS" value="introphp" type="hidden">
+<input name="COURSEID" value="112" type="hidden">
+
+<p>
+         <font color="#660000" face="arial,helvetica">
+         <b>Question 1:</b>
+         </font>
+         <br>
+         <br>
+         <font color="#000000" face="arial,helvetica">
+         <!--START_QUESTION_1-->
+In your owns words, explain the difference between <b>cookies</b> and <b>sessions</b>.<!--END_QUESTION_1-->
+         <input name="ANSWER1" type="hidden">
+         <p>
+         <textarea cols="50" rows="15" name="ANSWER1DUMMY"></textarea>
+         </p>
+         <br>
+         <br>
+         </font>
+         </p>
+
+
+
+<br>
+<br>
+<br>
+<center>
+<input value="HAND IT IN" onclick="switchme();" type="button"><input value="Take me back" onclick="window.close();" type="button">
+</center>
+</form>
+<hr>
+<center>
+<font size="-2" face="Verdana, Arial, Helvetica, sans-serif">
+<i>
+                Copyright © 1997-2004 Useractive, Inc. &nbsp; &nbsp;
+                <a href="http://www.useractive.com/">Useractive</a> is a registered trademark of Useractive, Inc. &nbsp; &nbsp;
+                All rights reserved.
+                </i>
+</font>
+</center>
+</body></html>

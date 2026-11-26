@@ -1,0 +1,1698 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+
+
+
+<style type="text/css">
+<!--
+  #exiting {position:absolute; top:3; background-color:999999;}
+//-->
+</style>
+
+<script>
+<!--
+
+//Copyright 2008, O'Reilly Media, Inc.
+
+
+AP = '';
+ELoaded = false;
+lastMode = new Array('','','','','');
+
+
+isIE = (document.all)?true:false;
+isN6 = (document.getElementById&&!isIE)?true:false;
+currentSubMenu = null;
+screen_width = null;
+screen_height = null;
+
+if ( isN6 ) { 
+  function allobj(ID) {   
+    obj = document.getElementById(ID);   
+    return obj; 
+  }
+  document.all = new Array();
+}
+
+function init() { 
+  if ( isN6 ) {
+    allelement = document.getElementsByTagName("*");
+    for ( i=1; i<allelement.length; i++ ) {
+      id = allelement.item(i).getAttribute("ID");
+      if ( id ) {
+	//        document.all[id] = new allobj(id);
+      }
+    }
+    screen_width = window.innerWidth;
+    screen_height = window.innerHeight;
+  } else {
+    screen_width = document.body.clientWidth;
+    screen_height = document.body.clientHeight;
+  }
+}
+
+
+var thereweare;
+
+var isnormal = true;
+var ismax = false;
+var ismin = false;
+var flag;
+var flagit;
+var lastsize = "normal";
+var winapps = false;
+var winapps2 = false;
+whichstate = 'html';
+namechanged = true;
+
+isie4andnt = false;
+if (navigator.userAgent.indexOf("NT 4.0") == -1) {
+  isie4andnt = true;
+}
+
+function closeit() {
+  logoutwin = window.open("logout.html","","location=no,scrolling=no,menubar=no,directories=no,toolbar=no,resize=no,width=400,height=400");
+  logoutwin.focus();
+}
+
+function copy() {
+   copyos = window.open("copy.php?REFER=control.php","copyos","scrollbars,status=yes,resizable=yes,width=570,height=400");
+   copyos.focus();
+}
+
+function putname() {
+ // checksize();
+  fileindex = top.currentfile[GetModeIndex()];
+  eval(flagit + ".document.whichname.whichfile.options[fileindex].text = document.savename.FNAME.value;");
+  namechanged=false; 
+  StoreDirInfo();
+  top.HFiles[GetModeIndex()][GetFileIndex()].fchange = 1;
+  switch(GetModeIndex()) {
+    case 3:
+     document.ctype.whichcpp[top.HFiles[GetModeIndex()][GetFileIndex()].fmode].checked = true;
+     break;
+    case 4:
+     document.jtype.whichjava[top.HFiles[GetModeIndex()][GetFileIndex()].fmode].checked = true;
+     break;
+    case 5:
+     document.xtype.whichxml[top.HFiles[GetModeIndex()][GetFileIndex()].fmode].checked = true;
+     break;
+    case 6:
+     document.xtype2.whichxsl[top.HFiles[GetModeIndex()][GetFileIndex()].fmode].checked = true;
+     break;
+  }
+}
+
+function textreplace() {
+  // Check the file extension. If it is text or SQL, open it in text mode.                                                                                              
+  FILE = parent.targetframe.document.info.FNAME.value;
+  EXT = FILE.substring(FILE.lastIndexOf('.')+1, FILE.length);
+
+  if ('text' == EXT || 'txt' == EXT || 'sql' == EXT)
+    {
+      parent.targetframe.document.info.FTYPE.value = 'text';
+    }
+
+
+
+  whereitis = parent.targetframe.document.info.FTYPE.value;
+
+  if (whereitis == 'see') { numitis = 0; }
+  if (whereitis == 'parsed') { numitis = 1; }
+  if (whereitis == 'perl') { numitis = 2; }
+  if (whereitis == 'c') { numitis = 3; }
+  if (whereitis == 'java') { numitis = 4; }
+  if (whereitis == 'xml' ) { numitis = 5; }
+  if (whereitis == 'xsl' ) { numitis = 6; }
+  if (whereitis == 'text' ) { numitis = 7; }
+  if (whereitis == 'mdx' ) { numitis = 8; }
+
+  count = 0; stop = 0; nextslot = -1;
+  while ( stop == 0 && count < top.HFiles[numitis].length ) {
+    if ( top.HFiles[numitis][count].fchange == 0 ) {
+      nextslot = count;
+      stop = 1;
+    }
+    count++;
+  }
+
+  if ( nextslot == -1 ) {
+    findex = top.currentfile[numitis];
+    filename = top.HFiles[numitis][findex].fname;
+    reply = confirm("Do you wish to overwrite " + filename + "?");
+    nextslot = findex;
+  } else {
+    reply = true;
+  }
+
+  if ( reply ) {
+    top.HFiles[numitis][nextslot].fchange = 1;
+    top.currentfile[numitis] = nextslot;
+
+    cppchoices('off');
+    javachoices("off");
+    xmlchoices("off");
+    xslchoices("off");
+
+    if (numitis == 3) { cppchoices('on'); }
+    if (numitis == 4) { javachoices('on'); }
+    if (numitis == 5) { xmlchoices('on'); }
+    if (numitis == 6) { xslchoices('on'); }
+
+    checksize();
+    what = eval(flagit + ".document.whichfile.whichtype.options.selectedIndex");
+ 
+    justchangehidden(what);
+
+    eval(flagit + ".setimage('" + whereitis + "')");
+    changetype(numitis);
+
+    eval(flagit + ".document.whichfile.whichtype.options.selectedIndex = numitis;");
+    eval(flagit + ".document.whichname.whichfile.options.selectedIndex = nextslot;");
+    eval(flagit + ".document.whichname.whichfile.options[nextslot].text = parent.targetframe.document.info.FNAME.value.toString();");
+    top.HFiles[numitis][nextslot].fname = parent.targetframe.document.info.FNAME.value.toString();
+
+    StoreDirInfo();
+
+    thevalue = parent.targetframe.document.info.fake.value;
+    if (thevalue.indexOf('**amp**') >=0 ) {
+      eval(flagit + ".document.info.words.value = '';");
+      while (thevalue != null) {
+        thevalue.toString();
+        anindex = thevalue.indexOf('**amp**');
+        textvalue = eval(flagit + ".document.info.words.value");
+        if (anindex >= 0) {
+          first = thevalue.substring(0,anindex);
+          last = thevalue.substring(anindex + 7,thevalue.length);
+          hereweare=eval(flagit + ".document.info.words");
+          hereweare.value = textvalue + first + "&";
+          thevalue = last;
+        } else {
+          hereweare = eval(flagit + ".document.info.words");
+          hereweare.value =  textvalue + thevalue;
+          thevalue = null;
+        }
+      }
+    } else {
+      eval(flagit + ".document.info.words.value = parent.targetframe.document.info.fake.value;");
+    }
+
+    parent.targetframe.document.info.fake.value = '';
+    document.theindex.oldindex.value = numitis;
+
+  }
+}
+
+function StoreDirInfo() {
+  var TargetF = parent.targetframe.document.info;
+  if (TargetF.dir.value) {
+    top.HFiles[GetModeIndex()][GetFileIndex()].fdir = parent.targetframe.document.info.dir.value;
+  }
+  if (TargetF.thebasepath.value) {
+    top.HFiles[GetModeIndex()][GetFileIndex()].fbasepath = parent.targetframe.document.info.thebasepath.value;
+  }
+}
+
+function StoreDirInfo2(dirinfo, dirarray, basepath) {
+this.checksize();
+  top.HFiles[GetModeIndex()][GetFileIndex()].fdir = dirinfo;
+  top.HFiles[GetModeIndex()][GetFileIndex()].fdirarray = dirarray;
+  top.HFiles[GetModeIndex()][GetFileIndex()].fbasepath = basepath;
+
+}
+
+function GetFDir() {
+  return top.HFiles[GetModeIndex()][GetFileIndex()].fdir;
+}
+
+function GetFDirArray() {
+  return top.HFiles[GetModeIndex()][GetFileIndex()].fdirarray;
+}
+
+function GetFBasePath() {
+  return top.HFiles[GetModeIndex()][GetFileIndex()].fbasepath;
+}
+
+function SetDirPerl() {
+  document.info.dir.value = GetFDir();
+}
+
+function GetModeIndex() {
+  //checksize();
+  eval("currentmodeindex = " + flagit + ".document.whichfile.whichtype.options.selectedIndex;");
+  return currentmodeindex;
+}
+
+function GetFileIndex() {
+  //checksize();
+  eval("currentfileindex = " + flagit + ".document.whichname.whichfile.options.selectedIndex;");
+ 
+  return currentfileindex;
+}
+
+function CheckAppletHTML(afilename) {
+  this.checksize();
+
+  htmlname = top.HFiles[0][top.currentfile[0]].fname;
+  applethtml = top.HFiles[0][top.currentfile[0]].fcontent;
+  appletname = afilename;
+  appletname = appletname.substring(0, appletname.indexOf(".java")) + ".";
+  mymatch = "";
+  myarray = applethtml.split("\n");
+  for(i=0; i<myarray.length; i++) {
+    if (myarray[i].indexOf("=") >= 0) {
+      myarray2 = myarray[i].split("=");
+      for(j=0; j<myarray2.length; j++) {
+        if (myarray2[j].indexOf(".class") >= 0) {
+          mymatch = myarray2[j].substring(0,myarray2[j].indexOf(".class"));
+        }
+      }
+    }
+  }
+
+  if (applethtml.indexOf(appletname) > 0) {
+    return true;
+  } else if (mymatch) {
+    if (mymatch.substring(0,1) == "\"") { clsname = mymatch.substring(1); }
+    else { clsname = mymatch; }
+    alert("The HTML file is currently referring to " + clsname + ".java");
+    return false;
+  } else {
+    alert("The HTML file does not contain any references to any JAVA applets.");
+    return false;
+  }
+}
+
+function javachoices(onoroff) {
+  if (onoroff=="on") {
+    document.getElementById("javamode").style.visibility = "visible";
+    cIndex = top.HFiles[GetModeIndex()][GetFileIndex()].fmode;
+  } else {
+    document.getElementById("javamode").style.visibility = "hidden";
+  }
+}
+
+function cppchoices(onoroff) {
+  if (onoroff=="on") {
+    document.getElementById("cppmode").style.visibility = "visible";
+    cIndex = top.HFiles[GetModeIndex()][GetFileIndex()].fmode;
+    if (cIndex >= 0) {
+      top.frames[1].frames[0].document.ctype.whichcpp[cIndex].checked = true;
+    }
+  } else {
+    document.getElementById("cppmode").style.visibility = "hidden";
+  }
+}
+
+function xmlchoices(onoroff) {
+  checksize();
+  if (onoroff=='on') {
+    document.getElementById("xmlmode").style.visibility = "visible";
+    cIndex = top.HFiles[GetModeIndex()][GetFileIndex()].fmode;
+    if (cIndex >= 0) {
+      document.xtype.whichxml[cIndex].checked = true;
+      eval(flagit+".setimage('xml');");
+    }
+  } else {
+    document.getElementById("xmlmode").style.visibility = "hidden";
+  }
+}
+
+function xslchoices(onoroff) {
+  checksize();
+  if (onoroff=='on') {
+    document.getElementById("xslmode").style.visibility = "visible";
+    cIndex = top.HFiles[GetModeIndex()][GetFileIndex()].fmode;
+    if (cIndex >= 0) {
+      document.x2type.whichxsl[cIndex].checked = true;
+      eval(flagit+".setimage('xsl');");
+    }
+  } else {
+    document.getElementById("xslmode").style.visibility = "hidden";
+  }
+}
+
+
+ function checksize() {
+   editor = top.frames[0].frames[1].document.getElementById("middleFrameSet");
+   if ("*,58%" == editor.rows){
+     isnormal = true;
+     ismax = false;
+     ismin = false;
+   } else if ("*,0" == editor.rows){
+     ismin = true;
+     isnormal=false;
+     ismax = false;
+   } else {
+     ismax = true;
+     isnormal = false;
+     ismin = false;
+   }
+   flag = "top.frames[0].frames[1].frames[0]";
+   flagit = "top.frames[0].frames[1].frames[1]";
+
+   return;
+}
+
+
+function warn() {
+  alert("CodeRunner must be in 'Normal Edit' mode to use this function.  Click on the resize button on the rightof the application window.");
+}
+
+calc = new Array();
+var incr = 0;
+count = 0;
+
+newcount = 0;
+newercount =0;
+
+var isNav4 = false;
+var isIE4 = false;
+
+var NavDocCorrection = "";
+  
+function callit( where, num ) {
+   checksize();
+
+   if ( where == 'filemenu' ) {
+if ( num == 'on1' ) {
+opening();
+}
+if ( num == 'on2' ) {
+opens('save',0);
+}
+if ( num == 'on3' ) {
+quicksave();
+}
+if ( num == 'on4' ) {
+ eval ( flag + ".location = 'files.php?FLAG=1';");
+}
+if ( num == 'on5' ) {
+copy();
+}
+}
+if ( where == 'editmenu' ) {
+if ( num == 'on1' ) {
+erase();
+}
+if ( num == 'on2' ) {
+findAndReplace();
+}
+if ( num == 'on3' ) {
+gotoline();
+}
+}
+if ( where == 'toolsmenu' ) {
+if ( num == 'on1' ) {
+uploadwin = window.open("http://www.useractive.com/beta/cgitest/upload.cgi","uploadwin","location=no,toolbar=no,directories=no,width=460,height=480,resizable=yes");uploadwin.focus();
+}
+if ( num == 'on2' ) {
+ftpwinda = window.open("http://www.useractive.com/theneweditor/ftp.html","ftpwinda","location=no,toolbar=no,directories=no,resizable=yes,scrollbars=yes,width=460,height=480");ftpwinda.focus();
+}
+if ( num == 'on3' ) {
+pickerwin=window.open("http://www.useractive.com/theneweditor/colorpicker.html","names","directories=no,toolbar=no,menubar=no,location=no,resizable=yes,scrollbars=yes,width=370,height=330");pickerwin.focus();
+}
+if ( num == 'on4' ) {
+nameswin=window.open("http://www.useractive.com/theneweditor/colornames.html","names","directories=no,toolbar=no,menubar=no,location=no,resizable=yes,scrollbars=yes,width=300,height=460");nameswin.focus();
+}
+if ( num == 'on5' ) {
+passwd = window.open("http://www.useractive.com/beta/cgitest/htaccess.cgi","notes","location=no,toolbar=no,directories=no,width=460,height=480");passwd.focus();
+}
+}
+if ( where == 'windowmenu' ) {
+if ( num == 'on1' ) {
+sizer = window.open("http://www.useractive.com/beta/pcsize.php3","sizer","location=no,menubar=no,toolbar=no,status=no,directories=no,width=400,height=200");sizer.focus();
+}
+if ( num == 'on2' ) {
+if ( !ismax ) { domax(); }
+}
+if ( num == 'on3' ) {
+if ( !isnormal ) { donormal(); }
+}
+if ( num == 'on4' ) {
+domin();
+}
+}
+
+   if(where=="previewbutton"){
+      addA();
+   }
+
+   if(where=="openbutton"){
+      opening();
+   }
+
+   if(where=="savebutton"){
+      opens('save',0);
+   }
+
+   if(where=="quickbutton"){
+      quicksave();
+   }
+
+   if(where=="uploadbutton"){
+      uploadwin = window.open("upload.php","uploadwin","location=no,toolbar=no,directories=no,width=460,height=480,resizable=yes,menubar=no");
+
+      if(!isie4andnt){
+         uploadwin.moveTo(0,0);
+      }
+
+      uploadwin.focus();
+   }
+}
+
+function callit2( size ) {
+  checksize();
+
+  if ( size == 'max' && !ismax ) {
+    domax();
+  } else if ( size == 'normal' && !isnormal ) {
+    donormal();
+  } else if ( size == 'min' ) {
+    domin();
+  }
+}
+
+function grabinfo() {
+  checksize();
+  if (!ismin && !winapps) {
+    top.currenttextvalue  = eval(flagit + ".document.info.words.value");
+    top.currentfiletype = eval(flagit + ".document.whichfile.whichtype.options.selectedIndex");
+    tempis = eval(flagit + ".document.whichname.whichfile.value");
+    top.currentfilename=eval("'" + tempis +"'");
+  }
+
+  if ( !ismax && !winapps ) {
+    top.thelocation1 = top.frames[0].frames[0].location.toString();
+    eval("top.thelocation2 =" + flag + ".location.toString();");
+  }
+}
+
+function domax() {
+  checksize();
+
+  return;
+  if ( !ismin ) {
+    eval("changetype(" + flagit + ".document.whichfile.whichtype.options.selectedIndex);");
+  }
+
+  if ( isnormal ) {
+    grabinfo();
+   eval("newURL = " + flagit + ".location;");
+  } else {
+    newURL = document.tmpvar.locvar.value;
+  }
+
+  if ( AP && !winapps && !winapps2 ) {
+    answer = window.confirm("This will restart your MySQL and/or your Unix Session! Do you wish to proceed?");
+  } else {
+    answer = true;
+  }
+
+  if ( answer == true ) {
+    temp = (newURL.toString()).indexOf("&width=");
+   
+    if ( temp > 0 ) {
+      newURL = (newURL.toString()).substring(0,temp);
+    }
+  }
+  if ( ismin ) {
+    screen_height = top.frames[0].document.body.clientHeight;
+    screen_width = top.frames[0].document.body.clientWidth;
+  } else {
+    screen_height = top.frames[0].frames[0].document.body.clientHeight + top.frames[0].frames[1].frames[0].document.body.clientHeight + top.frames[0].frames[1].frames[1].document.body.clientHeight;
+    screen_width = top.frames[0].frames[0].document.body.clientWidth;
+  }
+  document.tmpvar.locvar.value = newURL + "&width=" + screen_width + "&height=" + screen_height;
+  top.frames[0].location = document.tmpvar.locvar.value;
+}
+
+function donormal() {
+  checksize();
+
+  if ( !ismin ) {
+    eval("changetype(" + flagit + ".document.whichfile.whichtype.options.selectedIndex);");
+  }
+
+  if ( ismax ) {
+    grabinfo();
+    eval("newURL = " + flagit + ".location;");
+  } else {
+    newURL = document.tmpvar.locvar.value;
+  }
+
+  if ( AP && !winapps && !winapps2 ) {
+    answer = window.confirm("This will restart your MySQL and/or your Unix Session! Do you wish to proceed?");
+  } else {
+    answer = true;
+  }
+
+  if ( answer == true ) {
+    temp = (newURL.toString()).indexOf("&width=");
+
+    if ( temp > 0 ) {
+      newURL = (newURL.toString()).substring(0,temp);
+    }
+
+    screen_width = top.normalscreenwidth;
+    screen_height = top.normalscreenheight;
+
+    eval( "document.tmpvar.locvar.value = '" + newURL + "&width=" + screen_width + "&height=" + screen_height + "';" );
+
+    top.frames[0].location = "upperframeset.php3?browser=N6&clientID=106&AP="+AP;
+
+  }
+
+}
+
+function domain() {
+  checksize();
+
+  eval("changetype(" + flagit + ".document.whichfile.whichtype.options.selectedIndex);");
+
+  if ( AP ) {
+    answer = window.confirm("This will restart your MySQL and/or your Unix Session! Do you wish to proceed?");
+  } else {
+    answer = 'true';
+  }
+
+  if ( answer ) {
+    pushButton(0);
+ 
+    if ( isnormal ) {
+      lastsize = 'normal';
+    } else if ( ismax ) {
+      lastsize = 'max';
+    }
+    grabinfo();
+
+    eval("newURL = "+flagit+".location;");
+    temp = (newURL.toString()).indexOf("&width=");
+
+    if ( temp > 0 ) {
+      newURL = (newURL.toString()).substring(0,temp);
+    }
+
+    screen_width = top.normalscreenwidth;
+    screen_height = top.normalscreenheight;
+
+    eval( "document.tmpvar.locvar.value = '" + newURL + "&width=" + screen_width + "&height=" + screen_height + "';" );
+
+    top.frames[0].location ="minupperframeset.php3?browser=N6&clientID=106&AP="+AP;
+
+    AP = "";
+  }
+
+  javachoices('off');
+  cppchoices('off');
+  xmlchoices('off');
+  xslchoices('off');
+}
+
+function dotoolbar() {
+  checksize();
+  if (isnormal) {
+    lastsize = 'normal';
+  } else if (ismax) {
+    lastsize = 'max';
+  }
+  grabinfo();
+  shell=true;
+  top.currentfiletype = document.theindex.oldindex.value;
+  javachoices('off');
+  cppchoices('off');
+  xmlchoices('off');
+  xslchoices('off');
+}
+
+function openchat(val) {
+  eval("winda" + val +  " = window.open('/chat/newchat.cgi?CHATNAME=" + val + "&clientID=" + top.clientID + "','winda','directories=no,toolbar=no,menubar=no,location=no,status=yes,width=630,height=480');");
+  if (!isie4andnt) {
+    eval("winda" + val + ".moveTo(0,0);");
+  }
+  eval("winda" + val + ".focus();");   
+}
+        
+function openchatall() {
+  showall = window.open('http://www.useractive.com/certificate/chat/chat.pl','showall','directories=no,toolbar=no,menubar=no,location=no,width=635,height=450,scrollbars=yes,status=yes,menubar=no');
+  if (!isie4andnt) {
+    showall.moveTo(0,0);
+  }
+  showall.focus();
+}
+
+if (navigator.appName == "Netscape") {
+  isNav4 = true;
+  NavDocCorrection = "document.";
+}
+if (navigator.userAgent.indexOf("MSIE") > 0) {
+  isIE4 = true;
+}
+
+isie4andnt = false;
+if (navigator.userAgent.indexOf("NT 4.0") == -1) {
+  isie4andnt = true
+}
+
+if (isNav4) {
+  thewidth = .7*screen.availWidth;
+  theheight = .7*screen.availHeight;
+  thewidth = thewidth - thewidth%1;
+  theheight = theheight - theheight%1;
+} else if (isIE4) {
+  thewidth = eval(.65*screen.availWidth);
+  theheight = eval(.65*screen.availHeight);
+  thewidth = thewidth-thewidth%1;
+  theheight = theheight-theheight%1;
+} else {
+  thewidth = 400;
+  theheight = 400;
+}
+
+function newsize(getheight,getwidth) {
+  thewidth = getwidth;
+  theheight = getheight;
+}
+
+function addA() {
+   checksize();
+   thebase = GetFBasePath() + GetFDir();
+   applystring="change_size";
+   getfileinfo(0);
+   whichoption = eval(flagit + ".document.whichfile.whichtype.options.selectedIndex");
+
+   if (whichoption == 0 || whichoption == 1) { // HTML or Parse
+      currentvalue = eval(flagit + ".document.info.words.value");
+      var period = ".";
+      first = currentvalue.toLowerCase().indexOf("<title>");
+      last = currentvalue.toLowerCase().indexOf("</title>");
+
+      if (first != -1) {
+         last += 8;
+         thetitle = currentvalue.substring(first+7,last-8);
+      } else {
+         thetitle = "";
+      }
+
+      incr = 0;
+      calc[incr] = null;
+
+      if (0) {
+         eval("calc[" + incr  + "] = window.open('','calc','scrollbars,toolbar=no,location=no,directories=no,status=yes,menubar=yes,resizable=yes,width=" + thewidth + ",height=" + theheight + "');");
+
+         if (!isie4andnt) {
+            calc[incr].moveTo(0,0);
+         }
+
+         calc[incr].document.open();
+         calc[incr].document.writeln("<head><title>" + thetitle + "</title></head>");
+         calc[incr].document.writeln("<frameset rows=*,50 noresize><frame name=userpage marginheight=0 marginwidth=0 src=pre.html><frame name=bottom scrolling='no' frameborder='no' marginheight=0 src=pre2.html marginwidth=0></frameset>");
+         calc[incr].document.close();
+         calc[incr].focus();
+      } else if (whichoption == 0 || whichoption == 1) {
+         if ( whichoption == 0 || top.HFiles[GetModeIndex()][GetFileIndex()].fmode >= 0) {
+            eval("calc[" + incr  + "] = window.open('','calc','scrollbars,toolbar=no,location=no,directories=no,status=yes,menubar=yes,resizable=yes,width=" + thewidth + ",height=" + theheight + "');");
+
+            if (!isie4andnt) {
+               calc[incr].moveTo(0,0);
+            }
+
+            calc[incr].document.open();
+            checksize();
+
+            if (whichoption == 0) {
+               document.info.PTYPE.value = 'html';
+            } else {
+               document.info.PTYPE.value = top.HFiles[GetModeIndex()][GetFileIndex()].fmodetext;
+            }
+
+            document.info.myaction.value = 'preview.php';
+            document.info.words.value = eval(flagit + ".document.info.words.value");
+            calc[incr].document.writeln("<head><title>" + thetitle + "</title></head>");
+            calc[incr].document.writeln("<frameset rows=*,50 noresize><frame name=prelim marginheight=0 marginwidth=0 src='loading.php'><frame name=bottom scrolling='no' frameborder='no' marginheight=0 src=pre2.html marginwidth=0></frameset>");
+            calc[incr].document.close();
+            calc[incr].focus();
+            calc[incr].parent.document.title = thetitle;
+         } else {
+            alert("Please choose a Parsed file type at the bottom of CodeRunner");
+         }
+      }
+   } else if (whichoption == 3) { // C/C++
+      if (top.HFiles[GetModeIndex()][GetFileIndex()].fmode >= 0) {
+         document.info.compiletype.value = top.HFiles[GetModeIndex()][GetFileIndex()].fmodetext;
+         opens('debug',0);
+      } else {
+         alert("Please choose a C/C++ Type at the bottom of CodeRunner");
+      }
+   } else if (whichoption == 4) { // Java
+      if (top.HFiles[GetModeIndex()][GetFileIndex()].fmode >= 0) {
+         document.info.JTYPE.value = top.HFiles[GetModeIndex()][GetFileIndex()].fmodetext;
+         opens('debug',0);
+      } else {
+         alert("Please choose a Java Type at the bottom of CodeRunner");
+      }
+   } else if (whichoption == 5) { // XML
+	   
+      if(top.HFiles[5][top.currentfile[5]].fmode == 0){
+         document.xmlsyntax.xml.value = eval(flagit + ".document.info.words.value");
+         var result = checkXMLSyntax(eval(flagit + ".document.info.words.value"));
+
+         calc[incr] = window.open('','calc','scrollbars,toolbar=no,location=no,directories=no,status=yes,menubar=yes,resizable=yes,width=' + thewidth + ',height=' + theheight);
+         calc[incr].document.open();
+         calc[incr].document.writeln("<html><body>"+result+"</body></html>");
+         calc[incr].document.close();
+         calc[incr].focus();
+         calc[incr].moveTo(0,0);
+      } else if(top.HFiles[5][top.currentfile[5]].fmode == 1) {
+         document.xmlvalidate.xml.value = eval(flagit + ".document.info.words.value");
+         var xml = eval(flagit + ".document.info.words.value");
+
+         calc[incr] = window.open('xmlvalidate.php?flagit='+flagit,'calc','scrollbars,toolbar=no,location=no,directories=no,status=yes,menubar=yes,resizable=yes,width=' + thewidth + ',height=' + theheight);
+         calc[incr].focus();
+         calc[incr].moveTo(0,0);
+      } else if(top.HFiles[5][top.currentfile[5]].fmode == 2){
+         top.HFiles[5][top.currentfile[5]].fcontent = eval(flagit + ".document.info.words.value");
+         document.xmltranslate.xml.value = top.HFiles[5][top.currentfile[5]].fcontent;
+         document.xmltranslate.xsl.value = top.HFiles[6][top.currentfile[6]].fcontent;
+
+         calc[incr] = window.open('translate.php?flagit='+flagit,'calc','scrollbars,toolbar=no,location=no,directories=no,status=yes,menubar=yes,resizable=yes,width=' + thewidth + ',height=' + theheight);
+         calc[incr].focus();
+         calc[incr].moveTo(0,0);
+      }
+   } else if (whichoption == 6) { // XSL
+      if(top.HFiles[6][top.currentfile[6]].fmode == 0) {
+         document.xmlsyntax.xml.value = eval(flagit + ".document.info.words.value");
+         var result = checkXMLSyntax(eval(flagit + ".document.info.words.value"));
+
+         calc[incr] = window.open('','calc','scrollbars,toolbar=no,location=no,directories=no,status=yes,menubar=yes,resizable=yes,width=' + thewidth + ',height=' + theheight);
+         calc[incr].document.open();
+         calc[incr].document.writeln("<html><body>"+result+"</body></html>");
+         calc[incr].document.close();
+         calc[incr].focus();
+         calc[incr].moveTo(0,0);
+      } else if(top.HFiles[6][top.currentfile[6]].fmode == 1){
+         document.xmlvalidate.xml.value = eval(flagit + ".document.info.words.value");
+         var xml = eval(flagit + ".document.info.words.value");
+
+         calc[incr] = window.open('xmlvalidate.php?flagit='+flagit,'calc','scrollbars,toolbar=no,location=no,directories=no,status=yes,menubar=yes,resizable=yes,width=' + thewidth + ',height=' + theheight);
+         calc[incr].focus();
+         calc[incr].moveTo(0,0);
+      } else if(top.HFiles[6][top.currentfile[6]].fmode == 2){
+         top.HFiles[6][top.currentfile[6]].fcontent = eval(flagit + ".document.info.words.value");
+         document.xmltranslate.xml.value = top.HFiles[5][top.currentfile[5]].fcontent;
+         document.xmltranslate.xsl.value = top.HFiles[6][top.currentfile[6]].fcontent;
+
+         calc[incr] = window.open('translate.php?flagit='+flagit,'calc','scrollbars,toolbar=no,location=no,directories=no,status=yes,menubar=yes,resizable=yes,width=' + thewidth + ',height=' + theheight);
+         calc[incr].focus();
+         calc[incr].moveTo(0,0);
+      }
+   } else if (whichoption == 7) { // text
+      // text mode, do nothing
+   } else if (whichoption == 8) { // MDX
+      eval('mdx = ' + flagit + ".document.info.words.value");
+      document.getElementById("tbSchemaNum").value = parseInt(document.getElementById("tbSchemaNum").value) + 1;
+      document.getElementById("tbSchema").value = top.HFiles[5][top.currentfile[5]].fcontent;
+      document.getElementById("tbMDX").value = mdx;
+      document.getElementById("frmMDXQuery").submit();
+   } else {
+      opens('debug',0);
+   }
+}
+
+function checkXMLSyntax(txt) {
+   var error_message = "No errors found.";
+
+   if (window.ActiveXObject) { // IE
+      var xmlDoc = new ActiveXObject("Microsoft.XMLDOM");
+      xmlDoc.async="false";
+      xmlDoc.loadXML(txt);
+
+      if(xmlDoc.parseError.errorCode!=0) {
+         error_message = "XML Parsing Error: " + xmlDoc.parseError.reason + "<br />";
+         error_message = error_message + "Line Number: " + xmlDoc.parseError.line + ", Column: " + xmlDoc.parseError.linepos;
+
+         var arr = txt.split("\n");
+         error_message = error_message + "<br /><br /><div style='margin-left:30px;font-family:monospace;'><pre>" + arr[xmlDoc.parseError.line - 1].replace(/</g, '&lt;').replace(/>/g, '&gt;') + "\n";
+
+         for(var i = 0; i < xmlDoc.parseError.linepos - 1; i++) {
+            error_message = error_message + " ";
+         }
+
+         error_message = error_message + "^</pre></div>";
+      }
+   } else if (document.implementation.createDocument) { // compliant browsers
+      var parser = new DOMParser();
+      var xmlDoc = parser.parseFromString(txt,"text/xml");
+
+      if (xmlDoc.documentElement.nodeName=="parsererror") {
+         var mesg = xmlDoc.documentElement.childNodes[0].nodeValue;
+         mesg = mesg.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+         var arr = mesg.split("\n");
+         error_message = arr[0] + "<br />" + arr[2]; // arr[1] is the location of the error, which we don't care about
+
+         var line = parseInt(arr[2].replace(/Line Number (\d+), Column \d+:/, "$1")) - 1;
+         var col = parseInt(arr[2].replace(/Line Number \d+, Column (\d)+:/, "$1")) - 1;
+
+         arr = txt.split("\n");
+         error_message = error_message + "<br /><br /><div style='margin-left:30px;'><pre>" + arr[line].replace(/</g, '&lt;').replace(/>/g, '&gt;') + "\n";
+
+         for(var i = 0; i < col; i++) {
+            error_message = error_message + " ";
+         }
+
+         error_message = error_message + "^</pre></div>";
+      }
+   } else {
+      alert('Your browser cannot handle XML validation');
+   }
+
+   return error_message;
+}
+
+function addB() {
+  calc[incr].userpage.document.close();
+  calc[incr].userpage.document.open();
+  calc[incr].userpage.document.write("<base href=" + thebase + ">");
+  calc[incr].userpage.document.write(currentvalue);
+  top.document.title = calc[incr].userpage.document.getElementsByTagName("title").item(0);
+alert(top.document.title);
+  calc[incr].userpage.document.close();
+}
+
+function addC() {
+  calc[incr].bottom.document.open();
+  eval("calc[" + incr + "].bottom.document.write('<body bgcolor=550000 text=white link=white vlink=white><form><table border=0 width=100%><tr><td nowrap align=left width=25%><input type=button value=" + applystring + " onClick=top.opener.newsizes(document.forms[0].aheight.value,document.forms[0].awidth.value);> <font size=-1><a href=javascript:top.opener.widthhelp();>WIDTH</a>:</font><input size=4 type=text name=awidth value=" + thewidth + "> <font size=-1><a href=javascript:top.opener.heighthelp();>HEIGHT</a>:</font><input size=4 type=text name=aheight value=" + theheight + "> &nbsp;</td><td align=center><input value=BACK type=button onclick=parent.parent.close(this.window)></td><td width=25%> </td></tr></table></form></body>');");
+  calc[incr].bottom.document.close();
+}
+
+
+
+function addD() {
+  calc[incr].calc3.frames[1].document.open();
+  eval("calc[incr].calc3.bottom.document.write('<body bgcolor=550000 text=white link=white vlink=white><form><table border=0 width=100%><tr><td nowrap align=left width=25%><input type=button value=" + applystring + " onClick=top.opener.newsizes(document.forms[0].aheight.value,document.forms[0].awidth.value);> <font size=-1><a href=javascript:top.opener.widthhelp();>WIDTH</a>:</font><input size=4 type=text name=awidth value=" + thewidth + "> <font size=-1><a href=javascript:top.opener.heighthelp();>HEIGHT</a>:</font><input size=4 type=text name=aheight value=" + theheight + "> &nbsp;</td><td align=center><input value=BACK type=button onclick=parent.parent.close(this.window)></td><td width=25%> </td></tr></table></form></body>');");
+  calc[incr].calc3.frames[1].document.close();
+}
+
+function newsizes(a,b) {
+  if (isNaN(a)||isNaN(b)) {
+    calc[incr].alert("You must use numbers for the height and width");
+  } else {
+    if (!((a==theheight)&&(b==thewidth))) {
+      if (calc[incr].confirm("Are you sure you want to change the Preview size for this session?")) {
+        newsize(a,b);
+        setTimeout("addA()",500);
+      }
+    }
+  }
+}
+
+incr2 = 0;
+
+function opens(which,state) {
+  checksize();
+  currentvalue = eval(flagit + ".document.info.words.value");
+
+  if (which == 'debug') {
+    document.info.DEBUG.value = 'yes';
+  } else {
+    document.info.DEBUG.value = 'no';
+  }
+  document.info.myaction.value = 'prelim.php';
+
+  getfileinfo(state);
+  document.info.words.value = currentvalue;
+
+  prelim = null;
+  prelim = window.open("loading.php","prelim","scrollbars,toolbar=no,location=no,directories=no,status=no,menubar=no,resizable=yes,width=480,height=420");
+
+  if (!isie4andnt) {
+    prelim.moveTo(0,0);
+  }
+  prelim.focus();
+}
+
+function erase() {
+  checksize();
+  if (confirm("Are you sure you want to erase everything in your \"Edit-Text\" area?")) {
+    eval(flagit + ".document.info.words.value = '';");
+    eval(flagit + ".document.whichname.whichfile.vale = '';");
+  }
+}
+
+incr3 = 0;
+
+function opening() {
+  checksize();
+  whatitis = eval(flagit + ".document.whichfile.whichtype.selectedIndex");
+  justchangehidden(whatitis);
+  prelim = null;
+  prelim = window.open("editform.php","prelim","scrollbars,toolbar=no,location=no,directories=no,status=no,menubar=no,resizable=yes,width=480,height=420");
+
+  if (!isie4andnt) {
+    prelim.moveTo(0,0);
+  }
+  prelim.focus();
+  prelim.document.close();
+}
+
+function widthhelp() {
+  calc[incr].alert("You can customize the WIDTH of the preview window by changing the numbers. The WIDTH is the number of pixels across. (PC users: You can Maximize the Width and Height by erasing the numbers and leaving them blank)");
+}
+
+function heighthelp() {
+  calc[incr].alert("You can customize the HEIGHT of the preview window by changing the numbers. The HEIGHT is the number of pixels across.  (PC users: You can Maximize the Width and Height by erasing the numbers and leaving them blank)");
+}
+
+function getfileinfo (state) {
+  checksize();
+  theindexis = eval(flagit + ".document.whichfile.whichtype.options.selectedIndex");
+  if (state==0) {
+    document.info.FTYPE.value = eval(flagit + ".document.whichfile.whichtype.options[" + theindexis + "].value");
+  } else {
+    document.info.FTYPE.value = whichstate;
+  }
+  eval("fileindex = " + flagit + ".document.whichname.whichfile.options.selectedIndex;");
+  document.info.FNAME.value = processname(eval(flagit + ".document.whichname.whichfile.options[fileindex].text"));
+  SetDirPerl();
+}
+
+function processname (name) {
+  newname = name;
+  while (newname.indexOf(" ") != -1) {
+    spaceloc = newname.indexOf(" ");
+    newname = newname.substring(0,spaceloc) + newname.substring(spaceloc+1);
+  }
+  return newname;
+}
+
+function quicksave() {
+  checksize();
+  getfileinfo(0);
+  document.info.words.value=eval(flagit + ".document.info.words.value");
+  if ((!namechanged)&&!(document.info.FNAME.value=="")) {
+   var words = document.info.words.value.replace(/\+/g, '**trishplus**').replace(/\&/g, '**trishamp**');
+   var dir = document.info.dir.value;
+   var filename = document.info.FNAME.value;
+   var params = 'dir='+dir+'&FNAME='+filename+'&words='+words;
+   var xmlhttp;
+
+   if(window.XMLHttpRequest) {
+      xmlhttp = new XMLHttpRequest();
+   } else if(window.ActiveXObject) {
+      xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+   } else {
+      alert("Your browser doesn't support AJAX.");
+   }
+
+   xmlhttp.open('POST', 'quicksave.php', true);
+
+   //Send the proper header information along with the request
+   xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+   xmlhttp.setRequestHeader("Content-length", params.length);
+   xmlhttp.setRequestHeader("Connection", "close");
+
+   xmlhttp.send(params);
+  } else {
+    opens('save',0);
+  }
+}
+
+shell=false;
+menuCount = 5;
+
+function showTelnet(which) {
+  checksize();
+  grabinfo();
+  screen_height = 1800;
+
+  javachoices('off');
+  cppchoices('off');
+  xmlchoices('off');
+  xslchoices('off');
+
+  for (x=2; x<5; x++) {
+   if (x==which) {
+
+	  eval(flagit + ".document.getElementById('topbar" + x + "').style.top = 0;");
+	  eval(flagit + ".document.getElementById('telnetspan" + x + "').style.top = 22;");
+
+	eval("var telnetLoc = " + flagit + ".document.getElementById('telnet" + x +"')");
+	if (telnetLoc.src.indexOf("blank.html") >= 0)
+	{
+	  telnetLoc.src = "mindterm.php?t=" + x + "&h=" + telnetLoc.style.height + "&w=" + telnetLoc.style.width;
+	}	
+
+   } else {
+	  eval(flagit + ".document.getElementById('telnetspan" + x + "').style.top = "+screen_height+";");
+	  eval(flagit + ".document.getElementById('topbar" + x + "').style.top = "+screen_height+";");
+   }
+  }
+ 
+    eval(flagit + ".document.getElementById('witchy').style.top = "+screen_height+";");
+    eval(flagit + ".document.getElementById('selectlayer').style.top = "+screen_height+";");
+    eval(flagit + ".document.getElementById('selectlayer2').style.top = "+screen_height+";");
+    pushButton(which);
+    
+
+  eval( "selInd =" + flagit + ".document.whichfile.whichtype.options.selectedIndex;" );
+  eval( "selInd2 = " + flagit + ".document.whichfile.whichtype.options[" + selInd + "].value;" );
+  eval( "lastMode = '"+selInd2+"';" );
+}
+
+function showCode() {
+  screen_height = 800;
+
+  if ( ELoaded == true ) {
+    eval(flagit + ".document.getElementById('witchy').style.top = 0;");
+    eval(flagit + ".document.getElementById('selectlayer').style.top = 51;");
+    eval(flagit + ".document.getElementById('selectlayer2').style.top = 51;");
+    eval(flagit + ".movebuttons();");
+
+    for (x=2; x<5; x++) {
+      eval(flagit + ".document.getElementById('telnetspan" + x + "').style.top = "+screen_height+";");
+      eval(flagit + ".document.getElementById('topbar" + x + "').style.top = "+screen_height+";");
+    }
+
+    pushButton(1);
+  }
+
+  if ( lastMode ) {
+    if ( lastMode == 'parsed' ) {
+      javachoices('off');
+      cppchoices('off');
+      xmlchoices('off');
+      xslchoices('off');
+    } else if ( lastMode == 'java' ) {
+      javachoices('on');
+      cppchoices('off');
+      xmlchoices('off');
+      xslchoices('off');
+    } else if ( lastMode == 'c' ) {
+      javachoices('off');
+      cppchoices('on');
+      xmlchoices('off');
+      xslchoices('off');
+    } else if ( lastMode == 'xml' ) {
+      javachoices('off');
+      cppchoices('off');
+      xmlchoices('on');
+      xslchoices('off');
+    } else if ( lastMode == 'xsl' ) {
+      javachoices('off');
+      cppchoices('off');
+      xmlchoices('off');
+      xslchoices('on');
+    } else if ( lastMode == 'wml' ) {
+      javachoices('off');
+      cppchoices('off');
+      xmlchoices('off');
+      xslchoices('off');
+    }
+    lastMode = '';
+  }
+}
+
+function bringback( which ) {
+ grabinfo();
+
+
+ /* Check to see if minimized. If so, restore to normal */
+ editor=top.frames[0].frames[1].document.getElementById("middleFrameSet");
+ if ("*,0" ==  editor.rows) {
+   top.frames[0].frames[1].document.getElementById("middleFrameSet").rows = "*,58%";
+   top.frames[0].document.getElementById("mainframe").rows = "27,*";
+ }
+
+  if ( document.getElementById("minbutton" + which).className == 'menuUp' ) {
+    buttonStatus = 'up';
+  } else {
+    buttonStatus = 'down';
+  }
+
+  if ( which == 1 ) {
+    if ( buttonStatus == 'down' ) {
+      pushButton(0);
+      editor.rows = "*,0";
+      top.frames[0].document.getElementById("mainframe").rows = "27,*";
+    } else {
+
+      if ( document.getElementById('minbutton5').className != 'menuUp' ){
+
+      } else {
+        if ( AP ) {
+          showCode();
+         
+        } else {
+
+        }
+      }
+      pushButton(which);
+    }
+    winapps = false;
+  } else if ( 2 <= which <= 4 ) {
+    if ( buttonStatus == 'up' ) {
+      if ( document.getElementById('minbutton2').className == 'menuUp' || ( document.getElementById('minbutton2').className == 'menuDown' && ELoaded == true ) ) {
+        if ( ismin == false ) {
+          if ( AP ) {
+            showTelnet(which);
+          } else {
+            AP = 'telnet' + which;
+            ELoaded = true;
+
+            javachoices('off');
+            cppchoices('off');
+            xmlchoices('off');
+            xslchoices('off');
+	    showTelnet(which);
+          }
+          pushButton(which);
+        } else {
+          if ( lastsize == 'normal' ) {
+            donormal();
+          } else {
+            domax();
+          }
+        }
+      }
+    } else {
+//      pushButton(0);
+//      domin();
+    }
+    winapps = false;
+  } else if ( which == 5 ) {
+    if ( buttonStatus == 'up' ) {
+      if ( document.getElementById('minbutton5').className == 'menuUp' || ( document.getElementById('minbutton3').className == 'menuDown') ) {
+        winapps = true;
+        if ( ismin == false ) {
+          eval("screen_width = " + flagit + ".document.body.clientWidth;");
+          eval("screen_height = " + flagit + ".document.body.clientHeight;");
+          document.tmpvar.locvar.value = "launch.php3?menuTitleColor=6D1212&clientName=O'Reilly School of Technology&clientID=106&browser=N6&AP="+AP+"&width="+screen_width+"&height="+screen_height;
+          eval(flagit + ".location = '"+document.tmpvar.locvar.value+"';");
+          AP = '';
+        } else {
+          if ( lastsize == 'normal' ) {
+            donormal();
+          } else {
+            domax();
+          }
+        }
+        javachoices('off');
+        cppchoices('off');
+        xmlchoices('off');
+        xslchoices('off');
+      }
+      pushButton(4);
+    } else {
+//      pushButton(0);
+//      domin();
+    }
+  }
+}
+
+function pushButton( which ) {
+  for ( i = 1; i <= menuCount; i++ ) {
+    if ( i == which ) {
+
+      document.getElementById("minbutton" + i).className = 'menuDown';
+    } else {
+      document.getElementById("minbutton" + i).className = 'menuUp';
+    }
+  }
+}
+
+function pushButton2( which ) {
+  for ( i = 1; i <= menuCount; i++ ) {
+    if ( i == which ) {
+var dudeat = eval("minbutton" + i);
+      document.getElementById("minbutton" + i).className = 'menuUp';
+    } else {
+      document.getElementById("minbutton" + i).className = 'menuDown';
+    }
+  }
+}
+
+function getcurrentfile() {
+  checksize();
+  return top.currentfile[GetModeIndex()];
+}
+
+function setcurrentfile() {
+  checksize();
+  top.currentfile[GetModeIndex()] = GetFileIndex();
+}
+
+function getcontent() {
+  checksize();
+  return eval(flagit + ".document.info.words.value");
+}
+
+function setcontent(content) {
+  checksize();
+  eval(flagit + ".document.info.words.value = content;");
+}
+
+//-->
+</script>
+
+<style type="text/css">
+<!--
+  HR {border-bottom:solid FFFFFF; border-width:1;}
+  .menuDown { border-color:555555 FFFFFF FFFFFF 555555; }
+  .menuUp { border-color:FFFFFF 555555 555555 FFFFFF; }
+//-->
+</style>
+
+<script language="JavaScript">
+<!--
+
+bName = navigator.appName;
+bVer = parseInt(navigator.appVersion);
+rwin = new Array();
+inc = 0;
+
+function findAndReplace() {
+  rwin[inc] = window.open("","rwin","width=500,height=150");
+  rwin[inc].document.open();
+  rwin[inc].document.write("<head><title>Find And Replace</title></head><body bgcolor=#dedede><form>Find:<br><input type=text size=60 name=find><br>Replace With:<input type=text size=60 name=replace><br><input type=checkbox name=casesens value='yes'> Case Sensitive<br><center><input type=button value='Continue' onclick=opener.doReplace(this.form.find.value,this.form.replace.value,this.form.casesens.checked);window.close()>&nbsp;&nbsp;&nbsp;<input type=button value='Cancel' onclick=window.close()></center>");
+  rwin[inc].document.close();
+
+  if (!isie4andnt) {
+    rwin[inc].moveTo(0,0);
+  }
+  rwin[inc].focus();
+  inc = inc + 1;
+}
+
+function doReplace(old_value,new_value,casesens) {
+  checksize();
+  if (confirm("Are you sure the you want to replace:\n'" + old_value + "'\nwith:\n'" + new_value + "'?")) {
+    currentvalue = eval(flagit + ".document.info.words.value");
+    user_input = currentvalue;
+    x = 0;
+    while (x != -1) {
+      if (casesens) { x = user_input.indexOf(old_value); }
+      else { x = user_input.toLowerCase().indexOf(old_value.toLowerCase()); }
+      if (x != -1) {
+        first = user_input.substring(0,x);
+        last = user_input.substring(x + old_value.length);
+        user_input = first + new_value + last;
+      }
+    }
+    eval(flagit + ".document.info.words.value  = user_input;");
+  }
+}
+
+gwin = new Array();
+incre = 0;
+
+function gotoline() {
+  incre=incre + 1;
+  gwin[incre] = window.open("","gw","width=700,height=200");
+  gwin[incre].document.open();
+  gwin[incre].document.write("<head><title>Go to Line</title></head><body bgcolor=#dedede><form name=theform onsubmit=' return false;'>Edit line number: <input type=text size=4 name=anumber>&nbsp;<input type=button onclick=opener.gettheline(this.form.anumber.value) value='Get the Line'>&nbsp;&nbsp;<br>Here is the line:<br><textarea cols=75 rows=3 name=replacetext></textarea><br><center><input type=button value='Replace the line' onclick=opener.doreplacetheline(this.form.anumber.value,this.form.replacetext.value)>&nbsp;&nbsp;&nbsp;<input type=button value='close' onclick=window.close()></center>");
+  gwin[incre].document.close();
+  if (!isie4andnt) {
+    gwin[incre].moveTo(0,0);
+  }
+  gwin[incre].focus();
+}
+
+function gototheline(thenumber) {
+  typeo = navigator.userAgent;
+  if (!(typeo.indexOf("Win") == -1)) {
+    thenum = 12*(thenumber);
+  } else {
+    thenum=11*(thenumber);  
+  }
+  eval("parent.frames['take'].scroll(0," + thenum + ");");
+  gwin[incre].close();
+}
+
+thefirstpart="";
+thelastpart ="";
+itsokaynow = false;
+
+function gettheline(thenumber) {
+  var doc = eval(flagit + ".document.info.words.value");
+  var newline =  (doc.indexOf("\r\n") >= 0) ? "\r\n" : "\n";
+
+  var lines = doc.split(newline);
+  itsokaynow = true;
+  if (isNaN(thenumber)) {
+    alert( thenumber + " is not a number.");
+    itsokaynow = false;
+  }
+  var line = thenumber;
+  line = line - 1;
+  if (line > lines.length || line < 1)
+    {
+      alert("Line #" + thenumber + " is not in your document.");
+      itsokaynow = false;
+    }
+
+  if (itsokaynow)
+  {
+    
+    gwin[incre].document.theform.replacetext.value = lines[line]; //.replace(/\r/,"");
+  }
+
+  return;
+
+  if (isNaN(thenumber)) {
+    alert( thenumber + "is not a number");
+    itsokaynow = false;
+  } else {
+    userinput = eval(flagit + ".document.info.words.value");
+    userinput = escape(userinput);
+
+    wholelength = userinput.length;
+    if (thenumber<wholelength) {
+      n=1;
+      typeo = navigator.userAgent;
+
+      if (!(typeo.indexOf("Win") == -1)) {
+        theendstring = "%0D%0A";
+        theoffset = 6;
+      } else {
+        theendstring = "%0A";  
+        theoffset = 3;
+      }
+      lastplace = 0;
+      thefirstpart = "";
+      thelastpart = "";
+      while (n < thenumber) {
+        nextplace = userinput.indexOf(theendstring) + theoffset;
+        thefirstpart = thefirstpart + userinput.substring(lastplace,nextplace);
+        userinput = userinput.substring(nextplace,wholelength);
+        n++;
+      }
+      if (userinput.indexOf(theendstring) == -1) {
+         finalplace = userinput.length;
+      }
+      else {
+         finalplace = userinput.indexOf(theendstring) + theoffset;
+      }
+      theline=userinput.substring(0,finalplace);
+      theline = unescape(theline);
+      thelastpart = userinput.substring(finalplace,wholelength);
+      thelastpart = unescape(thelastpart);
+      thefirstpart = unescape(thefirstpart);
+      gwin[incre].document.theform.replacetext.value = theline;
+      itsokaynow = true;
+    } else {
+      alert(thenumber + "is too large");
+    }
+  }
+}
+
+function doreplacetheline(thenumber,newlinevalue) {
+  checksize();
+
+  var doc = eval(flagit + ".document.info.words.value");
+  var newline =  (doc.indexOf("\r\n") >= 0) ? "\r\n" : "\n";
+  var lines = doc.split(newline);
+  itsokaynow = true;
+  if (isNaN(thenumber)) {
+    alert( thenumber + " is not a number.");
+    itsokaynow = false;
+  }
+  var line = thenumber;
+  line = line - 1;
+  if (line > lines.length || line < 1)
+    {
+      alert("Line #" + thenumber + " is not in your document.");
+      itsokaynow = false;
+    }
+
+  if (itsokaynow)
+  {
+    lines[line] = newlinevalue;
+    eval(flagit + ".document.info.words.value = lines.join(newline)");
+  }
+
+  //eval(flagit + ".document.info.words.value = thefirstpart + newlinevalue + thelastpart;");
+}
+
+var oldmode = 0;
+var oldfile = 0;
+
+function changetype(mode) {
+  checksize();
+
+  top.HFiles[oldmode][oldfile].fcontent = getcontent();
+  for (i=0; i<top.HFiles[oldmode].length; i++) {
+    top.HFiles[oldmode][i].fname = eval(flagit + ".document.whichname.whichfile.options[i].text");
+  }
+
+  setcontent(top.HFiles[mode][getcurrentfile()].fcontent);
+  for (i=0; i<top.HFiles[mode].length; i++) {
+    eval(flagit + ".document.whichname.whichfile.options[i].text = top.HFiles[mode][i].fname;");
+  }
+  oldmode = mode;
+  oldfile = getcurrentfile();
+
+  setradiomode();
+}
+
+function justchangehidden(there) {
+  eval("document.savingstuff.elements[" + there + "].value =" + flagit + ".document.info.words.value;");
+  eval("document.savingname.elements[" + there + "].value =" + flagit + ".document.whichname.whichfile.value;");
+}
+
+function setFlag() {
+  checksize();
+
+  if ( AP ) {
+    ELoaded = true;
+
+  }
+}
+
+//-->
+</script>
+
+</head><body onload="top.loading();" bgcolor="#cccccc">
+<form action="perlprelim.php" name="info" target="prelim" method="post">
+<input name="words" type="hidden">
+<input name="myaction" type="hidden">
+<input name="FNAME" type="hidden">
+<input name="FTYPE" type="hidden">
+<input name="PTYPE" type="hidden">
+<input name="JTYPE" type="hidden">
+<input name="XTYPE" type="hidden">
+<input name="X2TYPE" type="hidden">
+<input name="courseid" value="112" type="hidden">
+<input name="dir" type="hidden">
+<input name="DEBUG" value="no" type="hidden">
+<input name="compiletype" value="exe" type="hidden">
+</form>
+
+<form action="cgitest/parse.cgi" target="userpage" method="post" name="xmlsyntax">
+<input name="xml" value="" type="hidden">
+</form>
+
+<form action="cgitest/parse.cgi" target="userpage" method="post" name="xmlvalidate">
+<input name="xml" value="" type="hidden">
+<input name="validate" value="yes" type="hidden">
+</form>
+
+<form action="cgitest/translate.cgi" target="userpage" method="post" name="xmltranslate">
+<input name="xsl" value="" type="hidden">
+<input name="xml" value="" type="hidden">
+</form>
+
+<form action="cgitest/parse.cgi" target="userpage" method="post" name="textsyntax">
+<input name="xml" value="" type="hidden">
+</form>
+<form action="https://useractive.com/mondrian/coderunner.jsp" target="_mdx" method="post" name="mdxquery" id="frmMDXQuery">
+<input name="schema" value="" id="tbSchema" type="hidden">
+<input name="schemaNum" value="0" id="tbSchemaNum" type="hidden">
+<input name="mdx" value="" id="tbMDX" type="hidden">
+<input name="n" value="1" type="hidden">
+</form>
+
+<form id="quickinfo" action="quicksave.php" name="quickinfo" method="post">
+<input name="words" type="hidden">
+<input name="myaction" type="hidden">
+<input name="FNAME" type="hidden">
+<input name="FTYPE" type="hidden">
+<input name="PTYPE" type="hidden">
+<input name="JTYPE" type="hidden">
+<input name="XTYPE" type="hidden">
+<input name="X2TYPE" type="hidden">
+<input name="dir" type="hidden">
+</form>
+
+<form name="tmpvar">
+<input name="locvar" value="editor.php3?browser=N6&amp;clientID=106&amp;AP=" type="hidden">
+</form>
+
+<form name="savename">
+<input name="FNAME" value="" type="hidden">
+</form>
+
+<form name="savingname">
+<input name="htmlname" value="" type="hidden">
+<input name="parsedname" value="" type="hidden">
+<input name="perlname" value="" type="hidden">
+<input name="cname" value="" type="hidden">
+<input name="javaname" value="" type="hidden">
+<input name="xmlname" value="" type="hidden">
+<input name="xslname" value="" type="hidden">
+<input name="textname" value="" type="hidden">
+<input name="mdxname" value="" type="hidden">
+</form>
+
+<form name="dirinfo">
+<input name="lastdir" type="hidden">
+<input name="lastarray" type="hidden">
+<input name="thebasepath" value="" type="hidden">
+</form>
+
+<form name="thedir">
+<input value="" name="htmldir" type="hidden">
+<input value="" name="parseddir" type="hidden">
+<input value="" name="perldir" type="hidden">
+<input value="" name="cdir" type="hidden">
+<input value="" name="javadir" type="hidden">
+<input value="" name="xmldir" type="hidden">
+<input value="" name="xsldir" type="hidden">
+<input value="" name="textdir" type="hidden">
+<input value="" name="mdxdir" type="hidden">
+</form>
+
+<form name="theindex">
+<input value="0" name="oldindex" type="hidden">
+</form>
+
+<form name="lasttype">
+<input name="whichtype" value="html" type="hidden">
+</form>
+
+<form name="savingstuff">
+
+<input name="htmlstuff" value="
+Type here. Erase these lines first." type="hidden">
+
+<input name="parsedstuff" value="
+Type here. Erase these lines first.
+Use the parsed file type to create and edit PHP." type="hidden">
+
+<input name="perlstuff" value="
+Type here. Erase these lines first.
+Create, Save and Debug Perl files." type="hidden">
+
+<input name="cstuff" value="
+Type here. Erase these lines first.
+Create, Save, Compile and Debug C and C++ files." type="hidden">
+
+<input name="javastuff" value="
+Type here. Erase these lines first.
+Create, Save, Compile and Debug Java files." type="hidden">
+
+<input name="xmlstuff" value="hoyoulisking" type="hidden">
+
+<input name="xslstuff" value="hoyoulisking3" type="hidden">
+
+<input name="textstuff" value="hoyoulisking2" type="hidden">
+<input name="mdxstuff" value="" type="hidden">
+</form>
+
+<span id="minbutton1" class="menuUp" onclick="bringback(1);" style="position: absolute; background-color: rgb(204, 204, 204); width: 100px; height: 16px; top: 2px; left: 4px; z-index: 3; font-family: arial; color: rgb(0, 0, 0); font-size: 9pt; visibility: visible; border-width: 1px; border-style: solid;"><center>Editor</center></span>
+
+<span id="minbutton2" class="menuUp" onclick="bringback(2);" style="position: absolute; background-color: rgb(204, 204, 204); width: 80px; height: 16px; top: 2px; left: 106px; z-index: 3; font-family: arial; color: rgb(0, 0, 0); font-size: 9pt; visibility: visible; border-width: 1px; border-style: solid;"><center>MySQL</center></span>
+
+<span id="minbutton3" class="menuUp" onclick="bringback(3);" style="position: absolute; background-color: rgb(204, 204, 204); width: 80px; height: 16px; top: 2px; left: 188px; z-index: 3; font-family: arial; color: rgb(0, 0, 0); font-size: 9pt; visibility: visible; border-width: 1px; border-style: solid;"><center>Unix</center></span>
+
+<span id="minbutton4" class="menuUp" onclick="bringback(4);" style="position: absolute; background-color: rgb(204, 204, 204); width: 80px; height: 16px; top: 2px; left: 270px; z-index: 3; font-family: arial; color: rgb(0, 0, 0); font-size: 9pt; visibility: visible; border-width: 1px; border-style: solid;"><center>Unix - 2</center></span>
+
+<span id="minbutton5" class="menuUp" onclick="bringback(5);" style="position: absolute; background-color: rgb(204, 204, 204); width: 80px; height: 16px; top: 2px; left: 352px; z-index: 3; font-family: arial; color: rgb(0, 0, 0); font-size: 9pt; visibility: hidden; border-width: 1px; border-style: solid;"><center>WinApps</center></span>
+
+<span id="javamode" style="position: absolute; visibility: hidden; top: 2px; left: 370px; color: white;">
+  <nobr><font color="#000000">
+  <form name="jtype">Java Type<b>:</b> <input name="whichjava" value="applet" selected="" type="hidden">Applet </form></font>
+<font color="#000000">  </font></nobr>
+</span>
+
+<span id="cppmode" style="position: absolute; visibility: hidden; top: 2px; left: 370px; color: white;">
+  <nobr><font color="#000000">
+  <form name="ctype">C/C++ Type<b>:</b> <input name="whichcpp" value="cgi" onclick="changecpp(0,'cgi');" type="radio">CGI <input name="whichcpp" value="exe" onclick="changecpp(1,'exe');" checked="checked" type="radio">EXE</form></font>
+<font color="#000000">  </font></nobr>
+</span>
+
+<span id="xmlmode" style="position: absolute; visibility: hidden; top: 2px; left: 370px; color: white;">
+  <nobr><font color="#000000">
+  <form name="xtype">XML<b>:</b> <input name="whichxml" value="checksyntax" onclick="changexml(0,'checksyntax');" checked="checked" type="radio">Check Syntax <input name="whichxml" value="validate" onclick="changexml(1,'validate');" type="radio">Validate <input name="whichxml" value="translate" onclick="changexml(2,'translate');" type="radio">Translate</form></font>
+<font color="#000000">  </font></nobr>
+</span>
+
+<span id="xslmode" style="position: absolute; visibility: hidden; top: 2px; left: 370px; color: white;">
+  <nobr><font color="#000000">
+  </font><form name="x2type"><font color="#000000">XSL<b>:</b> <input name="whichxsl" value="checksyntax" onclick="changexsl(0,'checksyntax');" checked="checked" type="radio">Check Syntax <input name="whichxsl" value="validate" onclick="changexsl(1,'validate');" type="radio">Validate <input name="whichxsl" value="translate" onclick="changexsl(2,'translate');" type="radio">Translate</font></form>
+<font color="#000000">  </font></nobr>
+</span>
+
+<script>
+
+thewidthis = document.body.clientWidth - 90;
+
+function changejava(indeces,values) {
+  setmode("jtype");
+  top.HFiles[GetModeIndex()][GetFileIndex()].fmode = indeces;
+  top.HFiles[GetModeIndex()][GetFileIndex()].fmodetext = values;  
+}
+
+function changecpp(indeces, values) {
+  setmode("ctype");
+  top.HFiles[GetModeIndex()][GetFileIndex()].fmode = indeces;
+  top.HFiles[GetModeIndex()][GetFileIndex()].fmodetext = values;  
+}
+
+function changexml(indeces, values) {
+	
+  setmode("xtype");
+  top.HFiles[GetModeIndex()][GetFileIndex()].fmode = indeces;
+  top.HFiles[GetModeIndex()][GetFileIndex()].fmodetext = values;  
+
+  if ( values=='checksyntax' || values=='validate' || values=='translate' ) {
+    eval(flagit + ".setimage('"+values+"')");
+  }
+}
+
+function changexsl(indeces, values) {
+  setmode("x2type");
+  top.HFiles[GetModeIndex()][GetFileIndex()].fmode = indeces;
+  top.HFiles[GetModeIndex()][GetFileIndex()].fmodetext = values;  
+
+  if ( values=='checksyntax' || values=='validate' || values=='translate' ) {
+    eval(flagit + ".setimage('"+values+"')");
+  }
+}
+
+function setmode(mode) {
+  checksize();
+  eval("radioform = document."+mode+".elements;");
+  for (i=0; i<radioform.length; i++) {
+    if (radioform[i].checked == true) {
+      top.HFiles[GetModeIndex()][GetFileIndex()].fmode = i;
+    }
+  }
+}
+
+function setradiomode() {
+  checksize();
+  if (top.modeform[GetModeIndex()]) {
+    eval("radioform = document." + top.modeform[GetModeIndex()] + ".elements;");
+    if (top.HFiles[GetModeIndex()][GetFileIndex()].fmode == -1) {
+      for (i=0; i<radioform.length; i++) {
+        radioform[i].checked = false;
+      }
+    } else {
+      radioform[top.HFiles[GetModeIndex()][GetFileIndex()].fmode].checked = true;
+    }
+  }
+}
+
+</script>
+</body></html>

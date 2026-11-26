@@ -1,0 +1,10 @@
+Introduction to PHP
+Lab 4, Project 1
+
+Here are your instructions:
+
+Repeat the task assigned in Project 1 of Lesson 3, but this time instead of using an IF/ELSE statement, use a SWITCH statement for your receipt.
+
+
+Copyright © 1997-2004 UserActive, Inc.     UserActive is a registered trademark of UserActive, Inc.     All rights reserved.
+

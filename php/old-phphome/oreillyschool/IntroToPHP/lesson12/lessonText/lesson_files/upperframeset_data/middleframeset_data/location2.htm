@@ -1,0 +1,786 @@
+<html><head><!-- Copyright (c) 1998-2010 O'Reilly Media, Inc. Unauthorized use is strictly
+                prohibited. None of this code or content can by copied without the express written
+                permission from O'Reilly Media, Inc. --><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="location2_data/Lab.css"><script type="text/javascript" src="location2_data/Lab.js"></script><script language="javascript"> var nextone = "http://" + window.location.hostname + "/cert/introphp/introphp13.html";
+                            </script><title>Introduction to PHP
+            Lesson 12</title></head><body style="font-size: 12px;" id="body"><a name="top"></a><table><tbody><tr><td class="resize">Font Size: <a href="#top" onclick="changeSize('smaller');" class="aS" title="Keep clicking to make fonts smaller">A</a><a href="#top" onclick="changeSize('larger');" class="aL" title="Keep clicking to make fonts larger">A</a></td><td class="title" widht="90%">Using Files<br>Introduction to PHP
+            Lesson 12</td></tr></tbody></table><hr>
+
+<p>
+So far, we've created a simple corporate contact form that accounts for user error and friendly reminders, 
+successful output, and sending of the proper 
+message. Pretty robust, but at the same time, you have to admit, it's pretty ugly.  And it's not the most professional-looking 
+interface on the web either.  
+</p>
+
+<p>
+In a perfect world, we'd have lots of time to keep tweaking the PHP 
+script to make every page look just so.  But in 
+most situations, you won't have the luxury of extra time, and you 
+probably won't even be allowed to dictate how the page looks.  
+Not when there's a graphic designer down the hall.
+Just the same, you don't want the graphic designer down the hall messing
+ with your PHP scripts either.  Here's 
+where <b>file templates</b> come in real handy.
+</p>
+
+<a name="h_01"></a><div class="heading">Including and Requiring Files</div><div class="headingText">
+
+<p>
+Fire up CodeRunner and open up the two files we were working on before:  <b>contact_form.php</b> and <b>contact.php</b>. 
+After you do this, switch CodeRunner to <b>HTML Mode</b>.  For just a moment, we're going to pretend that we are the 
+graphic designers down the hall.
+</p>
+
+<div class="listingBox"><div class="listingTitle">In HTML mode, type the following, in blue:</div><div class="listing"><pre><span class="blue">
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Acme, Inc.&lt;/title&gt;
+&lt;link rel="stylesheet" href="http://www.oreillyschool.com/resource/php_lesson.css" type="text/css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="topbar"&gt;
+ACME, INC.
+&lt;/div&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;td class="sidebar" valign="top"&gt;
+links go here
+&lt;/td&gt;&lt;td class="content"&gt;
+Content goes here
+
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;div class="bottombar"&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</span>
+</pre></div></div>
+   <p>PREVIEW this:
+      
+      <iframe src="location2_data/lesson12example1.htm" id="d23e97" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="200px" width="100%"></iframe>
+      
+   </p>
+
+   
+<p>
+What we have here is a basic "C-Clamp" design template for a corporate web page: logo on top, links on the side, 
+something on the bottom to wrap the content nicely, and a CSS file to add a little style (here we've provided one for you).
+This will make our contact form look slightly better than it did before.
+</p>
+
+<p>
+But how do you most easily place our content within this C-Clamp?  You could simply <i>embed</i> the HTML into the PHP 
+script itself, but this creates a big problem - if the graphic designer decides to make a change, you're stuck making 
+that same change in every PHP script you've written.  And if you work for a large corporation, this could mean dozens, 
+ introphp12.xml
+even hundreds of files.
+</p>
+
+<p>
+It would be great is if you could <i>reuse</i> the code, like when you create PHP functions.  
+</p>
+
+<div class="listingBox"><div class="listingTitle">In HTML mode, remove the second half of our C-Clamp:</div><div class="listing"><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Acme, Inc.&lt;/title&gt;
+&lt;link rel="stylesheet" href="http://www.oreillyschool.com/resource/php_lesson.css" type="text/css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="topbar"&gt;
+ACME, INC.
+&lt;/div&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;td class="sidebar" valign=top&gt;
+links go here
+&lt;/td&gt;&lt;td class="content"&gt;
+
+</pre></div></div>
+
+<p>
+Now, <b><i>SAVE</i></b> this file and name it <b>template_top.inc</b>. 
+</p>
+<table class="noteBox fBox "><tbody><tr><td class="noteTitle">Note</td><td class="note">
+Why use <b>.inc</b>?  Just for clarity - this isn't a complete HTML file, so no need to name it with a .html suffix.
+</td></tr></tbody></table>
+
+<div class="listingBox"><div class="listingTitle">In HTML mode, create a NEW file, containing the second half of our C-Clamp:</div><div class="listing"><pre><span class="blue">
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;div class="bottombar"&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</span>
+</pre></div></div>
+
+<p>
+<b><i>SAVE</i></b> this file and name it <b>template_bottom.inc</b>.  Now, switch CodeRunner to <b>PHP Mode</b>, 
+where your files <b>contact_form.php</b> and <b>contact.php</b> should be waiting patiently.
+</p>
+
+<div class="listingBox"><div class="listingTitle">In PHP mode, add the following to contact_form.php, in green:</div><div class="listing"><pre>&lt;?php
+
+<span class="green">
+   require($_SERVER['DOCUMENT_ROOT']."/template_top.inc"); 
+</span>
+
+if ($_GET['error'] == "1") {
+   $error_code = 1;  //this means that there's been an error and we need to notify the customer
+}
+
+?&gt;
+
+&lt;h3&gt;Contact ACME Corporation&lt;/h3&gt;
+&lt;?
+if ($error_code) {
+   echo "&lt;font color=red&gt;Please help us with the following:&lt;/font&gt;";
+}
+?&gt;
+<b>&lt;form method=GET action="contact.php"&gt;</b>
+&lt;table&gt;
+&lt;tr&gt;
+&lt;td align=right&gt;
+Name:
+&lt;/td&gt;
+&lt;td align=left&gt;
+&lt;input type=text size=25 name="name" value="&lt;? echo $_GET['name']; ?&gt;"&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['name'])) {
+   echo "&lt;b&gt;Please include your name.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=right&gt;
+Email:
+&lt;/td&gt;&lt;td align=left&gt;
+&lt;input type=text size=25 name="email" value="&lt;? echo $_GET['email']; ?&gt;"&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['email'])) {
+   echo "&lt;b&gt;Please include your email address.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=right&gt;
+Type of Request:
+&lt;/td&gt;
+&lt;td align=left&gt;
+&lt;select name="whoami"&gt;
+&lt;option value=""&gt;Please choose...
+&lt;option value="newcustomer"&lt;? 
+if ($_GET['whoami'] == "newcustomer") {
+   echo " selected";
+} 
+?&gt;&gt;I am interested in becoming a customer.
+&lt;option value="customer"&lt;? 
+if ($_GET['whoami'] == "customer") {
+   echo " selected";
+} 
+?&gt;&gt;I am a customer with a general question.
+&lt;option value="support"&lt;? 
+if ($_GET['whoami'] == "support") {
+   echo " selected";
+} 
+?&gt;&gt;I need technical help using the website.
+&lt;option value="billing"&lt;? 
+if ($_GET['whoami'] == "billing") {
+   echo " selected";
+} 
+?&gt;&gt;I have a billing question.
+&lt;/select&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['whoami'])) {
+   echo "&lt;b&gt;Please choose a request type.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=right&gt;
+Subject:
+&lt;/td&gt;
+&lt;td align=left&gt;
+&lt;input type=text size=50 max=50 name="subject" value="&lt;? echo $_GET['subject']; ?&gt;"&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['subject'])) {
+   echo "&lt;b&gt;Please add a subject for your request.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=right valign=top&gt;
+Message:
+&lt;/td&gt;
+&lt;td align=left&gt;
+&lt;textarea name="message" cols=50 rows=8&gt;
+&lt;? echo $_GET['message']; ?&gt;
+&lt;/textarea&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['message'])) {
+   echo "&lt;b&gt;Please fill in a message for us.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan=2 align=left&gt;
+How did you hear about us?
+&lt;ul&gt;
+&lt;input type=radio name="found" value="wordofmouth"&gt;Word of Mouth&lt;br&gt;
+&lt;input type=radio name="found" value="search"&gt;Online Search&lt;br&gt;
+&lt;input type=radio name="found" value="article"&gt;Printed publication/article&lt;br&gt;
+&lt;input type=radio name="found" value="website"&gt;Online link/article&lt;br&gt;
+&lt;input type=radio name="found" value="other"&gt;Other
+&lt;/ul&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan=2&gt;
+&lt;input type=checkbox name="update1" checked&gt;Please email me updates about your products.&lt;br&gt;
+&lt;input type=checkbox name="update2"&gt;Please email me updates about products from third-party partners.
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;TR&gt;
+&lt;TD colspan=2 align=center&gt;
+&lt;input type=submit value="SUBMIT"&gt;
+&lt;/TD&gt;&lt;/TR&gt;
+&lt;/TABLE&gt;
+<b>&lt;/form&gt;</b>
+
+<span class="green">
+&lt;?
+   require($_SERVER['DOCUMENT_ROOT']."/template_bottom.inc"); 
+?&gt;
+</span>
+
+</pre></div></div>
+
+<p>
+Be sure and <b><i>SAVE</i> contact_form.php</b>.
+</p>
+
+   <p>Now PREVEIW:
+      
+     <iframe src="location2_data/lesson12example2.htm" id="d23e561" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="650px" width="100%"></iframe>
+      
+   </p>
+
+<p>
+Even with the extreme simplicity of our C-Clamp template, this looks much better than it did before. 
+</p>
+
+<div class="observeBox"><div class="observeTitle">Take another look at the code:</div><div class="observe"><pre>
+   <span class="red">require(</span><span class="blue">$_SERVER['DOCUMENT_ROOT']."/template_top.inc"</span><span class="red">)</span>;
+
+</pre></div></div>
+
+<p>
+The PHP built-in function <b><span class="red">require()</span></b> takes a URL as its <span class="blue">parameter</span>, and imports all the data 
+from that URL into that exact place within the PHP code.  It's as if you had written the code right in.  
+</p>
+<p>
+We can do this with <b>contact.php</b> as well.
+</p>
+
+<div class="listingBox"><div class="listingTitle">In PHP mode, switch to contact.php and add the following green code:</div><div class="listing"><pre>
+&lt;?php
+
+<span class="green">#Remember, if you place any output before a <b>header()</b> call, you'll get an error.</span>
+#We used the superglobal $_GET here instead of the register globals, for safety
+if (!($_GET['name'] &amp;&amp; $_GET['email'] &amp;&amp; $_GET['whoami'] 
+      &amp;&amp; $_GET['subject'] &amp;&amp; $_GET['message'])) {
+
+   #with the header() function, no output can come before it.
+   #echo "Please make sure you've filled in all required information.";
+
+   $query_string = $_SERVER['QUERY_STRING'];
+   #add a flag called "error" to tell contact_form.php that something needs fixed
+   $url = "http://".$_SERVER['HTTP_HOST']."/contact_form.php?".$query_string."&amp;error=1";
+   header("Location: ".$url);
+   exit();  //stop the rest of the program from happening
+   
+}
+extract($_GET, EXTR_PREFIX_SAME, "get");
+#construct email message
+#we want a deadline 2 days after the message date.
+$deadline_array = getdate();
+$deadline_day = $deadline_array['mday'] + 2;
+
+$deadline_stamp = mktime($deadline_array['hours'],$deadline_array['minutes'],$deadline_array['seconds'],
+       $deadline_array['mon'],$deadline_day,$deadline_array['year']);
+$deadline_str = date("F d, Y", $deadline_stamp);
+
+$email_message = "Message Date: ".date("F d, Y h:i a")."
+	Please reply by: ".$deadline_str."
+	Name: ".$name."
+	Email: ".$email."
+	Type of Request: ".$whoami."
+	Subject: ".$subject."
+	Message: ".$message."
+	How you heard about us: ".$found."
+	User Agent: ".$_SERVER['HTTP_USER_AGENT']."
+	IP Address: ".$_SERVER['REMOTE_ADDR'];
+
+#construct the email headers
+$to = "support@acmeinc.com";  //for testing purposes, this should be YOUR email address.
+$from = $_GET['email'];
+$email_subject = "CONTACT #".time().": ".$_GET['subject'];
+
+#now mail
+mail($to, $email_subject, $email_message, "From: ".$from);
+
+<span class="green">
+   include($_SERVER['DOCUMENT_ROOT']."/template_top.inc");
+</span>
+
+echo "&lt;h3&gt;Thank you!&lt;/h3&gt;";
+echo "We'll get back to you by ".$deadline_str.".&lt;br&gt;";
+echo "Here is a copy of your request:&lt;br&gt;&lt;br&gt;";
+echo "CONTACT #".time().":&lt;br&gt;";
+echo "Message Date: ".date("F d, Y h:i a")."&lt;br&gt;";
+echo "Name: ".$name."&lt;br&gt;";
+echo "Email: ".$email."&lt;br&gt;";
+echo "Type of Request: ".$whoami."&lt;br&gt;";
+echo "Subject: ".$subject."&lt;br&gt;";
+echo "Message: ".$message."&lt;br&gt;";
+echo "How you heard about us: ".$found."&lt;br&gt;";
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = "update".$i;
+   echo $element_name.": ";
+   echo $$element_name;
+   echo "&lt;br&gt;";
+}
+
+echo "You are currently working on ".$_SERVER['HTTP_USER_AGENT'];
+echo "&lt;br&gt;The IP address of the computer you're working on is ".$_SERVER['REMOTE_ADDR'];
+
+<span class="green">
+   include($_SERVER['DOCUMENT_ROOT']."/template_bottom.inc");
+</span>
+
+?&gt;
+</pre></div></div>
+
+<p><b><i>SAVE</i> contact.php</b>.  Now when you view <b>contact_form.php</b> and submit the form, you should see 
+something like this:
+</p>
+
+   <p>
+      <iframe src="location2_data/lesson12example3.htm" id="d23e671" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="500px" width="100%"></iframe>
+      
+   </p>
+
+<table class="noteBox fBox "><tbody><tr><td class="noteTitle">Note</td><td class="note">
+This time, instead of <span class="red">require()</span> we used <span class="red">include()</span>.  What's the difference?  If for some reason the 
+URL doesn't exist, <span class="red">require()</span> will give you a PHP error, whereas <span class="red">include()</span> will just skip that URL.
+</td></tr></tbody></table>
+
+</div>
+
+<a name="h_02"></a><div class="heading">Reading and Writing Files</div><div class="headingText">
+
+<p>
+Now that we've got the web interface looking better, let's work on the email.  In this case, there's no clear-cut 
+beginning and ending template, rather, the data is peppered throughout the email.  So if we want to use a template with 
+this, we'll have to find a way to insert the data into the template, instead of the other way around.
+</p>
+
+<p>
+First, let's see how we want the template to look.  Switch to <b>HTML Mode</b>, and create a <b>text-only file</b> that 
+looks something like below.
+</p>
+
+<div class="listingBox"><div class="listingTitle">Make sure you're in HTML mode, and type the following into a new file:</div><div class="listing"><pre><span class="blue">
+You have just received a customer email.  Please respond to this email by #DEADLINE#.  
+Details are below:
+
+        Message Type: #WHOAMI#
+        Message Date: #DATE#
+            Name: #NAME#
+               Email: #EMAIL#
+          IP Address: #IP#
+            Platform: #AGENT#
+            
+&lt;b&gt;Subject: #SUBJECT#
+
+#MESSAGE#&lt;/b&gt;
+            
+This customer found us through #FOUND#.
+#CONTACT#
+
+</span>
+</pre></div></div>
+
+<p>
+<b><i>SAVE</i></b> this text file, and call it <b>email_template.txt</b>.  Now let's go back to <b>contact.php</b>.
+</p>
+
+<div class="listingBox"><div class="listingTitle">In PHP mode, switch to contact.php and make the following changes, in green:</div><div class="listing"><pre>
+&lt;?php
+
+<span class="green">
+function mail_message($data_array, $template_file, $deadline_str) {
+
+   <b>
+   #get template contents, and replace variables with data
+   $email_message = file_get_contents($template_file);
+   $email_message = str_replace("#DEADLINE#", $deadline_str, $email_message);
+   $email_message = str_replace("#WHOAMI#", $data_array['whoami'], $email_message);
+   $email_message = str_replace("#DATE#", date("F d, Y h:i a"), $email_message);
+   $email_message = str_replace("#NAME#", $data_array['name'], $email_message);
+   $email_message = str_replace("#EMAIL#", $data_array['email'], $email_message);
+   $email_message = str_replace("#IP#", $_SERVER['REMOTE_ADDR'], $email_message);
+   $email_message = str_replace("#AGENT#", $_SERVER['HTTP_USER_AGENT'], $email_message);
+   $email_message = str_replace("#SUBJECT#", $data_array['subject'], $email_message);
+   $email_message = str_replace("#MESSAGE#", $data_array['message'], $email_message);
+   $email_message = str_replace("#FOUND#", $data_array['found'], $email_message);
+    
+   #include whether or not to contact the customer with offers in the future
+   $contact = "";
+   if (isset($data_array['update1'])) {
+      $contact = $contact." Please email updates about your products.&lt;br/&gt;";
+   }   
+   if (isset($data_array['update2'])) {
+      $contact = $contact." Please email updates about products from third-party partners.&lt;br/&gt;";
+   }
+   $email_message = str_replace("#CONTACT#", $contact, $email_message);
+   </b>
+
+   #construct the email headers
+   $to = "support@acmeinc.com";  //for testing purposes, this should be YOUR email address.
+   $from = $data_array['email'];
+   $email_subject = "CONTACT #".time().": ".$data_array['subject'];
+
+   #now mail
+   mail($to, $email_subject, $email_message, "From: ".$from);
+  
+}
+</span>
+
+#Remember, if you place any output before a <b>header()</b> call, you'll get an error.
+#We used the superglobal $_GET here instead of the register globals, for safety
+if (!($_GET['name'] &amp;&amp; $_GET['email'] &amp;&amp; $_GET['whoami'] 
+      &amp;&amp; $_GET['subject'] &amp;&amp; $_GET['message'])) {
+
+   #with the header() function, no output can come before it.
+   #echo "Please make sure you've filled in all required information.";
+
+   $query_string = $_SERVER['QUERY_STRING'];
+   #add a flag called "error" to tell contact_form.php that something needs fixed
+   $url = "http://".$_SERVER['HTTP_HOST']."/contact_form.php?".$query_string."&amp;error=1";
+   header("Location: ".$url);
+   exit();  //stop the rest of the program from happening
+   
+}
+
+#we want a deadline 2 days after the message date.
+   $deadline_array = getdate();
+   $deadline_day = $deadline_array['mday'] + 2;
+
+   $deadline_stamp = mktime($deadline_array['hours'],$deadline_array['minutes'],$deadline_array['seconds'],
+       $deadline_array['mon'],$deadline_day,$deadline_array['year']);
+   $deadline_str = date("F d, Y", $deadline_stamp);
+
+<span class="green">
+//DOCUMENT_ROOT is the file path leading up to the template name.
+mail_message($_GET, $_SERVER['DOCUMENT_ROOT']."/email_template.txt", $deadline_str);
+</span>
+
+include($_SERVER['DOCUMENT_ROOT']."/template_top.inc");
+
+
+echo "&lt;h3&gt;Thank you!&lt;/h3&gt;";
+echo "We'll get back to you by ".$deadline_str.".&lt;br/&gt;";
+echo "Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;";
+echo "CONTACT #".time().":&lt;br/&gt;";
+echo "Message Date: ".date("F d, Y h:i a")."&lt;br/&gt;";
+echo "Name: ".$name."&lt;br/&gt;";
+echo "Email: ".$email."&lt;br/&gt;";
+echo "Type of Request: ".$whoami."&lt;br/&gt;";
+echo "Subject: ".$subject."&lt;br/&gt;";
+echo "Message: ".$message."&lt;br/&gt;";
+echo "How you heard about us: ".$found."&lt;br/&gt;";
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = "update".$i;
+   echo $element_name.": ";
+   echo $$element_name;
+   echo "&lt;br/&gt;";
+}
+
+echo "You are currently working on ".$_SERVER['HTTP_USER_AGENT'];
+echo "&lt;br/&gt;The IP address of the computer you're working on is ".$_SERVER['REMOTE_ADDR'];
+
+
+include($_SERVER['DOCUMENT_ROOT']."/template_bottom.inc");
+
+
+?&gt;
+</pre></div></div>
+
+<p>
+<b><i>SAVE</i> contact.php</b>, then view and submit the form in <b>contact_form.php</b>.  If you used your own 
+email address as the <span class="red">$to</span> variable, you should have received an email in your INBOX like before.  However, 
+this time it should look a little better.
+</p>
+
+   <p>You should have received an email like this:
+      <iframe src="location2_data/lesson12example4.htm" id="d23e817" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="425px" width="100%"></iframe>
+      
+   </p>
+
+
+<div class="observeBox"><div class="observeTitle">Take another look at the code:</div><div class="observe"><pre><b>function <span class="red">mail_message(</span><span class="blue">$data_array, $template_file, $deadline_str</span><span class="red">)</span> {
+
+   #get template contents, and replace variables with data
+   $email_message = <span class="red">file_get_contents(</span><span class="blue">$template_file</span><span class="red">)</span>;
+   $email_message = <span class="red">str_replace(</span><span class="blue">"#DEADLINE#", $deadline_str, $email_message</span><span class="red">)</span>;
+   $email_message = <span class="red">str_replace(</span><span class="blue">"#WHOAMI#", $data_array['whoami'], $email_message</span><span class="red">)</span>;
+
+.
+.
+.
+}
+.
+.
+.
+<span class="red">mail_message(</span><span class="blue">$_GET, $_SERVER['DOCUMENT_ROOT']."/email_template.txt", $deadline_str</span><span class="red">)</span>;
+</b>
+</pre></div></div>
+
+<p>
+Here, we created a function called <span class="red"><b>mail_message()</b></span>, which takes three 
+parameters -- <span class="blue">$data_array</span>, <span class="blue">$template_file</span>, and <span class="blue">$deadline_str</span>. 
+ <span class="blue"><b>$data_array</b></span> contains all the form data, because we pass the <b>$_GET</b> superglobal array into 
+ it.  <span class="blue"><b>$template_file</b></span> is the full path to the template file we want to use - in our case, we passed 
+ in the path to "<b>email_template.txt</b>" that we created earlier.  And <b><span class="blue">$deadline_str</span></b> is the formatted 
+ string of the date by which we want the message answered.
+</p>
+
+<p>
+We used the built-in PHP function <span class="red"><b>file_get_contents()</b></span> to import our email template file 
+into a string, <b>$email_message</b>.  Then, one by one, we replace each of our template variables with the 
+corresponding form data, using the built-in function <span class="red"><b>str_replace()</b></span>.  Go to php.net to read more 
+about <a href="http://us3.php.net/manual/en/function.file-get-contents.php" target="_blank">file_get_contents()</a>
+   or <a href="http://us3.php.net/manual/en/function.str-replace.php" target="_blank">str_replace()</a>. 
+   
+
+</p>
+
+<p>
+By making the support email easier to read -- and obtaining as much user information as possible -- you've improved 
+efficiency in Acme's customer support process.  Go ahead, demand a raise.  You deserve it.
+</p>
+
+</div>
+
+<a name="h_03"></a><div class="heading">Allowing Users to Download Files</div><div class="headingText">
+
+<p>
+To make things a little more interesting, it turns out that Acme wants every customer who sends in a support email to be 
+allowed to download its informational brochure, a PDF document.  
+</p>
+
+<p>
+Now, technically you could just include a link to the PDF document itself, if the document is in a web-accessible 
+directory.  However, most of the time corporations don't want their downloadable files to be in a public area for 
+anyone and everyone to download.  This is especially true when electronic documents are for purchase, like marketing 
+reports or copyrighted materials.  
+</p>
+
+<p>
+In your case, we've placed the brochure, called <b>acme_brochure.pdf</b>, in a hidden directory 
+called <b><span class="red">.php_files/</span></b> within your account.  You can't view this file through the web, but you need to 
+allow web users of your choosing to download it.  What do you do?
+</p>
+
+<div class="listingBox"><div class="listingTitle">In PHP Mode, create a new file, called download.php:</div><div class="listing"><pre><span class="green">
+&lt;?php
+
+$filepath = $_SERVER['DOCUMENT_ROOT']."/.php_files/acme_brochure.pdf";
+if (file_exists($filepath)) {
+   header("Content-Type: application/force-download");
+   header("Content-Disposition:filename=\"brochure.pdf\"");
+   $fd = fopen($filepath,'rb');
+   fpassthru($fd);
+   fclose($fd);
+}
+
+?&gt;
+</span>
+</pre></div></div>
+
+<p>
+<b><i>SAVE</i> download.php</b>.
+</p>
+
+<div class="listingBox"><div class="listingTitle">Now, switch back to contact.php and make the following changes, in green and blue:</div><div class="listing"><pre>&lt;?php
+
+function mail_message($data_array, $template_file, $deadline_str) {
+
+   #get template contents, and replace variables with data
+   $email_message = file_get_contents($template_file);
+   $email_message = str_replace("#DEADLINE#", $deadline_str, $email_message);
+   $email_message = str_replace("#WHOAMI#", $data_array['whoami'], $email_message);
+   $email_message = str_replace("#DATE#", date("F d, Y h:i a"), $email_message);
+   $email_message = str_replace("#NAME#", $data_array['name'], $email_message);
+   $email_message = str_replace("#EMAIL#", $data_array['email'], $email_message);
+   $email_message = str_replace("#IP#", $_SERVER['REMOTE_ADDR'], $email_message);
+   $email_message = str_replace("#AGENT#", $_SERVER['HTTP_USER_AGENT'], $email_message);
+   $email_message = str_replace("#SUBJECT#", $data_array['subject'], $email_message);
+   $email_message = str_replace("#MESSAGE#", $data_array['message'], $email_message);
+   $email_message = str_replace("#FOUND#", $data_array['found'], $email_message);
+    
+   #include whether or not to contact the customer with offers in the future
+   $contact = "";
+   if (isset($data_array['update1'])) {
+      $contact = $contact." Please email updates about your products.&lt;br/&gt;";
+   }   
+   if (isset($data_array['update2'])) {
+      $contact = $contact." Please email updates about products from third-party partners.&lt;br/&gt;";
+   }
+   $email_message = str_replace("#CONTACT#", $contact, $email_message);
+  
+
+   #construct the email headers
+   $to = "support@acmeinc.com";  //for testing purposes, this should be YOUR email address.
+   $from = $data_array['email'];
+   $email_subject = "CONTACT #".time().": ".$data_array['subject'];
+
+   #now mail
+   mail($to, $email_subject, $email_message, "From: ".$from);
+  
+}
+
+
+#Remember, if you place any output before a <b>header()</b> call, you'll get an error.
+#We used the superglobal $_GET here instead of the register globals, for safety
+if (!($_GET['name'] &amp;&amp; $_GET['email'] &amp;&amp; $_GET['whoami'] 
+      &amp;&amp; $_GET['subject'] &amp;&amp; $_GET['message'])) {
+
+   #with the header() function, no output can come before it.
+   #echo "Please make sure you've filled in all required information.";
+
+   $query_string = $_SERVER['QUERY_STRING'];
+   #add a flag called "error" to tell contact_form.php that something needs fixed
+   $url = "http://".$_SERVER['HTTP_HOST']."/contact_form.php?".$query_string."&amp;error=1";
+   header("Location: ".$url);
+   exit();  //stop the rest of the program from happening
+   
+}
+
+#we want a deadline 2 days after the message date.
+   $deadline_array = getdate();
+   $deadline_day = $deadline_array['mday'] + 2;
+
+   $deadline_stamp = mktime($deadline_array['hours'],$deadline_array['minutes'],$deadline_array['seconds'],
+       $deadline_array['mon'],$deadline_day,$deadline_array['year']);
+   $deadline_str = date("F d, Y", $deadline_stamp);
+
+//DOCUMENT_ROOT is the file path leading up to the template name.
+mail_message($_GET, $_SERVER['DOCUMENT_ROOT']."/email_template.txt", $deadline_str);
+
+include($_SERVER['DOCUMENT_ROOT']."/template_top.inc");
+
+
+echo "&lt;h3&gt;Thank you!&lt;/h3&gt;";
+echo "We'll get back to you by ".$deadline_str.".&lt;br/&gt;";
+echo "Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;";
+echo "CONTACT #".time().":&lt;br/&gt;";
+echo "Message Date: ".date("F d, Y h:i a")."&lt;br/&gt;";
+echo "Name: ".$name."&lt;br/&gt;";
+echo "Email: ".$email."&lt;br/&gt;";
+echo "Type of Request: ".$whoami."&lt;br/&gt;";
+echo "Subject: ".$subject."&lt;br/&gt;";
+echo "Message: ".$message."&lt;br/&gt;";
+echo "How you heard about us: ".$found."&lt;br/&gt;";
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = "update".$i;
+   echo $element_name.": ";
+   echo $$element_name;
+   echo "&lt;br/&gt;";
+}
+
+echo "You are currently working on ".$_SERVER['HTTP_USER_AGENT'];
+echo "&lt;br/&gt;The IP address of the computer you're working on is ".$_SERVER['REMOTE_ADDR'];
+
+<b>
+<span class="green">?&gt;</span><span class="blue">
+&lt;br/&gt;&lt;br/&gt;&lt;a href="download.php"&gt;&lt;b&gt;Download our PDF brochure!&lt;/b&gt;&lt;/a&gt;</span><span class="green">
+&lt;?</span>
+</b>
+
+include($_SERVER['DOCUMENT_ROOT']."/template_bottom.inc");
+
+
+?&gt;
+
+</pre></div></div>
+
+<p>
+<b><i>SAVE</i> contact.php</b>, then view <b>contact_form.php</b> and submit the form:
+</p>
+
+   <p>It should look something like this:
+      <iframe src="location2_data/lesson12example5.htm" id="d23e1055" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="550px" width="100%"></iframe>
+      
+   </p>
+   
+
+
+<p>
+Now click the link.  Did the PDF file download to your computer?  You may have seen something like this:
+
+</p><div class="c"><img src="location2_data/brochure_download.jpg"></div>
+<p></p>
+
+<p>
+How were we able to do that?  Take another look at the code in download.php:
+</p>
+
+<div class="observeBox"><div class="observeTitle">Observe:</div><div class="observe"><pre><span class="green">$filepath</span> = $_SERVER['DOCUMENT_ROOT']."/.php_files/acme_brochure.pdf";
+if (<span class="red">file_exists(</span><span class="green">$filepath</span><span class="red">)</span>) {
+   <span class="red">header(</span><span class="blue">"Content-Type: application/force-download"</span><span class="red">)</span>;
+   <span class="red">header(</span><span class="blue">"Content-Disposition:filename=\"brochure.pdf\""</span><span class="red">)</span>;
+   <span class="green">$fd</span> = <span class="red">fopen(</span><span class="green">$filepath</span>,<span class="blue">'rb'</span><span class="red">)</span>;
+   <span class="red">fpassthru(</span><span class="green">$fd</span><span class="red">)</span>;
+   <span class="red">fclose(</span><span class="green">$fd</span><span class="red">)</span>;
+}
+</pre></div></div>
+
+<p>
+First, the built-in function <span class="red">file_exists()</span> does exactly what it says - it returns TRUE or FALSE based upon the 
+existence of the parameter <span class="green">$filepath</span>, which we set to the path of Acme's hidden PDF brochure in our account.  
+Since it does exist, we use <span class="red">header()</span> to output two <b>HTTP headers</b>.
+The header <span class="blue">"Content-Type"</span> is extremely important, as it tells the web browser that we are preparing to download 
+data that is NOT in an HTML or text format, but in fact an application.  Find out what happens if you leave this header 
+out.  The header <span class="blue">"Content-Disposition"</span> is optional, but we used it to create a generic name for the downloaded 
+file.
+</p>
+
+<table class="noteBox "><tbody><tr><td class="noteTitle">Note</td><td class="note">
+In the case of PDF files, you can also use the header <span class="blue">"Content-Type: application/pdf"</span>.  What's the difference?  
+Some browsers allow PDF files to be opened within the browser itself, without having to download them to the computer's hard 
+drive.  Try it out and see what happens in your own browser.
+</td></tr></tbody></table>
+
+<p>
+Then, the built-in function <span class="red">fopen()</span> creates a <b>file stream</b> pointing to our acme_brochure.pdf file, 
+and <i>binds</i> it to the handle <span class="green">$fd</span>.  The parameter <span class="blue">'rb'</span> specifies that the file should be 
+opened in <b><span class="blue">r</span>ead-only, <span class="blue">b</span>inary mode</b> -- binary, again, because it's not a text 
+file.  <span class="red">fpassthru()</span> then sends all the file data through to the <b>output buffer</b> -- and because we specified 
+through <span class="red">header()</span> what the browser should do with that output, this launches your computer's download 
+manager.  <span class="red">fclose()</span> simply closes the <b>file stream</b> <span class="green">$fd</span>, to clean things up.
+</p>
+</div>
+
+
+<p>
+Don't forget to <b>save</b> your work and hand in your <b>assignments</b> from your syllabus.  See you in the next lesson!
+</p>
+
+<div class="footer"><hr> © O'Reilly Media, Inc. - 1998-2010. All rights reserved. </div><script language="javascript">bodyLoaded();</script></body></html>

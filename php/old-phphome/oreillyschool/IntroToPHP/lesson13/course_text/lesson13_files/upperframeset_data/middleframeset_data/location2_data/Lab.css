@@ -1,0 +1,376 @@
+/* $Id: Lab.css,v 1.23 2010/02/26 15:54:27 nutzman Exp $ */
+body {
+	background-color: #e9e6d4;
+	color: black;
+	font-family: Arial, Sans-Serif;
+	font-size: 12px;
+	min-width: 800px;
+}
+a.aS:link, a.aS:visited  {
+	color: black;
+	font-size: 16px;
+	margin-right: 5px;
+}
+a.aL:link, a.aL:visited {
+	color:black;
+	font-size: 20px;	
+}
+
+.c { text-align: center }
+
+.c table { margin-left:auto; margin-right:auto; }
+
+ul {
+	font-style: normal;
+	line-height: 1em;
+	font-weight: normal;
+	font-variant: normal;
+	text-transform: none;
+	text-decoration: none;
+	list-style-position: outside;
+	list-style-type: disc;
+	margin-left: 10px;
+}
+
+ol {
+	font-style: normal;
+	line-height: 1em;
+	font-weight: normal;
+	font-variant: normal;
+	text-transform: none;
+	text-decoration: none;
+	list-style-position: outside;
+	list-style: inside;
+	margin-left: 10px;
+	list-style-type: decimal;
+}
+
+li {
+    padding: 4px;
+}
+
+.tbl {
+	margin: 5px;
+	border-width: 1px 1px 1px 1px;
+	border-style: solid;
+	border-spacing: 0px;
+	font-size: inherit;
+}
+
+.tbl td, .tbl th {
+	padding: 3px;
+	border-style: solid;
+	border-width: 1px 1px 1px 1px;
+}
+
+.noteBox {
+	border: 1px dashed black;
+	font-size: inherit;
+}
+
+.pBox
+{
+	margin-top: 10px;
+}
+
+.fBox
+{
+	margin-bottom: 10px;
+}
+
+
+.noteTitle {
+	font-size: 1.25em;
+	font-weight: bold;
+	background-color: inherit;
+	color: #8b0000;
+	text-align: right;
+	padding: 5px;
+}
+
+.note {
+	font-size: 1.0em;
+	text-align: left;
+	padding: 10px;
+	vertical-align: middle;
+}
+
+.actionListBox {
+	border: 2px dotted black;
+	background-color: #DEB887;
+	color: black;
+}
+
+.actionTitle {
+	font-size: 1.25em;
+	font-weight: bold;
+	background-color: inherit;
+	color: #8b0000;
+	text-align: right;
+	padding: 5px;
+	width: 10%;
+}
+
+.actionList {
+	text-align: left;
+	padding: 10px;
+	vertical-align: middle;
+}
+
+.actionList ol {
+	list-style-type: decimal;
+}
+
+.actionItem {
+	list-style: inside;
+}
+
+.observeBox {
+	min-width: 90%;
+	margin: 15px;
+	padding: 5px;
+	overflow: auto;
+}
+
+.observeTitle {
+	color: black;
+	background-color: #B0C4DE;
+	padding: 5px;
+}
+
+.observe {
+	white-space: pre;
+	font-family: courier, "courier new", monospace;
+	margin-top: 0px;
+	padding: 5px;
+	overflow: auto;
+	background-color: #e0e0e0;
+	color: black;
+}
+
+.exampleBox {
+	min-width: 90%;
+	margin: 15px;
+	padding: 5px;
+	overflow: auto;
+}
+
+.exampleTitle {
+	color: black;
+	background-color: #66CCCC;
+	padding: 5px;
+}
+
+.example {
+	white-space: pre;
+	font-family: courier, "courier new", monospace;
+	margin-top: 0px;
+	padding: 5px;
+	overflow: auto;
+	background-color: #e0e9f9;
+	color: black;
+}
+
+.listingBox {
+	min-width: 90%;
+	margin: 15px;
+	padding: 5px;
+	overflow: auto;
+}
+
+.listingTitle {
+	color: black;
+	background-color: #66FFCC;
+	padding: 5px;
+}
+
+.listing {
+	white-space: pre;
+	font-family: courier, "courier new", monospace;
+	margin-top: 0px;
+	padding: 5px;
+	overflow: auto;
+	background-color: #ffffff;
+	color: black;
+}
+
+.listing pre, .observe pre, .example.pre
+{
+	margin: 0px;
+}
+
+.titleReset
+{
+	clear: both;
+} 
+
+table {
+	font-size: inherit;	
+}
+
+.footer {
+	font-family: verdana, arial, sans-serif;
+	font-style: italic;
+	font-size: .9em;
+	text-align: center;
+}
+
+.heading {
+	font-family: verdana, arial, sans-serif;
+	font-size: 1.5em;
+	font-weight: bold;
+	color: #8B0000;
+	background-color: inherit;
+}
+
+.headingText {
+	margin-left: 25px;
+	margin-right: 25px;
+}
+
+.subheading {
+	font-family: verdana, arial, sans-serif;
+	font-size: 1.25em;
+	font-weight: bold;
+	color: #8B0000;
+	background-color: inherit;
+	margin-top: 10px;
+}
+
+.subheadingText {
+	margin-left: 25px;
+	margin-right: 25px;
+}
+
+h1,h2,h3,h4,h5,h6
+{
+	font-family: verdana, arial, sans-serif;
+	font-weight: bold;
+	color: #8B0000;
+}
+.code {
+	font-family: courier, "courier new", monospace;
+}
+
+.codebox {
+	font-family: courier, "courier new", monospace;
+	border: 1px solid;
+	padding: 2px;
+	margin: 6px;
+	background-color: #E0E0E0;
+	color: black;
+}
+
+.goalTitle {
+	color: green;
+	background-color: inherit;
+	font-weight: bold;
+	text-align: center;
+	width: 100%;
+}
+
+.goals {
+}
+
+
+.title {
+	margin: 0;
+	padding: 0;
+	font-family: verdana, arial, sans-serif;
+	font-size: 23px;
+	text-align: center;
+	font-weight: bold;
+	width: 100%;
+}
+.nav 
+{
+width: 100%;
+border: 0;
+margin-top: 5px;
+padding: 0;
+}
+.resize {
+	font-size: 12px;
+	text-align: left;
+	vertical-align:text-bottom;
+}
+
+.lessonLinks {
+	font-size: 12px;
+	text-align: center;
+	vertical-align:text-bottom;
+}
+
+.lessonLinks a
+{
+	color: black;
+}
+
+
+
+.html {
+	font-family: Arial, sans-serif;
+	white-space: normal;
+}
+
+.lessonList {
+	font-size: 1.25em;
+	font-weight: bold;
+	list-style: none;
+	padding-left: 5px;
+	margin: 5px;
+	clear: both;
+
+}
+.lessonList a
+{
+	color: #8B0000;		
+}
+
+.lessonTitle
+{
+	padding-bottom: 10px;
+}
+
+.courseTitle {
+	text-align: center;
+	font-weight: bold;
+	font-size: 1.5em;
+
+}
+
+.para {
+	margin: 1em 0px;
+}
+.headingList
+{
+	list-style: none;
+	padding-left: 17px;	
+	margin: 3px;
+}
+.subheadingList
+{
+	list-style: none;
+	padding-left: 20px;
+	margin: 3px;
+}
+
+@media print {
+.lessonLinks, .resize
+  {display: none; }  
+  
+  body {
+    background-color: white;
+  }   
+}
+
+
+.red { color:red; font-weight:600; }
+.green { color:green; font-weight:600; }
+.blue { color:blue; font-weight:600; }
+.darkgreen { color:darkgreen; font-weight:600; }
+.darkblue { color:darkblue; font-weight:600; }
+.darkred { color:darkred; font-weight:600; }
+.orange { color:#FF4400; font-weight:600; }
+.purple { color:purple; font-weight:600; }
+

@@ -1,0 +1,100 @@
+Introduction to PHP
+Lab 4, Quiz 1
+
+Question 1:
+
+Check out this code:
+
+
+&lt;?php
+$move = 0;
+$color = "red";
+$turns = 0;
+while ($move &lt;= 10) {
+  if ($turns &gt; 100) {
+     #oops, infinite loop!
+     echo "Abort!";
+     break;
+  }
+  else if ($move &lt; 4 &amp;&amp; $turns &lt; 2) {
+     $move += 3;
+     $color = "green";
+  }
+  else if ($move == 8 AND $color == "red") {
+     $move--;
+     $color = "yellow";
+  }
+  else if ($color == "yellow" XOR $move &gt;= 7) {
+     $move++;
+     $color = "blue";
+  }
+  else {
+     $move += 2;
+     $color = "red";
+  }
+  $turns++;
+} 
+?&gt;
+
+Which color "wins" the game? (By "winning" we mean the color that
+is the value of $color at the end of the loop.)
+
+// dlf:
+// blue
+
+Question 2:
+
+How many times does this program loop? List the values of
+$move and $color at the end of each loop, and explain each result.
+
+The body of the while-loop executed 7 times.
+
+$move: 0        // initial values
+$color: red
+
+$move: 3        // $move was less than 4 and $turns was less than 2
+$color: green   // move += 3; color = green
+
+$move: 6        // $move was still less than 4 and $turns was less than 2
+$color: green
+
+$move: 8        // the last else-clause was executed
+$color: red     // increment $move by 2 and set $color to red
+
+$move: 7        // this was true: ($move == 8 AND $color == "red")
+$color: yellow  // so, decrement $color and set $color to yellow
+                // note: the 'AND' is a bitwise operator...
+
+$move: 9        // the last else-clause was executed
+$color: red     // increment $move by 2 and set $color to red
+
+$move: 10       // the bitwise XOR operator was applied to these values yielding
+$color: blue    // TRUE: ($color == "yellow" XOR $move >= 7). A nonzero result
+                // from the XOR operator was nonzero...treated as TRUE.
+
+AFTER the loop is finished...$move has the value of 11. That's because $move
+was incremented and checked in the outer 'while' conditional. Once the value
+of $move exceeded 10, the while loop exited.
+
+Question 3:
+
+Now cause a different color to win by changing ONLY the conditional
+statements. Explain what you changed and why. (HINT: hitting
+"Abort" doesn't count!)
+
+One easy was is to force this line to succeed:
+
+   } else if ($move < 4 && $turns < 2) {
+
+by replacing it with
+
+    } else if (True) {
+
+This causes an exit from the loop with the following values after the loop exit:
+  $move: 12
+  $color: green
+  $turns: 4
+
+
+Copyright � 1997-2004 Useractive, Inc.     Useractive is a registered trademark of Useractive, Inc.     All rights reserved.
+

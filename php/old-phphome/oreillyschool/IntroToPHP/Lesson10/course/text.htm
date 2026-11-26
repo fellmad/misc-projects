@@ -1,0 +1,970 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" >
+    <head>
+        <title>Untitled Page</title>
+    </head>
+    <body>
+        <a name="top"></a>
+        <table>
+            <tr>
+                <td class="resize">
+                    Font Size: <a class="aS"
+                                  href="http://coderunner.oreillyschool.com/cert/introphp/introphp10.html#top"
+                                  onclick="changeSize('smaller');" title="Keep clicking to make fonts smaller">
+                        A</a><a class="aL"
+                            href="http://coderunner.oreillyschool.com/cert/introphp/introphp10.html#top"
+                            onclick="changeSize('larger');" title="Keep clicking to make fonts larger">A</a></td>
+                <td class="title" widht="90%">
+                    Utilizing Internet Tools<br />
+                    Introduction to PHP Lesson 10</td>
+            </tr>
+        </table>
+        <hr />
+        <p>
+            In the last lesson we created a contact form for customers to communicate with
+            the customer support department of a corporation. But it&#39;s not quite ready for
+            prime time yet. So far, we have no way of knowing what kind of computer or
+            browser the customer is using, no way to catch incomplete form entries, and no
+            way to, well, send the message out.
+        </p>
+        <p>
+            Time to fix this. Fire up CodeRunner and open up the two files we were working
+            on before: <b>contact.html</b> and <b>contact.php</b>. Each should automatically
+            open in its proper mode.
+        </p>
+        <a name="h_01"></a>
+        <div class="heading">
+            Environment and Server Variables</div>
+        <div class="headingText">
+            <p>
+                Preview contact.html and submit the form like before:
+                <iframe id="I1" frameborder="0" height="275px" marginheight="5px;"
+                        marginwidth="5px" name="I1" scrolling="auto"
+                        src="http://coderunner.oreillyschool.com/cert/introphp/lesson10example1.html"
+                        width="100%"></iframe>
+            </p>
+            <p>
+                Have you ever received a customer support request like this? We have. It&#39;s more
+                common than you may think, and it can leave you scratching your head - this
+                customer can&#39;t get the <i>darn</i> website to work, yet leaves the details of
+                the problem to your mind-reading skills.
+            </p>
+            <p>
+                Let&#39;s look into our crystal ball...
+            </p>
+            <div class="listingBox">
+                <div class="listingTitle">
+                    In PHP Mode, change contact.php with the following, in blue:</div>
+                <div class="listing">
+                    <pre>&lt;?php
+
+extract($_POST, EXTR_PREFIX_SAME, &quot;post&quot;);
+
+echo &quot;&lt;h3&gt;Thank you!&lt;/h3&gt;&quot;;
+echo &quot;Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;&quot;;
+
+echo &quot;Name: &quot;.$name.&quot;&lt;br/&gt;&quot;;
+echo &quot;Email: &quot;.$email.&quot;&lt;br/&gt;&quot;;
+echo &quot;Type of Request: &quot;.$whoami.&quot;&lt;br/&gt;&quot;;
+echo &quot;Subject: &quot;.$subject.&quot;&lt;br/&gt;&quot;;
+echo &quot;Message: &quot;.$message.&quot;&lt;br/&gt;&quot;;
+echo &quot;How you heard about us: &quot;.$found.&quot;&lt;br/&gt;&quot;;
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = &quot;update&quot;.$i;
+   echo $element_name.&quot;: &quot;;
+   echo $$element_name;
+   echo &quot;&lt;br/&gt;&quot;;
+}
+
+<span class="blue">
+echo &quot;You are currently working on &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;];
+echo &quot;&lt;br/&gt;The IP address of the computer you&#39;re working on is &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+</span>
+
+?&gt;
+                    </pre>
+                </div>
+            </div>
+            <p>
+                Switch to contact.html, preview, and submit the form like before:
+                <iframe id="I2" frameborder="0" height="325px" marginheight="5px;"
+                        marginwidth="5px" name="I2" scrolling="auto"
+                        src="http://coderunner.oreillyschool.com/cert/introphp/lesson10example2.html"
+                        width="100%"></iframe>
+            </p>
+            <p>
+                When it comes to customer support, just as important as the customer&#39;s request
+                is knowing where the customer is coming from - perhaps geographically, but more
+                importantly in the sense of what operating system (Windows, Mac) and browser
+                (Safari, Internet Explorer, Firefox) they&#39;re using.
+            </p>
+            <p>
+                Luckily, the folks who worked on our very first web browsers way back in the
+                day, already thought of this. They created something called <b>CGI <i>(Common
+                        Gateway Interface)</i> Environment Variables</b>, which tell us a lot about both
+                the <b>client</b> - that&#39;s the customer&#39;s computer - as well as the <b>server</b>
+                -- that&#39;s the computer where your PHP script resides (in our case, it&#39;s sitting
+                in Champaign, Illinois).
+            </p>
+            <div class="observeBox">
+                <div class="observeTitle">
+                    Take another look at this code:</div>
+                <div class="observe">
+                    <pre>echo &quot;You are currently working on &quot;.<b><span class="red">$_SERVER[&#39;</span><span
+               class="blue">HTTP_USER_AGENT</span><span class="red">&#39;]</span></b>;
+echo &quot;&lt;br/&gt;The IP address of the computer you&#39;re working on is &quot;.<b><span class="red">$_SERVER[&#39;</span><span 
+               class="blue">REMOTE_ADDR</span><span class="red">&#39;]</span></b>;
+                    </pre>
+                </div>
+            </div>
+            <p>
+                You guessed it -- <b><span class="red">$_SERVER[]</span></b> is another <b>
+                    superglobal array</b> in PHP. That underscore(<b>_</b>) at the beginning tends
+                to give it away. The information that <b><span class="red">$_SERVER[]</span></b>
+                holds? <b>Environment variables</b> like <b><span class="blue">HTTP_USER_AGENT</span></b>
+                and <b><span class="blue">REMOTE_ADDR</span></b>. But what do they mean?
+            </p>
+            <div class="observeBox">
+                <div class="observeTitle">
+                    Now take another look at the output:</div>
+                <div class="observe">
+                    <pre>You are currently working on <span class="blue"><b>Mozilla/5.0 (Macintosh; U; PPC Mac OS X; en) AppleWebKit/418 (KHTML, like Gecko)
+Safari/417.9.2</b></span>
+The IP address of the computer you&#39;re working on is <span class="blue"><b>63.171.219.74</b></span>
+                    </pre>
+                </div>
+            </div>
+            <p>
+                <i>Not</i> so luckily, the folks who created the environment variables didn&#39;t
+                make them easy to decipher. Here&#39;s a little translation for the two we&#39;re using:
+            </p>
+            <ul>
+                <li><b><span class="blue">HTTP_USER_AGENT</span></b> gives you information about
+                    the computer and web software your customer is using. Since you&#39;re testing your
+                    own form, it should be telling you what computer and web software <i>you&#39;re</i>
+                    using. The format is something like this: <span class="blue">operating
+                        system/version (more info) web library/version (more info) web browser/version
+                        (more info)</span>.</li>
+            </ul>
+            <p>
+            </p>
+            <p>
+                In our case, we got the information <span class="blue"><b>Mozilla/5.0
+                        (Macintosh; U; PPC Mac OS X; en) AppleWebKit/418 (KHTML, like Gecko)
+                        Safari/417.9.2</b></span>. Very cryptically, this tells us that we are on a
+                Macintosh computer with a Mac OS X operating system, using the Safari web
+                browser. Obviously, <i>your</i> result will most likely be different from this -
+                you might be on a Windows XP computer, for instance, using Internet Explorer
+                (MSIE). <a href="http://www.zytrax.com/tech/web/browser_ids.htm" target="_blank">
+                    Here</a> is a list of more browsers than you&#39;ll ever care to know, and their
+                HTTP_USER_AGENT translations. Can you find yours?
+            </p>
+            <ul>
+                <li><b><span class="blue">REMOTE_ADDR</span></b> gives you the <b>IP address</b> of
+                    either your customer&#39;s computer, or if your customer is using an Internet
+                    Service Provider like AOL, the IP address of one of its servers. What&#39;s an <b>IP
+                        (Internet Protocol) address</b>? Every computer on the internet has one -- a
+                    unique identifier, chosen within the Internet Protocol Standard. It&#39;s useful to
+                    know, because it can indicate the customer&#39;s country of origin, through any
+                    <a href="http://www.arin.net/whois/" target="_blank">Whois tool</a>. More
+                    importantly, if it has been determined that a particular customer is a fraud,
+                    there are ways to block the IP address from ever getting to your site -
+                    something you will learn in a later course. </li>
+            </ul>
+            <p>
+            </p>
+            <p>
+                There are lots of useful <b>environment variables</b>, and one of the oldest web
+                pages on the internet is still the most useful as the definitive reference:
+                <a href="http://hoohoo.ncsa.uiuc.edu/cgi/env.html" target="_blank">
+                    http://hoohoo.ncsa.uiuc.edu</a>.
+            </p>
+        </div>
+        <a name="h_02"></a>
+        <div class="heading">
+            Using HTTP Headers</div>
+        <div class="headingText">
+            <p>
+                Another important issue in customer support - and really any interface that
+                requires form input - is ensuring that all fields are properly filled in. How
+                can you help a customer if he doesn&#39;t include his email address or contact info?
+                But of course he&#39;ll include it, right? You&#39;d be surprised.
+            </p>
+            <div class="listingBox">
+                <div class="listingTitle">
+                    In PHP Mode, change contact.php with the following blue code:</div>
+                <div class="listing">
+                    <pre>&lt;?php
+
+<span class="blue">
+#We used the superglobal $_POST here
+if (!($_POST[&#39;name&#39;] &amp;&amp; $_POST[&#39;email&#39;] &amp;&amp; $_POST[&#39;whoami&#39;] 
+      &amp;&amp; $_POST[&#39;subject&#39;] &amp;&amp; $_POST[&#39;message&#39;])) {
+   echo &quot;Please make sure you&#39;ve filled in all required information.&quot;;
+   exit();
+}
+</span>
+
+extract($_POST, EXTR_PREFIX_SAME, &quot;post&quot;);
+
+echo &quot;&lt;h3&gt;Thank you!&lt;/h3&gt;&quot;;
+echo &quot;Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;&quot;;
+
+echo &quot;Name: &quot;.$name.&quot;&lt;br/&gt;&quot;;
+echo &quot;Email: &quot;.$email.&quot;&lt;br/&gt;&quot;;
+echo &quot;Type of Request: &quot;.$whoami.&quot;&lt;br/&gt;&quot;;
+echo &quot;Subject: &quot;.$subject.&quot;&lt;br/&gt;&quot;;
+echo &quot;Message: &quot;.$message.&quot;&lt;br/&gt;&quot;;
+echo &quot;How you heard about us: &quot;.$found.&quot;&lt;br/&gt;&quot;;
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = &quot;update&quot;.$i;
+   echo $element_name.&quot;: &quot;;
+   echo $$element_name;
+   echo &quot;&lt;br/&gt;&quot;;
+}
+
+echo &quot;You are currently working on &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;];
+echo &quot;&lt;br/&gt;The IP address of the computer you&#39;re working on is &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+
+?&gt;
+                    </pre>
+                </div>
+            </div>
+            <table class="noteBox pBox ">
+                <tr>
+                    <td class="noteTitle">
+                        Note</td>
+                    <td class="note">
+                        Notice the new built-in PHP function we used here: <b><span class="red">exit()</span></b>.
+                        This essentially stops the program in its tracks. How&#39;s that for lack of
+                        commitment?
+                    </td>
+                </tr>
+            </table>
+            <p>
+                Switch to contact.html, preview, and submit the form like before - only this
+                time try leaving something blank:
+                <iframe id="I3" frameborder="0" height="75px" marginheight="5px;"
+                        marginwidth="5px" name="I3" scrolling="auto"
+                        src="http://coderunner.oreillyschool.com/cert/introphp/lesson10example3.html"
+                        width="100%"></iframe>
+            </p>
+            <p>
+                So essentially when someone leaves something blank, we&#39;re letting them know
+                about it. But now the customer has to go back to the form and find out what&#39;s
+                wrong. What if we could take them back to the form automatically? Let&#39;s give it
+                a shot:
+            </p>
+            <div class="listingBox">
+                <div class="listingTitle">
+                    In PHP Mode, change contact.php with the following, in blue:</div>
+                <div class="listing">
+                    <pre>&lt;?php
+
+
+#We used the superglobal $_POST here 
+if (!($_POST[&#39;name&#39;] &amp;&amp; $_POST[&#39;email&#39;] &amp;&amp; $_POST[&#39;whoami&#39;] 
+      &amp;&amp; $_POST[&#39;subject&#39;] &amp;&amp; $_POST[&#39;message&#39;])) {
+   <span class="blue">
+   #with the header() function, no output can come before it.
+   #echo &quot;Please make sure you&#39;ve filled in all required information.&quot;;
+
+   $url = &quot;http://&quot;.$_SERVER[&#39;HTTP_HOST&#39;].&quot;/contact.html&quot;;
+   header(&quot;Location: &quot;.$url);
+   exit();
+   </span>
+}
+
+extract($_POST, EXTR_PREFIX_SAME, &quot;post&quot;);
+
+echo &quot;&lt;h3&gt;Thank you!&lt;/h3&gt;&quot;;
+echo &quot;Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;&quot;;
+
+echo &quot;Name: &quot;.$name.&quot;&lt;br/&gt;&quot;;
+echo &quot;Email: &quot;.$email.&quot;&lt;br/&gt;&quot;;
+echo &quot;Type of Request: &quot;.$whoami.&quot;&lt;br/&gt;&quot;;
+echo &quot;Subject: &quot;.$subject.&quot;&lt;br/&gt;&quot;;
+echo &quot;Message: &quot;.$message.&quot;&lt;br/&gt;&quot;;
+echo &quot;How you heard about us: &quot;.$found.&quot;&lt;br/&gt;&quot;;
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = &quot;update&quot;.$i;
+   echo $element_name.&quot;: &quot;;
+   echo $$element_name;
+   echo &quot;&lt;br/&gt;&quot;;
+}
+
+echo &quot;You are currently working on &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;];
+echo &quot;&lt;br/&gt;The IP address of the computer you&#39;re working on is &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+
+?&gt;
+                    </pre>
+                </div>
+            </div>
+            <p>
+                Switch to contact.html, preview your form, and submit it, leaving something
+                blank. You should get this:
+                <iframe id="I4" frameborder="0" height="575px" marginheight="5px;"
+                        marginwidth="5px" name="I4" scrolling="auto"
+                        src="http://coderunner.oreillyschool.com/cert/introphp/lesson10example4.html"
+                        width="100%"></iframe>
+            </p>
+            <p>
+                Whoa! What just happened? If you left something blank on your form and submitted
+                it, you just got the same form back, blank again.
+            </p>
+            <div class="observeBox">
+                <div class="observeTitle">
+                    Let&#39;s take another look at this code:</div>
+                <div class="observe">
+                    <pre>   $url = &quot;http://&quot;.<b><span class="red">$_SERVER[&#39;</span><span
+               class="blue">HTTP_HOST</span><span class="red">&#39;]</span></b>.&quot;/contact.html&quot;;
+   <b><span class="red">header(</span><span class="blue">&quot;Location: &quot;.$url</span><span 
+               class="red">)</span></b>;
+   exit();
+
+                    </pre>
+                </div>
+            </div>
+            <p>
+                You may already know that all HTML-based web pages use the <b>HyperText Transfer
+                    Protocol (HTTP)</b> to render properly in your web browser - that&#39;s why you
+                always see <span class="blue">http://</span> at the beginning of every web
+                address. But what you may NOT know is that before any HTML is rendered on your
+                web browser, a series of invisible <b>headers</b> are passed so that your
+                browser knows exactly what to do with the code. Most of these headers are pretty
+                obscure, but a few are extremely useful.
+                <a href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html"
+                   target="_blank">Click here</a> for a reference.
+            </p>
+            <p>
+                Of course, since PHP <i>embeds</i> HTML within its code, it can also manipulate
+                <b>HTTP headers</b> through the built-in function <b><span class="red">header()</span></b>.
+                In this case, we were able to set the header <span class="blue"><b>&quot;Location: &quot;</b></span>
+                with the URL of the contact form <span class="blue">contact.html</span> we
+                created. As a result of sending that header, the browser <i>redirected</i> the
+                user back to the form.
+            </p>
+            <table class="noteBox ">
+                <tr>
+                    <td class="noteTitle">
+                        Note</td>
+                    <td class="note">
+                        Any headers that are sent using <b><span class="red">header()</span></b> must
+                        come BEFORE any PHP or HTML output. Otherwise, the browser will get confused,
+                        and next thing you know, you&#39;re debugging.
+                    </td>
+                </tr>
+            </table>
+            <p>
+                You&#39;ll also notice we used another <b>environment variable</b>, called
+                <span class="blue"><b>HTTP_HOST</b></span>. This variable returns the <b>domain
+                    name</b> of the web address where your <span class="blue">contact.php</span>
+                script resides. By the way, <i>you</i> have your very own domain name that we
+                assigned to you when you enrolled, and you can see what it is when you <i><b>
+                        save</b></i> contact.html:
+            </p>
+            <div class="c">
+                <img src="http://coderunner.oreillyschool.com/cert/introphp/domain_name.jpg" /></div>
+            <p>
+                In our case, our domain name, or HTTP_HOST, is <b><span class="blue">
+                        josh.onza.net</span></b>. It is a live website, on the internet for everyone to
+                see: <a href="http://josh.onza.net/" target="_blank">http://josh.onza.net/</a>.
+                Pretty lame website, huh? Keep this in mind when you ceate your website using
+                your own domain name - you could have a lame website like us, or you could have
+                a professional online portfolio to show to all your friends, colleagues, and
+                potential employers when you apply for your first LAMP-based programming job.
+            </p>
+        </div>
+        <a name="h_03"></a>
+        <div class="heading">
+            Manipulating Query Strings</div>
+        <div class="headingText">
+            <p>
+                But we digress. And in the meantime, simply redirecting our poor customer to a
+                blank form is a horrible way to treat someone who&#39;s already frustrated with the
+                website. There has to be a more user-friendly way to ask the customer to fix a
+                form field before we submit it.
+            </p>
+            <p>
+                The problem is, since <b>contact.html</b> is a static HTML page, we can&#39;t
+                dynamically add anything to it - that&#39;s why it&#39;s blank. And simply giving the
+                error message &quot;Please fix this&quot; to the customer, like we did before, isn&#39;t
+                user-friendly either. What we need is a way to show the customer, nicely,
+                exactly what he needs to fix on the form, without losing any of the answers he&#39;s
+                already filled in.
+            </p>
+            <p>
+                We can do this by <i>converting</i> the HTML form into a PHP script of its own.
+                What you need to do is <b><i>save</i> contact.html, but call it
+                    &quot;contact_form.php&quot;</b>. Then, <b><i>open</i> contact_form.php again</b>, so it
+                will move to the <b>PHP Mode</b> of CodeRunner. Or if you&#39;d rather, just copy
+                and past the HTML code into a new PHP Mode file.
+            </p>
+            <div class="listingBox">
+                <div class="listingTitle">
+                    Be sure you&#39;re in PHP Mode, and add the following blue code to contact_form.php:</div>
+                <div class="listing">
+                    <pre>&lt;body&gt;
+&lt;h3&gt;Contact ACME Corporation&lt;/h3&gt;
+<b>&lt;form method=<span class="blue">&quot;GET&quot;</span> action=&quot;contact.php&quot;&gt;</b>
+&lt;table&gt;
+&lt;tr&gt;
+&lt;td align=&quot;right&quot;&gt;
+Name:
+&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;
+<b>&lt;input type=&quot;text&quot; size=&quot;25&quot; name=&quot;name&quot; value=&quot;<span class="blue">&lt;? echo $_GET[&#39;name&#39;]; ?&gt;</span>&quot; /&gt;</b>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;right&quot;&gt;
+Email:
+&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;
+<b>&lt;input type=&quot;text&quot; size=&quot;25&quot; name=&quot;email&quot; value=&quot;<span class="blue">&lt;? echo $_GET[&#39;email&#39;]; ?&gt;</span>&quot; /&gt;</b>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;right&quot;&gt;
+Type of Request:
+&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;
+<b>&lt;select name=&quot;whoami&quot;&gt;
+&lt;option value=&quot;&quot; /&gt;Please choose...
+&lt;option value=&quot;newcustomer&quot;<span class="blue">&lt;? 
+if ($_GET[&#39;whoami&#39;] == &quot;newcustomer&quot;) {
+   echo &quot; selected&quot;;
+} 
+?&gt;</span> /&gt;I am interested in becoming a customer.
+&lt;option value=&quot;customer&quot;<span class="blue">&lt;? 
+if ($_GET[&#39;whoami&#39;] == &quot;customer&quot;) {
+   echo &quot; selected&quot;;
+} 
+?&gt;</span> /&gt;I am a customer with a general question.
+&lt;option value=&quot;support&quot;<span class="blue">&lt;? 
+if ($_GET[&#39;whoami&#39;] == &quot;support&quot;) {
+   echo &quot; selected&quot;;
+} 
+?&gt;</span> /&gt;I need technical help using the website.
+&lt;option value=&quot;billing&quot;<span class="blue">&lt;? 
+if ($_GET[&#39;whoami&#39;] == &quot;billing&quot;) {
+   echo &quot; selected&quot;;
+} 
+?&gt;</span> /&gt;I have a billing question.
+&lt;/select&gt;</b>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;right&quot;&gt;
+Subject:
+&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;
+<b>&lt;input type=&quot;text&quot; size=&quot;50&quot; max=&quot;50&quot; name=&quot;subject&quot; value=&quot;<span class="blue">&lt;? echo $_GET[&#39;subject&#39;]; ?&gt;</span>&quot; /&gt;</b>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;right&quot; valign=&quot;top&quot;&gt;
+Message:
+&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;
+<b>&lt;textarea name=&quot;message&quot; cols=&quot;50&quot; rows=&quot;8&quot;&gt;
+<span class="blue">&lt;? echo $_GET[&#39;message&#39;]; ?&gt;</span>
+&lt;/textarea&gt;</b>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan=&quot;2&quot; align=&quot;left&quot;&gt;
+How did you hear about us?
+&lt;ul&gt;
+<b>&lt;input type=&quot;radio&quot; name=&quot;found&quot; value=&quot;wordofmouth&quot; /&gt;Word of Mouth&lt;br/&gt;
+&lt;input type=&quot;radio&quot; name=&quot;found&quot; value=&quot;search&quot; /&gt;Online Search&lt;br/&gt;
+&lt;input type=&quot;radio&quot; name=&quot;found&quot; value=&quot;article&quot; /&gt;Printed publication/article&lt;b/&gt;
+&lt;input type=&quot;radio&quot; name=&quot;found&quot; value=&quot;website&quot; /&gt;Online link/article&lt;br/&gt;
+&lt;input type=&quot;radio&quot; name=&quot;found&quot; value=&quot;other&quot; /&gt;Other</b>
+&lt;/ul&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan=&quot;2&quot;&gt;
+<b>&lt;input type=&quot;checkbox&quot; name=&quot;update1&quot; checked=&quot;checked&quot; /&gt;Please email me updates about your products.&lt;br/&gt;
+&lt;input type=&quot;checkbox&quot; name=&quot;update2&quot; /&gt;Please email me updates about products from third-party partners.</b>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan=&quot;2&quot; align=&quot;center&quot;&gt;
+&lt;input type=&quot;submit&quot; value=&quot;SUBMIT&quot; /&gt;
+&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+<b>&lt;/form&gt;</b>
+&lt;/body&gt;
+
+                    </pre>
+                </div>
+            </div>
+            <p>
+                Now PREVIEW contact_form.php:
+                <iframe id="I5" frameborder="0" height="575px" marginheight="5px;"
+                        marginwidth="5px" name="I5" scrolling="auto"
+                        src="http://coderunner.oreillyschool.com/cert/introphp/lesson10example5.html"
+                        width="100%"></iframe>
+            </p>
+            <p>
+                You&#39;ll notice here that we&#39;ve switched the <b>method</b> attribute in the HTML
+                form tag from <b>POST</b> to <b><span class="blue">GET</span></b>, and we&#39;ve
+                introduced some PHP echo statements using the <b><span class="red">$_GET[]</span>
+                    superglobal</b>. But so far, no changes have taken place - we still get the same
+                blank form with <b>contact_form.php</b> as we did with <b>contact.html</b>.
+            </p>
+            <p>
+                Be sure to <b><i>SAVE</i> contact_form.php</b>, since the <span class="blue">
+                    Location:</span> header will redirect you back to the <i>saved</i> version of <b>
+                    contact_form.php</b>, NOT the PREVIEW version.
+            </p>
+            <div class="listingBox">
+                <div class="listingTitle">
+                    Switch to contact.php, and make the following changes in blue:</div>
+                <div class="listing">
+                    <pre>&lt;?php
+
+
+#We used the superglobal $_GET here 
+if (!<span class="blue"><b>($_GET[&#39;name&#39;] &amp;&amp; $_GET[&#39;email&#39;] &amp;&amp; $_GET[&#39;whoami&#39;] 
+      &amp;&amp; $_GET[&#39;subject&#39;] &amp;&amp; $_GET[&#39;message&#39;])</b></span>) {
+
+   #with the header() function, no output can come before it.
+   #echo &quot;Please make sure you&#39;ve filled in all required information.&quot;;
+
+   <span class="blue">
+   $query_string = $_SERVER[&#39;QUERY_STRING&#39;];</span>
+   $url = &quot;http://&quot;.$_SERVER[&#39;HTTP_HOST&#39;].&quot;<span class="blue">/contact_form.php?&quot;.$query_string;
+   </span>
+   header(&quot;Location: &quot;.$url);
+   exit();
+   
+}
+
+<span class="blue">extract($_GET, EXTR_PREFIX_SAME, &quot;get&quot;);</span>
+
+echo &quot;&lt;h3&gt;Thank you!&lt;/h3&gt;&quot;;
+echo &quot;Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;&quot;;
+
+echo &quot;Name: &quot;.$name.&quot;&lt;br/&gt;&quot;;
+echo &quot;Email: &quot;.$email.&quot;&lt;br/&gt;&quot;;
+echo &quot;Type of Request: &quot;.$whoami.&quot;&lt;br/&gt;&quot;;
+echo &quot;Subject: &quot;.$subject.&quot;&lt;br/&gt;&quot;;
+echo &quot;Message: &quot;.$message.&quot;&lt;br/&gt;&quot;;
+echo &quot;How you heard about us: &quot;.$found.&quot;&lt;br/&gt;&quot;;
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = &quot;update&quot;.$i;
+   echo $element_name.&quot;: &quot;;
+   echo $$element_name;
+   echo &quot;&lt;br/&gt;&quot;;
+}
+
+echo &quot;You are currently working on &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;];
+echo &quot;&lt;br/&gt;The IP address of the computer you&#39;re working on is &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+
+?&gt;
+                    </pre>
+                </div>
+            </div>
+            <p>
+                Remember to <i><b>SAVE</b></i> contact.php, then switch back to contact_form.php
+                and Preview.
+            </p>
+            <p>
+                When you submit the form be sure that you leave one field blank to see what
+                happens:
+                <iframe id="I6" frameborder="0" height="575px" marginheight="5px;"
+                        marginwidth="5px" name="I6" scrolling="auto"
+                        src="http://coderunner.oreillyschool.com/cert/introphp/lesson10example6.html"
+                        width="100%"></iframe>
+            </p>
+            <p>
+                Now here&#39;s some real progress. When you submit the form with a field or two
+                blank, the form still comes back - but this time, all the fields at the top have
+                been filled in. This is much better, because now the user doesn&#39;t have to redo
+                everything.
+            </p>
+            <div class="observeBox">
+                <div class="observeTitle">
+                    Let&#39;s take another look at the code we used in contact.php:</div>
+                <div class="observe">
+                    <pre>#We used the superglobal $_GET here
+if (!<b>($_GET[&#39;name&#39;] &amp;&amp; $_GET[&#39;email&#39;] &amp;&amp; $_GET[&#39;whoami&#39;] 
+      &amp;&amp; $_GET[&#39;subject&#39;] &amp;&amp; $_GET[&#39;message&#39;])</b>) {
+
+   #with the header() function, no output can come before it.
+   #echo &quot;Please make sure you&#39;ve filled in all required information.&quot;;
+
+   <span class="blue">
+   $query_string = <b><span class="red">$_SERVER[&#39;</span>QUERY_STRING<span class="red">&#39;]</span></b>;</span>
+   $url = &quot;http://&quot;.$_SERVER[&#39;HTTP_HOST&#39;].&quot;/contact_form.php?&quot;.$query_string;
+   header(&quot;Location: &quot;.$url);
+   exit();
+   
+}
+
+<span class="blue">extract($_GET, EXTR_PREFIX_SAME, &quot;get&quot;);</span>
+                    </pre>
+                </div>
+            </div>
+            <p>
+                We switched our form to have <b>method=GET</b> so that our data will come
+                through to our script from the <b>query string</b>. The <b>query string</b>
+                consists of all the encoded data you see after the question mark (<b>?</b>) in
+                your URL when you submit the form:
+            </p>
+            <div class="c">
+                <img src="http://coderunner.oreillyschool.com/cert/introphp/query_string.jpg" /></div>
+            <p>
+                And, since we have the handy <b>environment variable</b> <b><span class="blue">
+                        QUERY_STRING</span></b>, we can simply use the <b><span class="red">$_SERVER[]</span></b>
+                superglobal to grab it and send it back to <b>contact_form.php</b>.
+            </p>
+            <div class="observeBox">
+                <div class="observeTitle">
+                    And if you look again at contact_form.php:</div>
+                <div class="observe">
+                    <pre><b>&lt;input type=&quot;text&quot; size=&quot;25&quot; name=&quot;name&quot; value=&quot;&lt;? echo <span
+               class="red">$_GET[&#39;</span><span class="blue">name</span><span class="red">&#39;]</span>; ?&gt;&quot; /&gt;</b>
+                    </pre>
+                </div>
+            </div>
+            <p>
+                You&#39;ll see that we were able to harness the <b>query string</b> yet again -
+                through the superglobal <b><span class="red">$_GET[]</span></b> -- to fill in
+                the input tags with the customer&#39;s original data.
+            </p>
+            <a name="s_01"></a>
+            <div id="s_01">
+                <div class="subheading">
+                    Customizing specific error messages</div>
+                <div class="subheadingText">
+                    <p>
+                        Now it&#39;s time to use our newly-formed script <b>contact_form.php</b> to tell the
+                        customer exactly what needs to be done. To do this, however, we first need to <i>
+                            manipulate</i> the <b>query string</b> a bit:
+                    </p>
+                    <div class="listingBox">
+                        <div class="listingTitle">
+                            In PHP mode, switch to contact.php, and make the following changes, in blue:</div>
+                        <div class="listing">
+                            <pre>&lt;?php
+
+
+#We used the superglobal $_GET here 
+if (!($_GET[&#39;name&#39;] &amp;&amp; $_GET[&#39;email&#39;] &amp;&amp; $_GET[&#39;whoami&#39;] 
+      &amp;&amp; $_GET[&#39;subject&#39;] &amp;&amp; $_GET[&#39;message&#39;])) {
+
+   #with the header() function, no output can come before it.
+   #echo &quot;Please make sure you&#39;ve filled in all required information.&quot;;
+
+   $query_string = $_SERVER[&#39;QUERY_STRING&#39;];
+   <span class="blue">#add a flag called &quot;error&quot; to tell contact_form.php that something needs fixed</span>
+   $url = &quot;http://&quot;.$_SERVER[&#39;HTTP_HOST&#39;].&quot;/contact_form.php?&quot;.$query_string<span class="blue"><b>.&quot;&amp;error=1&quot;</b></span>;
+   header(&quot;Location: &quot;.$url);
+   exit();
+   
+}
+
+extract($_GET, EXTR_PREFIX_SAME, &quot;get&quot;);
+
+echo &quot;&lt;h3&gt;Thank you!&lt;/h3&gt;&quot;;
+echo &quot;Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;&quot;;
+
+echo &quot;Name: &quot;.$name.&quot;&lt;br/&gt;&quot;;
+echo &quot;Email: &quot;.$email.&quot;&lt;br/&gt;&quot;;
+echo &quot;Type of Request: &quot;.$whoami.&quot;&lt;br/&gt;&quot;;
+echo &quot;Subject: &quot;.$subject.&quot;&lt;br/&gt;&quot;;
+echo &quot;Message: &quot;.$message.&quot;&lt;br/&gt;&quot;;
+echo &quot;How you heard about us: &quot;.$found.&quot;&lt;br/&gt;&quot;;
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = &quot;update&quot;.$i;
+   echo $element_name.&quot;: &quot;;
+   echo $$element_name;
+   echo &quot;&lt;br/&gt;&quot;;
+}
+
+echo &quot;You are currently working on &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;];
+echo &quot;&lt;br/&gt;The IP address of the computer you&#39;re working on is &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+
+?&gt;
+                            </pre>
+                        </div>
+                    </div>
+                    <p>
+                        Make sure you <b><i>SAVE</i> contact.php</b>, and switch to <b>contact_form.php</b>:
+                    </p>
+                    <div class="listingBox">
+                        <div class="listingTitle">
+                            In PHP Mode, add the following to contact_form.php, in blue:</div>
+                        <div class="listing">
+                            <pre><span class="blue">&lt;?php
+
+if ($_GET[&#39;error&#39;] == &quot;1&quot;) {
+   $error_code = 1;  //this means that there&#39;s been an error and we need to notify the customer
+}
+
+?&gt;</span>
+
+&lt;body&gt;
+&lt;h3&gt;Contact ACME Corporation&lt;/h3&gt;
+<span class="blue">&lt;?
+if ($error_code) {
+   echo &quot;&lt;div style=&quot;color:red&quot;&gt;Please help us with the following:&lt;/div&gt;&quot;;
+}
+?&gt;</span>
+<b>&lt;form method=&quot;GET&quot; action=&quot;contact.php&quot;&gt;</b>
+&lt;table&gt;
+&lt;tr&gt;
+&lt;td align=&quot;right&quot;&gt;
+Name:
+&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;
+&lt;input type=&quot;text&quot; size=&quot;25&quot; name=&quot;name&quot; value=&quot;&lt;? echo $_GET[&#39;name&#39;]; ?&gt;&quot; /&gt;
+<span class="blue">&lt;?
+if ($error_code &amp;&amp; !($_GET[&#39;name&#39;])) {
+   echo &quot;&lt;b&gt;Please include your name.&lt;/b&gt;&quot;;
+}
+?&gt;</span>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;right&quot;&gt;
+Email:
+&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;
+&lt;input type=&quot;text&quot; size=&quot;25&quot; name=&quot;email&quot; value=&quot;&lt;? echo $_GET[&#39;email&#39;]; ?&gt;&quot; /&gt;
+<span class="blue">&lt;?
+if ($error_code &amp;&amp; !($_GET[&#39;email&#39;])) {
+   echo &quot;&lt;b&gt;Please include your email address.&lt;/b&gt;&quot;;
+}
+?&gt;</span>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;right&quot;&gt;
+Type of Request:
+&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;
+&lt;select name=&quot;whoami&quot;&gt;
+&lt;option value=&quot;&quot; /&gt;Please choose...
+&lt;option value=&quot;newcustomer&quot;&lt;? 
+if ($_GET[&#39;whoami&#39;] == &quot;newcustomer&quot;) {
+   echo &quot; selected&quot;;
+} 
+?&gt; /&gt;I am interested in becoming a customer.
+&lt;option value=&quot;customer&quot;&lt;? 
+if ($_GET[&#39;whoami&#39;] == &quot;customer&quot;) {
+   echo &quot; selected&quot;;
+} 
+?&gt; /&gt;I am a customer with a general question.
+&lt;option value=&quot;support&quot;&lt;? 
+if ($_GET[&#39;whoami&#39;] == &quot;support&quot;) {
+   echo &quot; selected&quot;;
+} 
+?&gt; /&gt;I need technical help using the website.
+&lt;option value=&quot;billing&quot;&lt;? 
+if ($_GET[&#39;whoami&#39;] == &quot;billing&quot;) {
+   echo &quot; selected&quot;;
+} 
+?&gt; /&gt;I have a billing question.
+&lt;/select&gt;
+<span class="blue">&lt;?
+if ($error_code &amp;&amp; !($_GET[&#39;whoami&#39;])) {
+   echo &quot;&lt;b&gt;Please choose a request type.&lt;/b&gt;&quot;;
+}
+?&gt;</span>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;right&quot;&gt;
+Subject:
+&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;
+&lt;input type=&quot;text&quot; size=&quot;50&quot; max=&quot;50&quot; name=&quot;subject&quot; value=&quot;&lt;? echo $_GET[&#39;subject&#39;]; ?&gt;&quot; /&gt;
+<span class="blue">&lt;?
+if ($error_code &amp;&amp; !($_GET[&#39;subject&#39;])) {
+   echo &quot;&lt;b&gt;Please add a subject for your request.&lt;/b&gt;&quot;;
+}
+?&gt;</span>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align=&quot;right&quot; valign=&quot;top&quot;&gt;
+Message:
+&lt;/td&gt;
+&lt;td align=&quot;left&quot;&gt;
+&lt;textarea name=&quot;message&quot; cols=&quot;50&quot; rows=&quot;8&quot;&gt;
+&lt;? echo $_GET[&#39;message&#39;]; ?&gt;
+&lt;/textarea&gt;
+<span class="blue">&lt;?
+if ($error_code &amp;&amp; !($_GET[&#39;message&#39;])) {
+   echo &quot;&lt;b&gt;Please fill in a message for us.&lt;/b&gt;&quot;;
+}
+?&gt;</span>
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan=&quot;2&quot; align=&quot;left&quot;&gt;
+How did you hear about us?
+&lt;ul&gt;
+&lt;input type=&quot;radio&quot; name=&quot;found&quot; value=&quot;wordofmouth&quot; /&gt;Word of Mouth&lt;br/&gt;
+&lt;input type=&quot;radio&quot; name=&quot;found&quot; value=&quot;search&quot; /&gt;Online Search&lt;br/&gt;
+&lt;input type=&quot;radio&quot; name=&quot;found&quot; value=&quot;article&quot; /&gt;Printed publication/article&lt;br/&gt;
+&lt;input type=&quot;radio&quot; name=&quot;found&quot; value=&quot;website&quot; /&gt;Online link/article&lt;br/&gt;
+&lt;input type=&quot;radio&quot; name=&quot;found&quot; value=&quot;other&quot; /&gt;Other
+&lt;/ul&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan=&quot;2&quot;&gt;
+&lt;input type=&quot;checkbox&quot; name=&quot;update1&quot; checked=&quot;checked&quot; /&gt;Please email me updates about your products.&lt;br/&gt;
+&lt;input type=&quot;checkbox&quot; name=&quot;update2&quot; /&gt;Please email me updates about products from third-party partners.
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan=&quot;2&quot; align=&quot;center&quot;&gt;
+&lt;input type=&quot;submit&quot; value=&quot;SUBMIT&quot; /&gt;
+&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+<b>&lt;/form&gt;</b>
+&lt;/body&gt;
+
+                            </pre>
+                        </div>
+                    </div>
+                    <p>
+                        Again, be sure to <b><i>SAVE</i> contact_form.php</b>, and then PREVIEW, leaving
+                        one field blank. What did you get?
+                    </p>
+                    <p>
+                        We get something like this:
+                        <iframe id="I7" frameborder="0" height="575px" marginheight="5px;"
+                                marginwidth="5px" name="I7" scrolling="auto"
+                                src="http://coderunner.oreillyschool.com/cert/introphp/lesson10example7.html"
+                                width="100%"></iframe>
+                    </p>
+                    <p>
+                        MUCH better. Now the customer knows exactly what&#39;s wrong, he can fix it, and
+                        submit the support request easily.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <a name="h_04"></a>
+        <div class="heading">
+            Sending Emails</div>
+        <div class="headingText">
+            <p>
+                Finally, we can do what we wanted to do all along: send the support request via
+                email. Never one to let us down, PHP has just the function for us: <b>
+                    <span class="red">mail()</span></b>. Let&#39;s try it:
+            </p>
+            <div class="listingBox">
+                <div class="listingTitle">
+                    In PHP mode, switch to contact.php, and make the following changes, in blue:</div>
+                <div class="listing">
+                    <pre>&lt;?php
+
+
+#We used the superglobal $_GET here 
+if (!($_GET[&#39;name&#39;] &amp;&amp; $_GET[&#39;email&#39;] &amp;&amp; $_GET[&#39;whoami&#39;] 
+      &amp;&amp; $_GET[&#39;subject&#39;] &amp;&amp; $_GET[&#39;message&#39;])) {
+
+   #with the header() function, no output can come before it.
+   #echo &quot;Please make sure you&#39;ve filled in all required information.&quot;;
+
+   $query_string = $_SERVER[&#39;QUERY_STRING&#39;];
+   #add a flag called &quot;error&quot; to tell contact_form.php that something needs fixed
+   $url = &quot;http://&quot;.$_SERVER[&#39;HTTP_HOST&#39;].&quot;/contact_form.php?&quot;.$query_string.&quot;&amp;error=1&quot;;
+   header(&quot;Location: &quot;.$url);
+   exit();  //stop the rest of the program from happening
+   
+}
+
+extract($_GET, EXTR_PREFIX_SAME, &quot;get&quot;);
+
+<span class="blue">
+#construct email message
+$email_message = &quot;Name: &quot;.$name.&quot;
+	Email: &quot;.$email.&quot;
+	Type of Request: &quot;.$whoami.&quot;
+	Subject: &quot;.$subject.&quot;
+	Message: &quot;.$message.&quot;
+	How you heard about us: &quot;.$found.&quot;
+	User Agent: &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;].&quot;
+	IP Address: &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+#construct the email headers
+$to = &quot;support@acmeinc.com&quot;;  //for testing purposes, this should be YOUR email address.
+$from = $_GET[&#39;email&#39;];
+$email_subject = $_GET[&#39;subject&#39;];
+
+#now mail
+mail($to, $email_subject, $email_message, &quot;From: &quot;.$from);
+</span>
+   
+
+echo &quot;&lt;h3&gt;Thank you!&lt;/h3&gt;&quot;;
+echo &quot;Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;&quot;;
+
+echo &quot;Name: &quot;.$name.&quot;&lt;br/&gt;&quot;;
+echo &quot;Email: &quot;.$email.&quot;&lt;br/&gt;&quot;;
+echo &quot;Type of Request: &quot;.$whoami.&quot;&lt;br/&gt;&quot;;
+echo &quot;Subject: &quot;.$subject.&quot;&lt;br/&gt;&quot;;
+echo &quot;Message: &quot;.$message.&quot;&lt;br/&gt;&quot;;
+echo &quot;How you heard about us: &quot;.$found.&quot;&lt;br/&gt;&quot;;
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = &quot;update&quot;.$i;
+   echo $element_name.&quot;: &quot;;
+   echo $$element_name;
+   echo &quot;&lt;br/&gt;&quot;;
+}
+
+echo &quot;You are currently working on &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;];
+echo &quot;&lt;br/&gt;The IP address of the computer you&#39;re working on is &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+
+?&gt;
+                    </pre>
+                </div>
+            </div>
+            <p>
+                <b><i>SAVE</i> contact.php</b>, switch to contact_form.php, PREVIEW, and submit
+                the form.
+            </p>
+            <p>
+                If you filled in all the required fields, you should get something like before:
+                <iframe id="I8" frameborder="0" height="325px" marginheight="5px;"
+                        marginwidth="5px" name="I8" scrolling="auto"
+                        src="http://coderunner.oreillyschool.com/cert/introphp/lesson10example8.html"
+                        width="100%"></iframe>
+            </p>
+            <p>
+                However, <i>this</i> time, if you included your own email in the <b>
+                    <span class="red">$to</span></b> variable, you should have a brand new customer
+                support message in your email inbox.
+            </p>
+        </div>
+        <p>
+            Don&#39;t forget to <b>save</b> your work and hand in the <b>assignments</b> from
+            your syllabus. See you in the next lesson!
+        </p>
+        <div class="footer">
+            <hr />
+            © O&#39;Reilly Media, Inc. - 1998-2010. All rights reserved.
+        </div>
+        <script language="javascript">bodyLoaded();</script>
+
+    </body>
+</html>

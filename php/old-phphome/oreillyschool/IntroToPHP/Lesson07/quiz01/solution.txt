@@ -1,0 +1,35 @@
+Introduction to PHP
+Lab 7, Quiz 1
+
+
+Question 1:
+
+What does it mean to escape a character in a string? In what situations do we have to do this?
+
+It means that the programmer is aware that a particular string is going to either not display correctly or will have some adverse side effect if left unchanged. PHP needs to be able to interpret any PHP source file properly regardless of the data embedded in the source file.
+
+A common PHP problem is in trying to display either a single-quote or double-quote character. PHP will often generate a syntax error with these.
+
+Question 2:
+
+Give a few examples of characters that should be escaped in PHP. Do they have to be escaped in every instance, or just certain situations?
+
+Single and double quotes. To get this:
+
+    single quote within double quote: '
+    double quote withing double quote: "
+
+    single quote within single quote: '
+    double quote within single quote: "
+
+I created this PHP code:
+
+   <?php
+      print(nl2br("single quote within double quote: '\n"));
+      print(nl2br("double quote withing double quote: \"\n"));
+      print('<br />');
+      print('single quote within single quote: \'<br />');
+      print('double quote within single quote: "<br />');
+   ?>
+
+In addition, the usual c-style characters have escapes: neline, carriage return, tab, '\' itself, and '$'. The '$' is used as a prefix for variables in PHP.

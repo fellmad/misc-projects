@@ -1,0 +1,875 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head>
+    <title>Untitled Page</title>
+</head>
+<body>
+
+   <a name="top"></a>
+   <table>
+      <tr>
+         <td class="resize">
+            Font Size: <a class="aS" 
+               href="http://coderunner.oreillyschool.com/cert/introphp/introphp11.html#top" 
+               onclick="changeSize('smaller');" title="Keep clicking to make fonts smaller">
+            A</a><a class="aL" 
+               href="http://coderunner.oreillyschool.com/cert/introphp/introphp11.html#top" 
+               onclick="changeSize('larger');" title="Keep clicking to make fonts larger">A</a></td>
+         <td class="title" widht="90%">
+            Date and Time<br />
+            Introduction to PHP Lesson 11</td>
+      </tr>
+   </table>
+   <hr />
+   <p>
+      You&#39;ll find that Date and Time play a huge part in programming - they are useful 
+      for timestamps, logs, and are needed in just about every database entry you&#39;ll 
+      create. And although they&#39;re somewhat tricky to harness, PHP has done well in 
+      simplifying the process.
+   </p>
+   <p>
+      Fire up CodeRunner and open up the two files we were working on before: <b>
+      contact_form.php</b> and <b>contact.php</b>.
+   </p>
+   <a name="h_01"></a>
+   <div class="heading">
+      Date and Time Standards</div>
+   <div class="headingText">
+      <div class="listingBox">
+         <div class="listingTitle">
+            In PHP mode, switch to contact.php, and make the following changes, in green:</div>
+         <div class="listing">
+            <pre>&lt;?php
+
+
+#We used the superglobal $_GET here instead of the register globals, for safety
+if (!($_GET[&#39;name&#39;] &amp;&amp; $_GET[&#39;email&#39;] &amp;&amp; $_GET[&#39;whoami&#39;] 
+      &amp;&amp; $_GET[&#39;subject&#39;] &amp;&amp; $_GET[&#39;message&#39;])) {
+
+   #with the header() function, no output can come before it.
+   #echo &quot;Please make sure you&#39;ve filled in all required information.&quot;;
+
+   $query_string = $_SERVER[&#39;QUERY_STRING&#39;];
+   #add a flag called &quot;error&quot; to tell contact_form.php that something needs fixed
+   $url = &quot;http://&quot;.$_SERVER[&#39;HTTP_HOST&#39;].&quot;/contact_form.php?&quot;.$query_string.&quot;&amp;error=1&quot;;
+   header(&quot;Location: &quot;.$url);
+   exit();  //stop the rest of the program from happening
+   
+}
+
+extract($_GET, EXTR_PREFIX_SAME, &quot;get&quot;);
+
+#construct email message
+$email_message = &quot;Name: &quot;.$name.&quot;
+	Email: &quot;.$email.&quot;
+	Type of Request: &quot;.$whoami.&quot;
+	Subject: &quot;.$subject.&quot;
+	Message: &quot;.$message.&quot;
+	How you heard about us: &quot;.$found.&quot;
+	User Agent: &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;].&quot;
+	IP Address: &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+#construct the email headers
+$to = &quot;support@acmeinc.com&quot;;  //for testing purposes, this should be YOUR email address.
+$from = $_GET[&#39;email&#39;];
+$email_subject = <span class="green">&quot;CONTACT #&quot;.time().&quot;: &quot;.</span>$_GET[&#39;subject&#39;];
+
+#now mail
+mail($to, $email_subject, $email_message, &quot;From: &quot;.$from);
+
+echo &quot;&lt;h3&gt;Thank you!&lt;/h3&gt;&quot;;
+echo &quot;Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;&quot;;
+<span class="green">echo &quot;CONTACT #&quot;.time().&quot;:&lt;br/&gt;&quot;;</span>
+echo &quot;Name: &quot;.$name.&quot;&lt;br/&gt;&quot;;
+echo &quot;Email: &quot;.$email.&quot;&lt;br/&gt;&quot;;
+echo &quot;Type of Request: &quot;.$whoami.&quot;&lt;br/&gt;&quot;;
+echo &quot;Subject: &quot;.$subject.&quot;&lt;br/&gt;&quot;;
+echo &quot;Message: &quot;.$message.&quot;&lt;br/&gt;&quot;;
+echo &quot;How you heard about us: &quot;.$found.&quot;&lt;br/&gt;&quot;;
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = &quot;update&quot;.$i;
+   echo $element_name.&quot;: &quot;;
+   echo $$element_name;
+   echo &quot;&lt;br/&gt;&quot;;
+}
+
+echo &quot;You are currently working on &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;];
+echo &quot;&lt;br/&gt;The IP address of the computer you&#39;re working on is &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+
+?&gt;
+</pre>
+         </div>
+      </div>
+      <table class="noteBox pBox ">
+         <tr>
+            <td class="noteTitle">
+               Note</td>
+            <td class="note">
+               Notice we&#39;re breaking one of our own cardinal rules here - doubling up on code 
+               that could be taken care of with one function. Feel free to punish us within 
+               your own code.
+            </td>
+         </tr>
+      </table>
+      <p>
+         <b><i>SAVE</i> contact.php</b>, switch to contact_form.php, PREVIEW, and submit 
+         the form.
+      </p>
+      <p>
+         If you filled in all the required fields, you should get something like this:
+         <iframe id="I1" frameborder="0" height="325px" marginheight="5px;" 
+            marginwidth="5px" name="I1" scrolling="auto" 
+            src="http://coderunner.oreillyschool.com/cert/introphp/lesson11example1.html" 
+            width="100%"></iframe>
+      </p>
+      <p>
+         Although we&#39;re using it as a <b>timestamp</b> here, the number we got actually 
+         measures how many seconds have passed since <b>Unix Epoch</b> -- that&#39;s a fancy 
+         name for January 1st, 1970, at midnight (00:00:00) GMT. Why is that time the <b>
+         Unix Epoch</b>? No good reason really, except that some early computer 
+         scientists <a href="http://en.wikipedia.org/wiki/Unix_time" target="_blank">
+         agreed on it</a> a long time ago as a <b>date and time standard</b>.
+      </p>
+      <p>
+         Sounds nerdy, but it&#39;s really a good thing - it enables us to harness date and 
+         time, not only in PHP, but also in mySQL and lots of other technology languages. 
+         For instance, you&#39;ll be using PHP functions to process SQL timestamps in later 
+         courses.
+      </p>
+   </div>
+   <a name="h_02"></a>
+   <div class="heading">
+      Date and Time Functions</div>
+   <div class="headingText">
+      <p>
+         Obviously, <b>date and time standards</b> weren&#39;t created for us to use merely 
+         as a unique identification number - although that&#39;s handy. What else can they do 
+         for us? Enter the built-in PHP functions.
+      </p>
+      <div class="listingBox">
+         <div class="listingTitle">
+            In PHP mode, switch to contact.php, and make the following changes, in green:</div>
+         <div class="listing">
+            <pre>&lt;?php
+
+
+#We used the superglobal $_GET here instead of the register globals, for safety
+if (!($_GET[&#39;name&#39;] &amp;&amp; $_GET[&#39;email&#39;] &amp;&amp; $_GET[&#39;whoami&#39;] 
+      &amp;&amp; $_GET[&#39;subject&#39;] &amp;&amp; $_GET[&#39;message&#39;])) {
+
+   #with the header() function, no output can come before it.
+   #echo &quot;Please make sure you&#39;ve filled in all required information.&quot;;
+
+   $query_string = $_SERVER[&#39;QUERY_STRING&#39;];
+   #add a flag called &quot;error&quot; to tell contact_form.php that something needs fixed
+   $url = &quot;http://&quot;.$_SERVER[&#39;HTTP_HOST&#39;].&quot;/contact_form.php?&quot;.$query_string.&quot;&amp;error=1&quot;;
+   header(&quot;Location: &quot;.$url);
+   exit();  //stop the rest of the program from happening
+
+}
+
+extract($_GET, EXTR_PREFIX_SAME, &quot;get&quot;);
+
+#construct email message
+$email_message = <span class="green">&quot;Message Date: &quot;.date(&quot;F d, Y h:i a&quot;).&quot;</span>
+	Name: &quot;.$name.&quot;
+	Email: &quot;.$email.&quot;
+	Type of Request: &quot;.$whoami.&quot;
+	Subject: &quot;.$subject.&quot;
+	Message: &quot;.$message.&quot;
+	How you heard about us: &quot;.$found.&quot;
+	User Agent: &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;].&quot;
+	IP Address: &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+#construct the email headers
+$to = &quot;support@acmeinc.com&quot;;  //for testing purposes, this should be YOUR email address.
+$from = $_GET[&#39;email&#39;];
+$email_subject = &quot;CONTACT #&quot;.time().&quot;: &quot;.$_GET[&#39;subject&#39;];
+
+#now mail
+mail($to, $email_subject, $email_message, &quot;From: &quot;.$from);
+
+echo &quot;&lt;h3&gt;Thank you!&lt;/h3&gt;&quot;;
+echo &quot;Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;&quot;;
+echo &quot;CONTACT #&quot;.time().&quot;:&lt;br/&gt;&quot;;
+<span class="green">echo &quot;Message Date: &quot;.date(&quot;F d, Y h:i a&quot;).&quot;&lt;br/&gt;&quot;;</span>
+echo &quot;Name: &quot;.$name.&quot;&lt;br/&gt;&quot;;
+echo &quot;Email: &quot;.$email.&quot;&lt;br/&gt;&quot;;
+echo &quot;Type of Request: &quot;.$whoami.&quot;&lt;br/&gt;&quot;;
+echo &quot;Subject: &quot;.$subject.&quot;&lt;br/&gt;&quot;;
+echo &quot;Message: &quot;.$message.&quot;&lt;br/&gt;&quot;;
+echo &quot;How you heard about us: &quot;.$found.&quot;&lt;br/&gt;&quot;;
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = &quot;update&quot;.$i;
+   echo $element_name.&quot;: &quot;;
+   echo $$element_name;
+   echo &quot;&lt;br/&gt;&quot;;
+}
+
+echo &quot;You are currently working on &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;];
+echo &quot;&lt;br/&gt;The IP address of the computer you&#39;re working on is &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+
+?&gt;
+</pre>
+         </div>
+      </div>
+      <p>
+         Again, if you <b><i>SAVE</i> contact.php</b>, then preview contact_form.php, you 
+         might get something like this:
+         <iframe id="I2" frameborder="0" height="350px" marginheight="5px;" 
+            marginwidth="5px" name="I2" scrolling="auto" 
+            src="http://coderunner.oreillyschool.com/cert/introphp/lesson11example2.html" 
+            width="100%"></iframe>
+      </p>
+      <p>
+         This time, instead of a cryptic timestamp, the date of the message has been 
+         nicely formatted for us through the <span class="red"><b>date()</b></span> 
+         function.
+      </p>
+      <div class="observeBox">
+         <div class="observeTitle">
+            Let&#39;s take another look:</div>
+         <div class="observe">
+            <pre>echo &quot;Message Date: &quot;.<span class="red">date(</span><span class="green">&quot;F d, Y h:i a&quot;</span><span 
+               class="red">)</span>.&quot;&lt;br/&gt;&quot;;
+</pre>
+         </div>
+      </div>
+      <p>
+         The <b>parameter</b> for the <span class="red">date()</span> function is a 
+         special coded <b>format</b> that PHP replaces with the proper time/date data. 
+         For instance, <b><span class="green">&quot;F&quot;</span></b> is replaced with the name of 
+         the month - in our case, <b><span class="green">May</span></b>, and <b>
+         <span class="green">&quot;a&quot;</span></b> is replaced with <b><span class="green">am or 
+         pm</span></b>, depending on the time - in our case, <b><span class="green">pm</span></b>.
+         <a href="http://us2.php.net/manual/en/function.date.php" target="_blank">Here</a> 
+         is the php.net reference for time/date formats.
+      </p>
+      <table border="1" class="tbl">
+         <tr>
+            <th>
+               format character</th>
+            <th>
+               Description</th>
+            <th>
+               Example returned values</th>
+         </tr>
+         <tr>
+            <td align="center">
+               <b><i>Day</i></b>
+            </td>
+            <td>
+               ---</td>
+            <td>
+               ---</td>
+         </tr>
+         <tr>
+            <td>
+               <i>d</i></td>
+            <td>
+               Day of the month, 2 digits with leading zeros</td>
+            <td>
+               <i>01</i> to <i>31</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>D</i></td>
+            <td>
+               A textual representation of a day, three letters</td>
+            <td>
+               <i>Mon</i> through <i>Sun</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>j</i></td>
+            <td>
+               Day of the month without leading zeros</td>
+            <td>
+               <i>1</i> to <i>31</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>l</i> (lowercase &#39;L&#39;)</td>
+            <td>
+               A full textual representation of the day of the week</td>
+            <td>
+               <i>Sunday</i> through <i>Saturday</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>N</i></td>
+            <td>
+               ISO-8601 numeric representation of the day of the week (added in PHP 5.1.0)</td>
+            <td>
+               <i>1</i> (for Monday) through <i>7</i> (for Sunday)</td>
+         </tr>
+         <tr>
+            <td>
+               <i>S</i></td>
+            <td>
+               English ordinal suffix for the day of the month, 2 characters</td>
+            <td>
+               <i>st</i>, <i>nd</i>, <i>rd</i> or <i>th</i>. Works well with <i>j</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>w</i></td>
+            <td>
+               Numeric representation of the day of the week</td>
+            <td>
+               <i>0</i> (for Sunday) through <i>6</i> (for Saturday)</td>
+         </tr>
+         <tr>
+            <td>
+               <i>z</i></td>
+            <td>
+               The day of the year (starting from 0)</td>
+            <td>
+               <i>0</i> through <i>365</i></td>
+         </tr>
+         <tr>
+            <td align="center">
+               <b><i>Week</i></b></td>
+            <td>
+               ---</td>
+            <td>
+               ---</td>
+         </tr>
+         <tr>
+            <td>
+               <i>W</i></td>
+            <td>
+               ISO-8601 week number of year, weeks starting on Monday (added in PHP 4.1.0)</td>
+            <td>
+               Example: <i>42</i> (the 42nd week in the year)</td>
+         </tr>
+         <tr>
+            <td align="center">
+               <b><i>Month</i></b></td>
+            <td>
+               ---</td>
+            <td>
+               ---</td>
+         </tr>
+         <tr>
+            <td>
+               <i>F</i></td>
+            <td>
+               A full textual representation of a month, such as January or March</td>
+            <td>
+               <i>January</i> through <i>December</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>m</i></td>
+            <td>
+               Numeric representation of a month, with leading zeros</td>
+            <td>
+               <i>01</i> through <i>12</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>M</i></td>
+            <td>
+               A short textual representation of a month, three letters</td>
+            <td>
+               <i>Jan</i> through <i>Dec</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>n</i></td>
+            <td>
+               Numeric representation of a month, without leading zeros</td>
+            <td>
+               <i>1</i> through <i>12</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>t</i></td>
+            <td>
+               Number of days in the given month</td>
+            <td>
+               <i>28</i> through <i>31</i></td>
+         </tr>
+         <tr>
+            <td align="center">
+               <b><i>Year</i></b></td>
+            <td>
+               ---</td>
+            <td>
+               ---</td>
+         </tr>
+         <tr>
+            <td>
+               <i>L</i></td>
+            <td>
+               Whether it&#39;s a leap year</td>
+            <td>
+               <i>1</i> if it is a leap year, <i>0</i> otherwise.</td>
+         </tr>
+         <tr>
+            <td>
+               <i>o</i></td>
+            <td>
+               ISO-8601 year number. This has the same value as <i>Y</i>, except that if the 
+               ISO week number (<i>W</i>) belongs to the previous or next year, that year is 
+               used instead. (added in PHP 5.1.0)</td>
+            <td>
+               Examples: <i>1999</i> or <i>2003</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>Y</i></td>
+            <td>
+               A full numeric representation of a year, 4 digits</td>
+            <td>
+               Examples: <i>1999</i> or <i>2003</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>y</i></td>
+            <td>
+               A two digit representation of a year</td>
+            <td>
+               Examples: <i>99</i> or <i>03</i></td>
+         </tr>
+         <tr>
+            <td align="center">
+               <b><i>Time</i></b></td>
+            <td>
+               ---</td>
+            <td>
+               ---</td>
+         </tr>
+         <tr>
+            <td>
+               <i>a</i></td>
+            <td>
+               Lowercase Ante meridiem and Post meridiem</td>
+            <td>
+               <i>am</i> or <i>pm</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>A</i></td>
+            <td>
+               Uppercase Ante meridiem and Post meridiem</td>
+            <td>
+               <i>AM</i> or <i>PM</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>B</i></td>
+            <td>
+               Swatch Internet time</td>
+            <td>
+               <i>000</i> through <i>999</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>g</i></td>
+            <td>
+               12-hour format of an hour without leading zeros</td>
+            <td>
+               <i>1</i> through <i>12</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>G</i></td>
+            <td>
+               24-hour format of an hour without leading zeros</td>
+            <td>
+               <i>0</i> through <i>23</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>h</i></td>
+            <td>
+               12-hour format of an hour with leading zeros</td>
+            <td>
+               <i>01</i> through <i>12</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>H</i></td>
+            <td>
+               24-hour format of an hour with leading zeros</td>
+            <td>
+               <i>00</i> through <i>23</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>i</i></td>
+            <td>
+               Minutes with leading zeros</td>
+            <td>
+               <i>00</i> to <i>59</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>s</i></td>
+            <td>
+               Seconds, with leading zeros</td>
+            <td>
+               <i>00</i> through <i>59</i></td>
+         </tr>
+         <tr>
+            <td align="center">
+               <b><i>Timezone</i></b></td>
+            <td>
+               ---</td>
+            <td>
+               ---</td>
+         </tr>
+         <tr>
+            <td>
+               <i>e</i></td>
+            <td>
+               Timezone identifier (added in PHP 5.1.0)</td>
+            <td>
+               Examples: <i>UTC</i>, <i>GMT</i>, <i>Atlantic/Azores</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>I</i> (capital i)</td>
+            <td>
+               Whether or not the date is in daylights savings time</td>
+            <td>
+               <i>1</i> if Daylight Savings Time, <i>0</i> otherwise.</td>
+         </tr>
+         <tr>
+            <td>
+               <i>O</i></td>
+            <td>
+               Difference to Greenwich time (GMT) in hours</td>
+            <td>
+               Example: <i>+0200</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>P</i></td>
+            <td>
+               Difference to Greenwich time (GMT) with colon between hours and minutes (added 
+               in PHP 5.1.3)</td>
+            <td>
+               Example: <i>+02:00</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>T</i></td>
+            <td>
+               Timezone setting of this machine</td>
+            <td>
+               Examples: <i>EST</i>, <i>MDT</i> ...</td>
+         </tr>
+         <tr>
+            <td>
+               <i>Z</i></td>
+            <td>
+               Timezone offset in seconds. The offset for timezones west of UTC is always 
+               negative, and for those east of UTC is always positive.</td>
+            <td>
+               <i>-43200</i> through <i>43200</i></td>
+         </tr>
+         <tr>
+            <td align="center">
+               <b><i>Full Date/Time</i></b></td>
+            <td>
+               ---</td>
+            <td>
+               ---</td>
+         </tr>
+         <tr>
+            <td>
+               <i>c</i></td>
+            <td>
+               ISO 8601 date (added in PHP 5)</td>
+            <td>
+               2004-02-12T15:19:21+00:00</td>
+         </tr>
+         <tr>
+            <td>
+               <i>r</i></td>
+            <td>
+               <a href="http://www.faqs.org/rfcs/rfc2822" target="_top">RFC 2822</a> formatted 
+               date</td>
+            <td>
+               Example: <i>Thu, 21 Dec 2000 16:01:07 +0200</i></td>
+         </tr>
+         <tr>
+            <td>
+               <i>U</i></td>
+            <td>
+               Seconds since the Unix Epoch (January 1 1970 00:00:00 GMT)</td>
+            <td>
+            </td>
+         </tr>
+      </table>
+      <a name="s_01"></a>
+      <div id="s_01">
+         <div class="subheading">
+            Constructing Dates and Times</div>
+         <div class="subheadingText">
+            <p>
+               Now, suppose Acme, Inc. had a customer service policy claiming &quot;We&#39;ll get back 
+               to you in 48 hours.&quot; You&#39;ll want to use the date of the message to give the 
+               customer support representative an idea of the deadline she has.
+            </p>
+            <div class="listingBox">
+               <div class="listingTitle">
+                  In PHP mode, make sure you have contact.php, and make the following changes, in 
+                  green:</div>
+               <div class="listing">
+                  <pre>&lt;?php
+
+
+#We used the superglobal $_GET here instead of the register globals, for safety
+if (!($_GET[&#39;name&#39;] &amp;&amp; $_GET[&#39;email&#39;] &amp;&amp; $_GET[&#39;whoami&#39;] 
+      &amp;&amp; $_GET[&#39;subject&#39;] &amp;&amp; $_GET[&#39;message&#39;])) {
+
+   #with the header() function, no output can come before it.
+   #echo &quot;Please make sure you&#39;ve filled in all required information.&quot;;
+
+   $query_string = $_SERVER[&#39;QUERY_STRING&#39;];
+   #add a flag called &quot;error&quot; to tell contact_form.php that something needs fixed
+   $url = &quot;http://&quot;.$_SERVER[&#39;HTTP_HOST&#39;].&quot;/contact_form.php?&quot;.$query_string.&quot;&amp;error=1&quot;;
+   header(&quot;Location: &quot;.$url);
+   exit();  //stop the rest of the program from happening
+
+}
+
+extract($_GET, EXTR_PREFIX_SAME, &quot;get&quot;);
+
+#construct email message
+<span class="green">
+#we want a deadline 2 days after the message date.
+$deadline_array = getdate();
+$deadline_day = $deadline_array[&#39;mday&#39;] + 2;
+$deadline_str = $deadline_array[&#39;month&#39;].&quot; &quot;.$deadline_day.&quot; &quot;.$deadline_array[&#39;year&#39;];
+</span>
+$email_message = &quot;Message Date: &quot;.date(&quot;F d, Y h:i a&quot;).&quot;
+<span class="green">	Please reply by: &quot;.$deadline_str.&quot;</span>
+	Name: &quot;.$name.&quot;
+	Email: &quot;.$email.&quot;
+	Type of Request: &quot;.$whoami.&quot;
+	Subject: &quot;.$subject.&quot;
+	Message: &quot;.$message.&quot;
+	How you heard about us: &quot;.$found.&quot;
+	User Agent: &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;].&quot;
+	IP Address: &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+#construct the email headers
+$to = &quot;support@acmeinc.com&quot;;  //for testing purposes, this should be YOUR email address.
+$from = $_GET[&#39;email&#39;];
+$email_subject = &quot;CONTACT #&quot;.time().&quot;: &quot;.$_GET[&#39;subject&#39;];
+
+#now mail
+mail($to, $email_subject, $email_message, &quot;From: &quot;.$from);
+
+echo &quot;&lt;h3&gt;Thank you!&lt;/h3&gt;&quot;;
+<span class="green">echo &quot;We&#39;ll get back to you by &quot;.$deadline_str.&quot;.&lt;br/&gt;&quot;;</span>
+echo &quot;Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;&quot;;
+echo &quot;CONTACT #&quot;.time().&quot;:&lt;br/&gt;&quot;;
+echo &quot;Message Date: &quot;.date(&quot;F d, Y h:i a&quot;).&quot;&lt;br/&gt;&quot;;
+echo &quot;Name: &quot;.$name.&quot;&lt;br/&gt;&quot;;
+echo &quot;Email: &quot;.$email.&quot;&lt;br/&gt;&quot;;
+echo &quot;Type of Request: &quot;.$whoami.&quot;&lt;br/&gt;&quot;;
+echo &quot;Subject: &quot;.$subject.&quot;&lt;br/&gt;&quot;;
+echo &quot;Message: &quot;.$message.&quot;&lt;br/&gt;&quot;;
+echo &quot;How you heard about us: &quot;.$found.&quot;&lt;br/&gt;&quot;;
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = &quot;update&quot;.$i;
+   echo $element_name.&quot;: &quot;;
+   echo $$element_name;
+   echo &quot;&lt;br/&gt;&quot;;
+}
+
+echo &quot;You are currently working on &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;];
+echo &quot;&lt;br/&gt;The IP address of the computer you&#39;re working on is &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+
+?&gt;
+</pre>
+               </div>
+            </div>
+            <p>
+               SAVE contact.php, switch to contact_form.php and PREVIEW:
+               <iframe id="I3" frameborder="0" height="375px" marginheight="5px;" 
+                  marginwidth="5px" name="I3" scrolling="auto" 
+                  src="http://coderunner.oreillyschool.com/cert/introphp/lesson11example3.html" 
+                  width="100%"></iframe>
+            </p>
+            <div class="observeBox">
+               <div class="observeTitle">
+                  Take another look:</div>
+               <div class="observe">
+                  <pre>#we want a deadline 2 days after the message date.
+$deadline_array = <span class="red"><b>getdate()</b></span>;
+$deadline_day = <span class="red"><b>$deadline_array[<span class="green">&#39;mday&#39;</span>]</b></span> + 2;
+$deadline_str = <span class="red"><b>$deadline_array[<span class="green">&#39;month&#39;</span>]</b></span>.&quot; &quot;.$deadline_day.&quot; &quot;.<span 
+                     class="red"><b>$deadline_array[<span class="green">&#39;year&#39;</span>]</b></span>;
+</pre>
+               </div>
+            </div>
+            <p>
+               Here, the function <span class="red"><b>getdate()</b></span>, like
+               <span class="red"><b>time()</b></span>, gets a stamp of the current time. 
+               However, instead of just an integer, <b><span class="red">getdate()</span></b> 
+               extracts the data and outputs an <b>associative array</b> that looks a bit like 
+               this:
+            </p>
+            <div class="observeBox">
+               <div class="observeTitle">
+                  Here&#39;s what a getdate() output array might look like:</div>
+               <div class="observe">
+                  <pre>Array
+(
+    [seconds] =&gt; 40
+    [minutes] =&gt; 58
+    [hours]   =&gt; 21
+    [mday]    =&gt; 29
+    [wday]    =&gt; 1
+    [mon]     =&gt; 5
+    [year]    =&gt; 2006
+    [yday]    =&gt; 160
+    [weekday] =&gt; Monday
+    [month]   =&gt; May
+    [0]       =&gt; 1055901520
+)
+</pre>
+               </div>
+            </div>
+            <p>
+               This array makes it easy to construct a new date relative to the current date - 
+               all we have to do is add 2 to the <b><span class="green">&#39;mday&#39;</span></b> array 
+               value, and suddenly we have a deadline for the customer support representative. 
+               Fast service means happy customers.
+            </p>
+            <p>
+               But wait a minute - what if today was, say, the 31st of May? Just adding 2 to 
+               that will give you an invalid date. We could do a series of <b>if</b> statements 
+               to fix this, but that&#39;s a lot of unwieldy code. Luckily, PHP has yet another 
+               handy function to help us.
+            </p>
+            <div class="listingBox">
+               <div class="listingTitle">
+                  In PHP mode, try adding the following green code to contact.php:</div>
+               <div class="listing">
+                  <pre>&lt;?php
+
+
+#We used the superglobal $_GET here instead of the register globals, for safety
+if (!($_GET[&#39;name&#39;] &amp;&amp; $_GET[&#39;email&#39;] &amp;&amp; $_GET[&#39;whoami&#39;] 
+      &amp;&amp; $_GET[&#39;subject&#39;] &amp;&amp; $_GET[&#39;message&#39;])) {
+
+   #with the header() function, no output can come before it.
+   #echo &quot;Please make sure you&#39;ve filled in all required information.&quot;;
+
+   $query_string = $_SERVER[&#39;QUERY_STRING&#39;];
+   #add a flag called &quot;error&quot; to tell contact_form.php that something needs fixed
+   $url = &quot;http://&quot;.$_SERVER[&#39;HTTP_HOST&#39;].&quot;/contact_form.php?&quot;.$query_string.&quot;&amp;error=1&quot;;
+   header(&quot;Location: &quot;.$url);
+   exit();  //stop the rest of the program from happening
+
+}
+
+extract($_GET, EXTR_PREFIX_SAME, &quot;get&quot;);
+
+#construct email message
+#we want a deadline 2 days after the message date.
+$deadline_array = getdate();
+$deadline_day = $deadline_array[&#39;mday&#39;] + 2;
+<span class="green">
+$deadline_stamp = mktime($deadline_array[&#39;hours&#39;],$deadline_array[&#39;minutes&#39;],$deadline_array[&#39;seconds&#39;],
+       $deadline_array[&#39;mon&#39;],$deadline_day,$deadline_array[&#39;year&#39;]);
+$deadline_str = date(&quot;F d, Y&quot;, $deadline_stamp);
+</span>
+$email_message = &quot;Message Date: &quot;.date(&quot;F d, Y h:i a&quot;).&quot;
+	Please reply by: &quot;.$deadline_str.&quot;
+	Name: &quot;.$name.&quot;
+	Email: &quot;.$email.&quot;
+	Type of Request: &quot;.$whoami.&quot;
+	Subject: &quot;.$subject.&quot;
+	Message: &quot;.$message.&quot;
+	How you heard about us: &quot;.$found.&quot;
+	User Agent: &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;].&quot;
+	IP Address: &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+#construct the email headers
+$to = &quot;support@acmeinc.com&quot;;  //for testing purposes, this should be YOUR email address.
+$from = $_GET[&#39;email&#39;];
+$email_subject = &quot;CONTACT #&quot;.time().&quot;: &quot;.$_GET[&#39;subject&#39;];
+
+#now mail
+mail($to, $email_subject, $email_message, &quot;From: &quot;.$from);
+
+echo &quot;&lt;h3&gt;Thank you!&lt;/h3&gt;&quot;;
+echo &quot;We&#39;ll get back to you by &quot;.$deadline_str.&quot;.&lt;br/&gt;&quot;;
+echo &quot;Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;&quot;;
+echo &quot;CONTACT #&quot;.time().&quot;:&lt;br/&gt;&quot;;
+echo &quot;Message Date: &quot;.date(&quot;F d, Y h:i a&quot;).&quot;&lt;br/&gt;&quot;;
+echo &quot;Name: &quot;.$name.&quot;&lt;br/&gt;&quot;;
+echo &quot;Email: &quot;.$email.&quot;&lt;br/&gt;&quot;;
+echo &quot;Type of Request: &quot;.$whoami.&quot;&lt;br/&gt;&quot;;
+echo &quot;Subject: &quot;.$subject.&quot;&lt;br/&gt;&quot;;
+echo &quot;Message: &quot;.$message.&quot;&lt;br/&gt;&quot;;
+echo &quot;How you heard about us: &quot;.$found.&quot;&lt;br/&gt;&quot;;
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = &quot;update&quot;.$i;
+   echo $element_name.&quot;: &quot;;
+   echo $$element_name;
+   echo &quot;&lt;br/&gt;&quot;;
+}
+
+echo &quot;You are currently working on &quot;.$_SERVER[&#39;HTTP_USER_AGENT&#39;];
+echo &quot;&lt;br/&gt;The IP address of the computer you&#39;re working on is &quot;.$_SERVER[&#39;REMOTE_ADDR&#39;];
+
+
+?&gt;
+</pre>
+               </div>
+            </div>
+            <p>
+               SAVE contact.php, switch to contact_form.php and PREVIEW:
+               <iframe id="I4" frameborder="0" height="375px" marginheight="5px;" 
+                  marginwidth="5px" name="I4" scrolling="auto" 
+                  src="http://coderunner.oreillyschool.com/cert/introphp/lesson11example4.html" 
+                  width="100%"></iframe>
+            </p>
+            <div class="observeBox">
+               <div class="observeTitle">
+                  Take one more look:</div>
+               <div class="observe">
+                  <pre>$deadline_stamp = <span class="red">mktime(</span><span class="green">$deadline_array[&#39;hours&#39;],$deadline_array[&#39;minutes&#39;],$deadline_array[&#39;seconds&#39;],
+       $deadline_array[&#39;mon&#39;],$deadline_day,$deadline_array[&#39;year&#39;]</span><span class="red">)</span>;
+$deadline_str = date(&quot;F d, Y&quot;, $deadline_stamp);
+</pre>
+               </div>
+            </div>
+            <p>
+               The function <span class="red">mktime()</span> fixes all those pesky date 
+               problems. It takes in the parameter data of the date you want to format, and 
+               creates the original <b>timestamp</b>, which we then plug into <span class="red">
+               date()</span> to format properly. Problem solved!
+            </p>
+         </div>
+      </div>
+   </div>
+   <p>
+      Don&#39;t forget to <b>save</b> your work and hand in your <b>assignments</b> from 
+      your syllabus. See you in the next lesson!
+   </p>
+   <div class="footer">
+      <hr />
+      © O&#39;Reilly Media, Inc. - 1998-2010. All rights reserved.
+   </div>
+   <script language="javascript">bodyLoaded();</script>
+
+</body>
+</html>

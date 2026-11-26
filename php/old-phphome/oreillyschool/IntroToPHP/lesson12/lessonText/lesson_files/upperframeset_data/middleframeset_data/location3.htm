@@ -1,0 +1,649 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+
+
+<script language="JavaScript">
+<!--
+thisOS = navigator.appVersion;
+
+top.frames[1].controlframe.winapps = false;
+top.frames[1].controlframe.winapps2 = false;
+
+isIE = (document.all)?true:false;
+isN6 = (document.getElementById&&!isIE)?true:false;
+currentSubMenu = null;
+screen_width = null;
+screen_height = null;
+
+if ( isN6 ) {
+  function allobj(ID) {
+  obj = document.getElementById(ID);
+    return obj;
+  }
+  document.all = new Array();
+}
+
+function init() {
+  if ( isN6 ) {  
+    allelement = document.getElementsByTagName("*");   
+    for ( i=0; i<allelement.length; i++ ) {
+      id = allelement.item(i).getAttribute("ID");     
+      if ( id ) {      
+        //document.getElementById(id) = new allobj(id); 
+      }
+    }
+  }
+}
+
+seepic = new Image();
+seepic.src = 'images/preview_norm.gif';
+
+parsedpic = new Image();
+parsedpic.src = 'images/preview_norm.gif';
+
+perlpic = new Image();
+perlpic.src = 'images/perldebug.GIF';
+
+cpic = new Image();
+cpic.src = 'images/cppcompile.GIF';
+
+javapic = new Image();
+javapic.src = 'images/javacompile.GIF';
+
+xmlpic = new Image();
+xmlpic.src = 'images/xmlcheck.gif';
+
+xslpic = new Image();
+xslpic.src = 'images/xmlcheck.gif';
+
+checksyntaxpic = new Image();
+checksyntaxpic.src = 'images/xmlcheck.gif';
+
+validatepic = new Image();
+validatepic.src = 'images/xmlvalidate.gif';
+
+translatepic = new Image();
+translatepic.src = 'images/xmltranslate.gif';
+
+textpic = new Image();
+textpic.src = 'images/blank.gif';
+
+mdxpic = new Image();
+mdxpic.src = 'images/preview_norm.gif';
+
+
+previewpic = new Image();
+previewpic.src = 'images/preview_norm.gif';
+
+arrowon = new Image(); 
+arrowon.src = "images/arrowwhite.gif";
+arrowoff = new Image(); 
+arrowoff.src = "images/arrowblack.gif";
+
+var ready=false;
+
+function multihelp() {
+  window.open('multihelp.html','multih','directories=no,toolbar=no,menubar=no,location=no,resize=no,status=no,resizable=no,scrollbars=yes,width=400,height=400');
+}
+
+function okaydoit() {
+  top.loading();
+}
+
+function namechange() {
+  control = top.frames[1].frames[0];
+  control.namechanged = true;
+  control.setcurrentfile();
+  mode = document.whichfile.whichtype.options.selectedIndex;
+  control.changetype(mode);
+  switch(mode) {
+    case 5:
+      setimage("xml");
+      break;
+    case 6:
+      setimage("xsl");
+      break;
+    default:
+      break;
+  }
+}
+
+function setchange() {
+  mindex = document.whichfile.whichtype.options.selectedIndex;
+  findex = document.whichname.whichfile.options.selectedIndex;
+  if (top.HFiles[mindex][findex].fchange != 1) {
+    top.HFiles[mindex][findex].fchange = 1;
+    document.whichname.whichfile.options[findex].text = "Modified File " + (findex+1);
+  }
+}
+
+function changearrow(what) {
+  eval("document.filearrow"+what+".src = arrowon.src;");
+}
+
+function changearrow2(what) {
+  eval("document.filearrow"+what+".src = arrowoff.src;");
+}
+
+function fill() {
+  document.whichfile.whichtype.options.selectedIndex = top.currentfiletype;
+  currentmodeindex = document.whichfile.whichtype.options.selectedIndex;
+  currentfileindex = document.whichname.whichfile.options.selectedIndex;
+  document.info.words.value = top.HFiles[currentmodeindex][currentfileindex].fcontent;
+
+  eval("setimage(document.whichfile.whichtype.options[" + top.currentfiletype + "].value);");
+
+  if (top.currentfiletype == 1) {
+    top.frames[1].frames[0].parsechoices('on');
+    if (!top.currentparsedindex == null) {
+      //eval("top.frames[1].frames[0].document.ptype[" + top.currentparsedindex + "].checked = true;");
+    }
+  } else {
+//FIXME    top.frames[1].frames[0].document.getElementById("parsed").style.visibility = 'hidden';
+  }
+
+  if (top.currentfiletype == 4) {
+    top.frames[1].frames[0].javachoices('on');
+    if (!top.currentjavaindex == null) {
+      eval("top.frames[1].frames[0].document.jtype[" + top.currentjavaindex + "].checked = true;");
+    }
+  } else {
+//FIXME    top.frames[1].frames[0].document.getElementById("javamode").style.visibility = 'hidden';
+  }
+  ready=true;
+
+}
+
+function setimage(where) {
+  xmloptions = new Array ( 'checksyntax', 'validate', 'translate' );
+  cmode = document.whichfile.whichtype.options.selectedIndex;
+  cfile = document.whichname.whichfile.options.selectedIndex;
+  cindex = top.HFiles[cmode][cfile].fmode;
+
+  if ( where == 'xml' && cindex != -1 ) {
+    where2 = xmloptions[cindex];
+  } else if ( where == 'xsl' && cindex != -1 ) {
+    where2 = xmloptions[cindex];
+  } else {
+    where2 = where;
+  }
+  eval("document.prev.src = " + where2 + "pic.src;");
+}
+
+function changethebutton() {
+  thatindex = document.whichfile.whichtype.options.selectedIndex;
+  thatvalue = eval("document.whichfile.whichtype.options[" + thatindex + "].value");
+  document.whichname.whichfile.options.selectedIndex = top.frames[1].frames[0].getcurrentfile();
+
+  if (thatvalue=="c") {
+    top.frames[1].frames[0].lastMode = 'c';
+    top.frames[1].frames[0].cppchoices('on');
+  } else {
+    top.frames[1].frames[0].cppchoices('off');
+  }
+
+  if ( thatvalue == 'xml' ) {
+    top.frames[1].frames[0].lastMode = 'xml';
+    top.frames[1].frames[0].xmlchoices('on');
+  } else {
+    top.frames[1].frames[0].xmlchoices('off');
+  }
+
+  if ( thatvalue == 'xsl' ) {
+    top.frames[1].frames[0].lastMode = 'xsl';
+    top.frames[1].frames[0].xslchoices('on');
+  } else {
+    top.frames[1].frames[0].xslchoices('off');
+  }
+
+  if (thatvalue=='mysql' || thatvalue=='unix') {
+    top.frames[1].frames[0].dotoolbar();
+    top.frames[1].frames[0].showTelnet();
+
+  } else {
+	  eval("setimage(document.whichfile.whichtype.options[" + thatindex + "].value);");
+	  top.frames[1].frames[0].changetype(thatindex);
+  }
+}
+
+
+
+function clickedlist(witch,wearat) {
+  witchmenu = witch + 'menu';
+  if ("window" == witch)
+    {
+      if ("on1" == wearat)
+	{
+	  sizer = window.open("pcsize.php","sizer","location=no,menubar=no,toolbar=no,status=no,directories=no,width=400,height=200");
+	  sizer.focus();
+	}
+      if ("on2" == wearat)
+	{
+	  call("max");
+	}
+      else if ("on3" == wearat)
+	{
+	  call("normal");
+	}
+      else if ("on4" == wearat)
+	{
+	  call("min");
+	}
+    } else {
+      top.frames[1].controlframe.callit(witchmenu,wearat);
+    }
+  document.getElementById(witchmenu).style.visibility = 'hidden';
+  isclicked('blah');
+  changeout(document.getElementById(wearat));
+}
+
+function call(size) {
+   editor = top.frames[0].frames[1].document.getElementById("middleFrameSet");
+   isIE = (document.all)?true:false;
+   isN6 = (document.getElementById&&!isIE)?true:false;
+
+  if ("min" == size) {
+      editor.rows = "*,20";
+      top.frames[0].document.getElementById("mainframe").rows = "27,*";
+      top.frames[1].frames[0].document.getElementById("minbutton1").className = "menuUp";
+    } else if ("normal" == size) {
+      editor.rows = "*,58%";
+      top.frames[0].document.getElementById("mainframe").rows = "27,*";
+
+      screen_width = 0;
+      screen_height = 0;
+
+      if (isN6) {
+         screen_width = window.innerWidth;   
+         screen_height = window.innerHeight; 
+      } else {
+         screen_width = document.body.clientWidth;   
+         screen_height = document.body.clientHeight; 
+      }
+
+      document.getElementById("words").style.height = screen_height;
+      document.getElementById("words").style.width = screen_width;
+   } else {
+	  editor.rows = "0, *";
+	  top.frames[0].document.getElementById("mainframe").rows = "0,*";
+
+      screen_width = 0;
+      screen_height = 0;
+
+      if (isN6) {
+         screen_width = window.innerWidth;   
+         screen_height = window.innerHeight; 
+      } else {
+         screen_width = document.body.clientWidth;   
+         screen_height = document.body.clientHeight; 
+      }
+
+      document.getElementById("words").style.height = screen_height;
+      document.getElementById("words").style.width = screen_width;
+	}
+
+  var h = (top.frames[0].frames[1].frames[1].document.body.clientHeight) || (top.frames[0].frames[1].frames[1].innerHeight);
+  h = h - 75;
+  if (h > 0)
+  {
+    document.getElementById("words").style.height = h + "px";
+  }
+  
+  //  top.frames[1].controlframe.callit2(size);
+}
+
+javacompilebNorm = new Image(); javacompilebNorm.src = "images/javacompile_norm.gif";
+cppcompilebNorm = new Image(); cppcompilebNorm.src = "images/cppcompile_norm.gif";
+perldebugbNorm = new Image(); perldebugbNorm.src = "images/perldebug_norm.gif";
+
+flag = false;
+var clickedon = false;
+var lastwhere=null;
+
+var thelast=null;
+var whereat;      
+var whichone;
+var whichmenu;
+var lastone = null;  
+var lastmenu = null; 
+notbutton = false;  
+dosomething = false;
+var lastat = null;
+var lastnum = null;
+var whereat2;
+var whichnum2;
+
+function rolldover(where,name) {
+  if (7 == document.whichfile.whichtype.options.selectedIndex)
+    return;
+
+  if (!clickedon) {
+    where.className = 'filebuttonsout';
+  } else if (name.indexOf('button')==-1) {
+    document.getElementById(thelast).className = 'filebuttons';
+    isclicked('blah');
+    clickd(where,name);
+    where.className = 'filebuttonsin';
+  }
+  thelast=name;
+}
+
+function rolldout(where,name) {
+  if (7== document.whichfile.whichtype.options.selectedIndex)
+    return;
+
+  if (!clickedon) {
+    where.className = 'filebuttons';
+  }
+}
+
+function clickd(where,name) {
+  if (name.indexOf('button')==-1) {
+    menuname = name + 'menu';
+    document.getElementById('thetextarea').style.visibility = 'hidden';
+    where.className ='filebuttonsin';
+    if (!(lastat==null)) {
+      document.getElementById(lastat).style.visibility = 'hidden';
+    }
+    document.getElementById(menuname).style.visibility = 'visible';
+    document.getElementById('selectlayer').style.visibility = 'hidden';
+    document.getElementById('selectlayer2').style.visibility = 'hidden';
+    clickedon = true;
+    lastat = menuname;
+    thelast = name;
+    lastwhere=where;
+  } else {
+    if (name=='openbutton') {
+      top.frames[1].controlframe.callit('filemenu','on1');
+    }
+    if (name=='savebutton') {
+      top.frames[1].controlframe.callit('filemenu','on2');
+    }
+    if (name=='quickbutton') {
+      top.frames[1].controlframe.callit('filemenu','on3');
+    }
+    if (name=='uploadbutton') {
+      top.frames[1].controlframe.callit('toolsmenu','on1');
+    }
+    if (name=='previewbutton') {
+      if (7 == document.whichfile.whichtype.options.selectedIndex) {
+        return;
+      }
+
+      top.frames[1].controlframe.callit('previewbutton','on1');
+    }
+  }
+}
+
+function nothing () { } 
+
+function isclicked(blah) {
+  document.getElementById('selectlayer').style.visibility = 'visible';
+  document.getElementById('selectlayer2').style.visibility = 'visible';
+  document.getElementById('thetextarea').style.visibility = 'visible';
+  if (!(thelast==null || lastat==null)) {
+    document.getElementById(thelast).className = 'filebuttons';
+    document.getElementById(lastat).style.visibility = 'hidden';
+  }
+  clickedon = false;
+}
+
+function changeover(where) {
+  where.className='menuliston';
+}
+
+function changeout(where) {
+  where.className='menulistoff';
+}
+
+
+function pushButton(numb) {
+  top.frames[1].controlframe.pushButton(numb);
+}
+
+
+function catchKey (e) {
+    var code;
+
+    if (!e) var e = window.event;
+    if (e.keyCode) code = e.keyCode;
+    else if (e.which) code = e.which;
+
+    if( code==9 )
+    {
+       e.cancelBubble = true;
+       if (e.stopPropagation) e.stopPropagation();
+       return false;
+     } else {
+         return true;
+     }
+}
+
+
+
+//-->
+</script>
+
+<style type="text/css">
+
+  HR {border-bottom:solid FFFFFF; border-width:1;}
+  .modelayer {position:absolute; background-color:#CCCCCC; z-index:3; visibility:visible; font-size:12px; font-family:helvetica;}
+  #topbar {padding-right:1300; background-color:#6D1212; border-color:FFFFFF; border-bottom:solid; border-width:2 2 2 2; color:#CCCCCC; z-index:2; visibility:visible; position:absolute; top:1; left:1; width:1600; font-family:arial; font-size:12px; color:FFFFFF; padding-top:1;}
+  .filebuttons {font-size:9pt; position:absolute; width:30; height:20; z-index:3; visibility:visible; background-color:#CCCCCC; border-width:1 1 1 1;  padding-right:0; padding-left:3; padding-bottom:0; padding-top:0; font-family:arial; border-style:solid; border-color:#CCCCCC; color:000000; font-size:12px; cursor:default;}
+  .filebuttonsout {visibility:visible; font-size:12px; position:absolute; width:30; height:20; z-index:4;  background-color:#CCCCCC; border-width:1 1 1 1;  padding-right:0; padding-left:3; padding-bottom:0; padding-top:0; font-family:arial; border-style:solid; border-color:FFFFFF 555555 555555 FFFFFF; color:000000; cursor:default;}
+  .filebuttonsin {visibility:visible; font-size:12px; position:absolute; width:30; height:20; z-index:4;  background-color:#CCCCCC; border-width:1 1 1 1;  margin-right:3; padding-left:3;  padding-bottom:0; padding-top:1; font-family:arial; border-style:solid; border-color:555555 FFFFFF FFFFFF 555555; color:000000; cursor:default;}
+  .menus {font-size:12px; position:absolute;  z-index:4;  background-color:#CCCCCC; border-width:1 1 1 1;  padding-right:0; padding-left:3; padding-bottom:0; padding-top:0; font-family:arial; border-style:solid; border-color:FFFFFF 555555 555555 FFFFFF; cursor:default;}
+  .menuson {font-size:12px; position:absolute; width:30; height:20; z-index:4;  background-color:#CCCCCC; border-width:1 1 1 1;  padding-right:0; padding-left:3; padding-bottom:0; padding-top:0; font-family:arial; border-style:solid; border-color:FFFFFF 555555 555555 FFFFFF; cursor:default;}
+  .menulistoff {font-size:12px; color:000000; position:absolute; width:30; height:20; z-index:4;  background-color:#CCCCCC; padding-right:0; padding-left:3; padding-bottom:0; padding-top:0; font-family:arial; cursor:default;}
+  .menuliston {font-size:12px; color:FFFFFF; position:absolute; width:30; height:20; z-index:4;  background-color:#6D1212; padding-right:0; padding-left:3; padding-bottom:0; padding-top:0; font-family:arial; cursor:default;}
+  .openimages {position:absolute; top:52; z-index:3; visibility:visible; border-color:B5B5B4; border-width:1 1 1 1;}
+  #theminbuttons {position:absolute; top:3; z-index:3; visibility:hidden; cursor:default;}
+
+
+</style>
+      <style type="text/css">
+  #topbar1 { padding-right:1300; background-color:#6D1212; border-color:white; border-bottom: solid; border-width: 2 2 2 2; color: #cccccc; z-index: 2; visibility: visible; position: absolute; top: 1800; left: 1; width: 1600; font-family:arial; font-size:8pt; color:white; padding-top:1; }
+  #topbar2 { padding-right:1300; background-color:#6D1212; border-color:white; border-bottom: solid; border-width: 2 2 2 2; color: #cccccc; z-index: 2; visibility: visible; position: absolute; top: 1800; left: 1; width: 1600; font-family:arial; font-size:8pt; color:white; padding-top:1; }
+  #topbar3 { padding-right:1300; background-color:#6D1212; border-color:white; border-bottom: solid; border-width: 2 2 2 2; color: #cccccc; z-index: 2; visibility: visible; position: absolute; top: 1800; left: 1; width: 1600; font-family:arial; font-size:8pt; color:white; padding-top:1; }
+  #topbar4 { padding-right:1300; background-color:#6D1212; border-color:white; border-bottom: solid; border-width: 2 2 2 2; color: #cccccc; z-index: 2; visibility: visible; position: absolute; top: 1800; left: 1; width: 1600; font-family:arial; font-size:8pt; color:white; padding-top:1; }
+ #topbar5 { padding-right:1300; background-color:#6D1212; border-color:white; border-bottom: solid; border-width: 2 2 2 2; color: #cccccc; z-index: 2; visibility: visible; position: absolute; top: 1800; left: 1; width: 1600; font-family:arial; font-size:8pt; color:white; padding-top:1; }
+
+</style>
+</head><body onload="top.loading();setTimeout('init()',1000);setTimeout('movebuttons()',500);fill();pushButton(1);" onresize="movebuttons();" link="#ffffff" bgcolor="#555555" vlink="#ffffff">
+
+
+<span id="witchy" style="position: absolute; top: 0pt; left: -2px;">
+
+
+<span id="topbar" onclick="isclicked('topbar');"><nobr>&nbsp;<img src="location3_data/logo.gif" border="0" height="16"><b>&nbsp;&nbsp;OST CodeRunner</b></nobr></span>
+
+<script>
+if ( isN6 ) {
+  minbutleft = window.innerWidth-65;
+} else {
+  minbutleft = document.body.clientWidth-65;
+}
+document.writeln("<SPAN ID=\"theminbuttons\" STYLE=\"left: "+minbutleft+";\">");
+</script><span id="theminbuttons" style="left: 752px; visibility: visible;">
+
+  <table border="0" cellpadding="0" cellspacing="0">
+  <tbody><tr><td><a href="javascript:call('min');"><img src="location3_data/minimize_out.gif" name="minimize" alt="minimize editor" border="0" height="14" width="16"></a></td>
+    <td><a href="javascript:call('max');"><img src="location3_data/maximize_out.gif" name="maximize" alt="maximize editor" border="0" height="14" width="16"></a></td>
+    <td><a href="javascript:call('normal');"><img src="location3_data/medium_out.gif" name="medium" alt="normal editor" border="0" height="14" width="16"></a></td></tr>
+  </tbody></table>
+</span>
+
+<span id="file" class="filebuttons" onclick="clickd(this,'file');" onmouseover="rolldover(this,'file');" onmouseout="rolldout(this,'file');" style="top: 25px; width: 32px; left: 0pt;"><nobr>File</nobr></span>
+<span id="edit" class="filebuttons" onclick="clickd(this,'edit');" onmouseover="rolldover(this,'edit');" onmouseout="rolldout(this,'edit');" style="top: 25px; width: 32px; left: 32px;"><nobr>Edit</nobr></span>
+<span id="tools" class="filebuttons" onclick="clickd(this,'tools');" onmouseover="rolldover(this,'tools');" onmouseout="rolldout(this,'tools');" style="top: 25px; width: 40px; left: 64px;"><nobr>Tools</nobr></span>
+<span id="window" class="filebuttons" onclick="clickd(this,'window');" onmouseover="rolldover(this,'window');" onmouseout="rolldout(this,'window');" style="top: 25px; width: 48px; left: 104px;"><nobr>Window</nobr></span>
+
+<span id="thegroove" onclick="isclicked('thegroove');" style="position: absolute; top: 41px; left: 3px; z-index: 3; width: 1300px; height: 5px;"><hr></span>
+<span id="backthing" onclick="isclicked('backthing');" style="padding-bottom: 74px; padding-top: 2px; padding-right: 1300px; border: 1px solid rgb(204, 204, 204); z-index: 1; background-color: rgb(204, 204, 204); visibility: visible; position: absolute; top: -2px; left: -4px; height: 54px; width: 1600px;"><font color="#b5b5b4">3</font></span>
+<span id="fix" onclick="isclicked('fix');" style="position: absolute; visibility: visible; background-color: rgb(255, 255, 255); top: 74px; left: -8px; z-index: 4; padding-right: 1600px; padding-bottom: 1200px; height: 1200px; width: 1600px; border-style: solid; border-width: 1px;">f</span>
+
+<span id="openbutton" onclick="clickd(this,'openbutton');" onmouseover="rolldover(this,'openbutton');" onmouseout="rolldout(this,'openbutton');" class="filebuttons" style="width: 20px; left: 6px; top: 52px;"><a href="javascript:nothing();"><img src="location3_data/fileopen_norm.gif" alt="open from server" border="0"></a></span>
+<span id="savebutton" onclick="clickd(this,'savebutton');" onmouseover="rolldover(this,'savebutton');" onmouseout="rolldout(this,'savebutton');" class="filebuttons" style="width: 20px; left: 32px; top: 52px;"><a href="javascript:nothing();"><img src="location3_data/filesave_norm.gif" alt="save to server" border="0"></a></span>
+<span id="quickbutton" onclick="clickd(this,'quickbutton');" onmouseover="rolldover(this,'quickbutton');" onmouseout="rolldout(this,'quickbutton');" class="filebuttons" style="width: 20px; left: 56px; top: 52px;"><a href="javascript:nothing();"><img src="location3_data/quicksave_norm.gif" alt="quick save to server" border="0"></a></span>
+<span id="uploadbutton" onclick="clickd(this,'uploadbutton');" onmouseover="rolldover(this,'uploadbutton');" onmouseout="rolldout(this,'uploadbutton');" class="filebuttons" style="width: 20px; left: 84px; top: 52px;"><a href="javascript:nothing();"><img src="location3_data/upload_norm.gif" alt="upload file  to server" border="0"></a></span>
+<span id="previewbutton" onclick="clickd(this,'previewbutton');" onmouseover="rolldover(this,'previewbutton');" onmouseout="rolldout(this,'previewbutton');" class="filebuttons" style="width: 61px; left: 112px; top: 52px;"><img src="location3_data/preview_norm.gif" name="prev"></span>
+
+<span id="selectlayertext" onclick="isclicked('selectlayertext');" class="modelayer" style="left: 190px; top: 54px; color: black;">Mode:</span>
+
+<span id="selectlayer" class="modelayer" onclick="isclicked('selectlayer');" style="left: 224px; top: 51px;">
+<form name="whichfile"><select name="whichtype" onchange="changethebutton();"><option selected="selected" value="see">HTML</option><option value="parsed">PHP</option><option value="perl">PERL</option><option value="c">C/C++</option><option value="java">Java</option><option value="xml">XML</option><option value="xsl">XSL</option><option value="text">Text</option><option value="mdx">MDX</option></select></form>
+</span>
+
+<span id="selectlayertext2" onclick="isclicked('selectlayertext2');" class="modelayer" style="left: 335px; top: 54px; color: black;">File&nbsp;Name:</span>
+<span id="selectlayer2" onclick="isclicked('selectlayer2');" class="modelayer" style="left: 400px; margin-bottom: 0pt; padding-bottom: 0pt; top: 51px; height: 30px;">
+<form name="whichname" action="javascript://">
+<select name="whichfile" onchange="namechange();">
+<option selected="selected" value="0">New File 1       
+</option><option value="0">New File 2
+</option><option value="0">New File 3
+</option><option value="0">New File 4
+</option><option value="0">New File 5
+</option></select>
+</form></span>
+
+<span id="multifile" style="position: absolute; left: 540px; top: 52px; z-index: 50;">
+  <table border="0" cellpadding="0" cellspacing="0"><tbody><tr>
+  <td valign="top"><a href="javascript:multihelp();"><img src="location3_data/multifile.gif" border="0" height="20" width="20"></a></td>
+  <td valign="center"><a href="javascript:multihelp();"><font color="#000000" face="verdana,arial,helvetica">Multi-File</font></a></td>
+  </tr></tbody></table>
+</span>
+
+<span id="filemenu" class="menus" style="visibility: hidden; width: 128px; height: 115px; left: 2px; top: 47px;">
+<span id="on1" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('file','on1')" class="menulistoff" style="left: 0pt; top: 0pt; width: 124px; height: 16px;">Open from Server</span>
+<span id="hr1" class="menulistoff" style="left: 1px; top: 16px; height: 14px; width: 124px;"><hr></span>
+<span id="on2" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('file','on2')" class="menulistoff" style="left: 0pt; top: 30px; width: 124px; height: 16px;">Save to Server</span>
+<span id="on3" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('file','on3')" class="menulistoff" style="left: 0pt; top: 46px; width: 124px; height: 16px;">Quick Save</span>
+<span id="hr1" class="menulistoff" style="left: 1px; top: 62px; height: 14px; width: 124px;"><hr></span>
+<span id="on4" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('file','on4')" class="menulistoff" style="left: 0pt; top: 76px; width: 124px; height: 16px;">Log On</span>
+<span id="on5" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('file','on5')" class="menulistoff" style="left: 0pt; top: 92px; width: 124px; height: 16px;">Copy or Move</span>
+</span>
+
+<span id="editmenu" class="menus" style="visibility: hidden; width: 128px; height: 67px; left: 34px; top: 47px;">
+<span id="on1" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('edit','on1')" class="menulistoff" style="left: 0pt; top: 0pt; width: 124px; height: 16px;">Erase All</span>
+<span id="hr1" class="menulistoff" style="left: 1px; top: 16px; height: 14px; width: 124px;"><hr></span>
+<span id="on2" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('edit','on2')" class="menulistoff" style="left: 0pt; top: 30px; width: 124px; height: 16px;">Find and Replace</span>
+<span id="on3" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('edit','on3')" class="menulistoff" style="left: 0pt; top: 46px; width: 124px; height: 16px;">Go to Line</span>
+</span>
+
+<span id="toolsmenu" class="menus" style="visibility: hidden; width: 96px; height: 115px; left: 66px; top: 47px;">
+<span id="on1" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('tools','on1')" class="menulistoff" style="left: 0pt; top: 0pt; width: 92px; height: 16px;">Upload</span>
+<span id="on2" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('tools','on2')" class="menulistoff" style="left: 0pt; top: 16px; width: 92px; height: 16px;">FTP</span>
+<span id="hr1" class="menulistoff" style="left: 1px; top: 32px; height: 14px; width: 92px;"><hr></span>
+<span id="on3" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('tools','on3')" class="menulistoff" style="left: 0pt; top: 46px; width: 92px; height: 16px;">Color Picker</span>
+<span id="on4" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('tools','on4')" class="menulistoff" style="left: 0pt; top: 62px; width: 92px; height: 16px;">Color Names</span>
+<span id="hr1" class="menulistoff" style="left: 1px; top: 78px; height: 14px; width: 92px;"><hr></span>
+<span id="on5" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('tools','on5')" class="menulistoff" style="left: 0pt; top: 92px; width: 92px; height: 16px;">Access Ctrl</span>
+</span>
+
+<span id="windowmenu" class="menus" style="visibility: hidden; width: 128px; height: 83px; left: 106px; top: 47px;">
+<span id="on1" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('window','on1')" class="menulistoff" style="left: 0pt; top: 0pt; width: 124px; height: 16px;">New Editor</span>
+<span id="hr1" class="menulistoff" style="left: 1px; top: 16px; height: 14px; width: 124px;"><hr></span>
+<span id="on2" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('window','on2')" class="menulistoff" style="left: 0pt; top: 30px; width: 124px; height: 16px;">Max Editor</span>
+<span id="on3" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('window','on3')" class="menulistoff" style="left: 0pt; top: 46px; width: 124px; height: 16px;">Normal Editor</span>
+<span id="on4" onmouseover="changeover(this);" onmouseout="changeout(this);" onclick="clickedlist('window','on4')" class="menulistoff" style="left: 0pt; top: 62px; width: 124px; height: 16px;">Min Editor</span>
+</span>
+
+
+<script>
+
+cheight = document.body.clientHeight;
+text_height2=(document.body.clientHeight/16);
+
+text_width=parseInt(document.body.clientWidth/8) - 2;
+text_height = parseInt(text_height2) - 6;
+
+tmpheight = 75 + 17*text_height;
+
+while(tmpheight > cheight) {
+  text_height = text_height - 1;
+  tmpheight= 75 + 17*text_height;
+}
+
+screen_width = 0;
+screen_height = 0;
+
+if (isN6) {
+	screen_width = window.innerWidth;   
+	screen_height = window.innerHeight; 
+} else {
+	screen_width = document.body.clientWidth;   
+	screen_height = document.body.clientHeight; 
+}
+screen_height = screen_height - 75;
+
+document.writeln("<span id=thetextarea style=\"position:absolute; top:75; left:0; width:"+screen_width+"; height:"+screen_height+"; z-index:5; font-size:12px; visibility:visible; width:1200; height:1200;\" onkeydown='return catchKey(event);' >");
+document.writeln("<form name=info><textarea name=words id='words' style=\"font-size:14px; width:"+screen_width+"; height:"+screen_height+";\" wrap=virtual ONKEYPRESS=\"setchange();\" ONCHANGE=\"setchange();\" onkeydown='return catchKey(event);'></textarea></form>");
+document.writeln("</SPAN>");
+
+
+</script><span id="thetextarea" style="position: absolute; top: 75px; left: 0pt; z-index: 5; font-size: 12px; visibility: visible; width: 1200px; height: 1200px;" onkeydown="return catchKey(event);">
+<form name="info"><textarea name="words" id="words" style="font-size: 14px; width: 1663px; height: 397px;" wrap="virtual" onkeypress="setchange();" onchange="setchange();" onkeydown="return catchKey(event);">New File 1
+Type here. Erase these lines first.</textarea></form>
+</span>
+
+
+</span>
+
+
+<script language="javascript">
+function reconnect(x)
+{
+	var telnetLoc = document.getElementById("telnet" + x);
+	if (confirm("This will reset your connection. Would you like to continue?"))
+	{
+		telnetLoc.src = "mindterm.php?t=" + x + "&h=" + telnetLoc.style.height + "&w=" + telnetLoc.style.width;
+	}
+}
+</script>
+
+
+<span id="topbar2"><nobr>&nbsp;<img src="location3_data/logo.gif" border="0" height="16"><b>&nbsp;&nbsp;O'Reilly School of Technology Server MySQL Shell</b>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="javascript:reconnect(2);">[reconnect]</a>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font style="color: yellow;"><b>Click on the screen below before typing</b></font></nobr></span>
+<span id="telnetspan2" style="position: absolute; top: 1800px; background-color: rgb(255, 255, 255); width: 2200px; left: -1px; z-index: 4;">
+  <iframe style="height: 437px; width: 1663px;" id="telnet2" src="location3_data/blank_003.htm"></iframe>
+</span>
+
+<span id="topbar3"><nobr>&nbsp;<img src="location3_data/logo.gif" border="0" height="16"><b>&nbsp;&nbsp;O'Reilly School of Technology Server Unix Shell</b>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="javascript:reconnect(3);">[reconnect]</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font style="color: yellow;"><b>Click on the screen below before typing</b></font></nobr></span>
+<span id="telnetspan3" style="position: absolute; top: 1800px; background-color: rgb(255, 255, 255); left: -1px;">
+<iframe style="height: 437px; width: 1663px;" id="telnet3" src="location3_data/blank_003.htm"></iframe>
+</span>
+
+<span id="topbar4"><nobr>&nbsp;<img src="location3_data/logo.gif" border="0" height="16"><b>&nbsp;&nbsp;O'Reilly School of Technology Server Unix Shell - 2</b>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="javascript:reconnect(4);">[reconnect]</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font style="color: yellow;"><b>Click on the screen below before typing</b></font></nobr></span>
+<span id="telnetspan4" style="position: absolute; top: 1800px; background-color: rgb(255, 255, 255); left: -1px;">
+<iframe style="height: 437px; width: 1663px;" id="telnet4" src="location3_data/blank_003.htm"></iframe>
+</span>
+
+<script language="javascript">
+if ( isN6 ) {
+    screen_width = window.innerWidth;
+    screen_height = window.innerHeight;
+} else {
+    screen_width = document.body.clientWidth;
+    screen_height = document.body.clientHeight;
+}
+
+screen_height = screen_height - 35;
+document.getElementById("telnet2").style.height = screen_height;
+document.getElementById("telnet2").style.width = screen_width;
+document.getElementById("telnet3").style.height = screen_height;
+document.getElementById("telnet3").style.width = screen_width;
+document.getElementById("telnet4").style.height = screen_height;
+document.getElementById("telnet4").style.width = screen_width;
+
+  function movebuttons() {
+    document.getElementById('theminbuttons').style.left = document.body.clientWidth - 55;
+    document.getElementById('theminbuttons').style.visibility = 'visible';
+  }
+</script>
+</body></html>

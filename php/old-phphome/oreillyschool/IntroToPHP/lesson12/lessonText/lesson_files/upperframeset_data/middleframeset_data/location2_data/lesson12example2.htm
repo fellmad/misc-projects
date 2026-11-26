@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html><head>
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="stylesheet" href="lesson12example1_data/php_lesson.css" type="text/css">
+<title>Acme, Inc.</title>
+</head><body style="background-color: white;">
+
+<div class="topbar">
+ACME, INC.
+</div>
+<table style="margin: 0px; padding: 0px;">
+<tbody><tr><td class="sidebar" valign="top">
+links go here
+</td><td class="content">
+
+<h3>Contact ACME Corporation</h3>
+<form method="GET" action="contact.php">
+<table>
+<tbody><tr>
+<td align="right">
+Name:
+</td>
+<td align="left">
+<input size="25" name="name" type="text">
+</td>
+</tr>
+<tr>
+<td align="right">
+Email:
+</td><td align="left">
+<input size="25" name="email" type="text">
+</td>
+</tr>
+<tr>
+<td align="right">
+Type of Request:
+</td>
+<td align="left">
+<select name="whoami">
+<option selected="selected" value="">Please choose...
+</option><option value="newcustomer">I am interested in becoming a customer.
+</option><option value="customer">I am a customer with a general question.
+</option><option value="support">I need technical help using the website.
+</option><option value="billing">I have a billing question.
+</option></select>
+</td>
+</tr>
+<tr>
+<td align="right">
+Subject:
+</td>
+<td align="left">
+<input size="50" max="50" name="subject" type="text">
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+Message:
+</td>
+<td align="left">
+<textarea name="message" cols="50" rows="8"></textarea>
+</td>
+</tr>
+<tr>
+<td colspan="2" align="left">
+How did you hear about us?
+<ul>
+<input name="found" value="wordofmouth" type="radio">Word of Mouth<br>
+<input name="found" value="search" type="radio">Online Search<br>
+<input name="found" value="article" type="radio">Printed publication/article<br>
+<input name="found" value="website" type="radio">Online link/article<br>
+<input name="found" value="other" type="radio">Other
+</ul>
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<input name="update1" checked="checked" type="checkbox">Please email me updates about your products.<br>
+<input name="update2" type="checkbox">Please email me updates about products from third-party partners.
+</td>
+</tr>
+<tr>
+<td colspan="2" align="center">
+<input value="SUBMIT" onclick="alert('Hey, preview your own form, whydontcha?');" type="button">
+</td></tr>
+</tbody></table>
+</form>
+
+
+</td></tr></tbody></table>
+<div class="bottombar">
+</div>
+</body></html>

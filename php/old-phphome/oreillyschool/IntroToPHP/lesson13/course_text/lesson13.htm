@@ -1,0 +1,180 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+
+
+  <title>The Learning Sandbox</title>
+
+  <script>
+  <!--
+
+clientID = '106';browser = 'N6';courseid = '112';
+mainpageURL = 'http://www.oreillyschool.com';
+//setCookie("default_courseid", courseid);
+
+currentfile = new Array(0,0,0,0,0,0,0,0,0);
+layerform = new Array("","","","cppmode","javamode","xmlmode","xslmode","", "");
+modeform = new Array("","","","ctype","jtype","xtype","x2type","", "");
+
+var ModeCount = 9;
+var FileCount = 5;
+var DefaultContent = "Type here. Erase these lines first.";
+var Content = new Array(
+    '','','','','',
+    '<?xml version="1.0"?>',
+    '<?xml version="1.0"?>\n<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">\n<xsl:output method="html"/>',
+    '', ''
+    );
+
+var HFiles = new Array();
+for (i=0; i<ModeCount; i++) {
+  HFiles[i] = new Array();
+  for (j=0; j<FileCount; j++) {
+    ModeText = "";
+    DefaultBase = "http://www.useractive.com/";
+    if (!Content[i]) { Content[i] = DefaultContent; }
+    if (i == 1 ) { Mode = 1; ModeText = "php"; }
+    else if (i == 3) { Mode = 1; ModeText = "exe"; }
+    else if (i == 4) { Mode = 0; ModeText = "applet"; }
+    else if (i >= 5 && i <= 8) { Mode = 0; HContent = Content[i]; }
+    else { Mode = -1; }
+    if (i < 5) { HContent = "New File " + (j+1) + "\n" + Content[i]; }
+    HFiles[i][j] = new FileInfo("New File "+(j+1), "", "", DefaultBase, HContent, Mode, ModeText, 0);
+  }
+}
+
+function FileInfo (fname, fdir, fdirarray, fbasepath, fcontent, fmode, fmodetext, fchange) {
+  this.fname = fname;
+  this.fdir = fdir;
+  this.fdirarray = fdirarray;
+  this.fbasepath = fbasepath;
+  this.fcontent = fcontent;
+  this.fmode = fmode;
+  this.fmodetext = fmodetext;
+  this.fchange = fchange;
+}
+
+
+thisOS = navigator.appVersion;
+isitmac = thisOS.indexOf("Mac");
+ if (thisOS.indexOf("AppleWebKit")){
+   /* More like IE on Windows now */
+   isitmac=false;
+ }
+
+var ismacIE45=false;
+var ismacIE5 = false;
+
+if (navigator.appVersion.indexOf("4.5") >= 0 && isitmac >= 0) {
+  if ((navigator.userAgent.indexOf( "MSIE" ) > 0) || (navigator.userAgent.indexOf( "internet explorer" ) > 0)) {
+    ismacIE45 = true;
+  }
+} else if(navigator.appVersion.indexOf("5.") >= 0) {
+  if ((navigator.userAgent.indexOf( "MSIE" ) > 0) || (navigator.userAgent.indexOf( "internet explorer" ) > 0)) {
+    ismacIE5 = true;
+  }
+}
+
+
+  isIE = (document.all)?true:false;
+  isN6 = (document.getElementById&&!isIE)?true:false;
+  currentSubMenu = null;
+  screen_width = null;
+  screen_height = null;
+
+
+  uathitory = new Array();
+
+  k=0;
+ function settinghistory(anotherURL){
+   uathitory[k] = anotherURL;
+   k++;
+ }
+
+function goback(){
+
+  top.frames[1].frames[0].checksize();
+  p=k - 1;
+
+  backpage = uathitory[p];
+
+  eval(top.frames[1].frames[0].flag+".document.location = backpage;");  
+ 
+}
+
+
+function init() { 
+  if ( isN6 ) {
+    screen_width = window.innerWidth;
+    screen_height = window.innerHeight;
+  } else {
+    screen_width = document.body.clientWidth;
+    screen_height = document.body.clientHeight;
+  }
+}
+
+pct=0;
+var current=0;
+
+function loading()
+{
+  init();
+}
+
+function newInit()
+{
+  top.frames[1].frames[0].checksize();
+  top.frames[1].frames[0].setFlag();
+  top.frames[1].frames[0].init();
+  eval(top.frames[1].frames[0].flagit+".init();");
+  eval(top.frames[1].frames[0].flagit+".fill();");
+  eval(top.frames[1].frames[0].flagit+".changethebutton();");
+  eval(top.frames[1].frames[0].flagit+".okaydoit();");
+  eval(top.frames[1].frames[0].flagit+".movebuttons();");
+//  eval(top.frames[1].frames[0].flagit+".pushbuttons(1);");
+}
+
+thelocation3  = 'editor.php3?browser=N6&clientID=106&AP=';
+thelocation1 = 'uppermenu.php3?browser=N6&clientID=106&AP=';
+thelocation2 = 'opening.php3?browser=N6&clientID=106&AP=';
+
+maxscreenwidth = 'ffff';
+maxscreenheight = 'ffff';
+normalscreenwidth = null;
+normalscreenheight = null;
+
+currentfilename = new Array("","","","","");
+currentfiletype = 0;
+currenttextvalue = new Array("Type Here.","Type Here.","Type Here.","Type Here.","Type Here.","Type Here.");
+
+currentparsedindex = new Array(null,null,null,null,null);
+currentparsevalue = new Array(null,null,null,null,null);
+currentjavaindex = new Array(null,null,null,null,null);
+currentjavavalue = new Array(null,null,null,null,null);
+currentcppindex = new Array(null,null,null,null,null);
+currentcppvalue = new Array(null,null,null,null,null);
+currentxmlindex = 0;
+currentxmlvalue = null;
+currentxslindex = 0;
+currentxslvalue = null;
+currenttextindex = 0;
+currenttextvalue = null;
+currentmdxindex = 0;
+currentmdxvalue = 0;
+
+
+
+isavail = false;
+
+
+window.moveTo(0,0);
+
+
+  //-->
+  </script>
+
+</head><frameset rows="*,27" border="0" frameborder="0" id="masterFrameSet">
+  <frame src="lesson13_files/upperframeset.htm" marginwidth="0" name="mainframe" border="0" frameborder="0" id="upperFrameSet" scrolling="no">
+  <frame src="lesson13_files/controlframeset.htm" marginwidth="0" name="directory" border="0" noresize="noresize" id="controlFrameSet" scrolling="no">
+</frameset>
+
+</html>

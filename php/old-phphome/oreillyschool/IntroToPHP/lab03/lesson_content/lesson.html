@@ -1,0 +1,276 @@
+Introduction to PHP Lesson 3
+
+In the last lesson we learned that storing values in variables and manipulating them with operators are among the most important tools we have for programming in PHP. Now let's talk about automating repetitive tasks and the decisions you'll make based on the values present in your programs.
+Comparison Operators and Conditions
+
+We make comparisons everyday. When we shop, we look at prices of similar items to determine which deals are best. When we take a trip, we compare alternative routes to decide which will be most expedient. Well, it turns out that we can do comparisons in PHP and other computer languages as well. Let's look at this process using a simple example. Let's try a comparison of Captain Crunch breakfast cereal to Frosted Flakes breakfast cereal.
+
+Suppose Captain Crunch is 4 dollars a box, while Frosted Flakes is 5 dollars. We can use PHP to figure out which price is greater. (We realize you can determine this fairly easily without PHP, but let's go ahead and work the example anyway so we can see how PHP works.)
+Add the following BLUE and GREEN code to your file in CodeRunner:
+
+<?
+
+$Captain_Crunch = 4;
+$Frosted_Flakes = 5;
+
+?>
+
+Does Captain Crunch cost less than Frosted Flakes? 
+<? echo ($Captain_Crunch < $Frosted_Flakes); ?>
+
+<br/><br/>
+
+Or, is Captain Crunch priced greater than Frosted Flakes?
+<? echo ($Captain_Crunch > $Frosted_Flakes); ?>
+
+Preview that. What was returned from the echo command here?
+
+In the the last lesson we learned to modify variables using some of the standard operators: add, subtract, concatenate, and others. The comparison operators we're using now compare two variables, producing TRUE or FALSE results.
+
+For instance, the program above compares two integers to determine if one is larger than the other. ("<" is a symbol that means "less than," while ">" means "greater than").
+This statement is TRUE:
+
+4 < 5
+
+We all know that 4 is less than 5.
+This statement is FALSE:
+
+4 > 5
+
+So how did your program answer the question it was asked about Captain Crunch and Frosted Flakes?
+
+Here's what you saw:
+
+Obviously, in our example, Captain Crunch is less (expensive) than Frosted Flakes, but what's with the number one (1) at the end there? Was that a typo?
+
+No, that wasn't a typo. Turns out, this is how PHP interprets the Boolean result "TRUE." (Boolean, by the way, is just a fancy programming word referring to the results of "true or false" inquiries.) Similarly, instead of returning "FALSE" or "no" when asked if Captain Crunch is greater than Frosted Flakes, your program returned the NULL character. "Null" is computer-speak for "nothing." When things are false, nothing gets returned, so nothing is printed.
+
+Here's a table of values that PHP can interpret as TRUE or FALSE:
+FALSE	TRUE	Notes
+0 (zero)	any non-zero number	non-zero examples: 1, -1, 0.5
+false	true	no quotes ("), otherwise it's just a string
+NULL, null, '', or ""	any non-null string	The space (" ") character is NOT the same as the null ("") character
+
+Here's a list of comparison operators you can experiment with in your program:
+Operator	Name	Usage	Result
+==	Equal	$a == $b	TRUE if $a and $b are equal.
+===	Identical	$a === $b	TRUE if $a and $b are equal AND if they are of the same type (ie $a and $b are both integers).
+!=
+<>	Not equal	$a != $b
+$a <> $b	TRUE if $a and $b are not equal.
+!==	Not identical	$a !== $b	TRUE if $a is not equal to $b OR if $a and $b are not of the same type.
+<	Less than	$a < $b	TRUE if $a is less than $b.
+>	Greater than	$a > $b	TRUE if $a is greater than $b.
+<=	Less than or equal to	$a <= $b	TRUE if $a is less than OR equal to $b.
+>=	Greater than or equal to	$a >= $b	TRUE if $a is greater than OR equal to $b.
+Note	In PHP we use two equal signs (==) to test for equality. (When you use "==" you're essentially asking: Are these values equal?). Two equal signs, like $a == $b, compare $a to $b (in English it would read "is $a equal to $b?"), whereas one equal sign $a = $b assigns $b to $a (in English it would read "set $a is equal to $b").
+IF and ELSE Control Structure
+
+You may not know it, but you actually already understand if and else control structures. You use them everyday when you decide things like "I'll buy Captain Crunch if it's less expensive than Frosted Flakes, or else I'll buy Frosted Flakes. You've set conditions and also decided on an alternative course of action should those conditions fail to be met. In a program, this is called a control structure.
+
+In PHP, you would write the sentence above like this:
+Type the following into a new file in CodeRunner:
+
+<? 
+         
+ $Captain_Crunch = 4;
+ $Frosted_Flakes = 5;
+         
+ if ($Captain_Crunch < $Frosted_Flakes) {
+     
+     echo "I'll buy Captain Crunch";
+ }
+ else {
+     
+     echo "I'll buy Frosted Flakes";
+ }
+         
+?>
+
+Preview the code above. Which cereal does PHP instruct you to buy? Try changing the numbers assigned to $Captain_Crunch and $Frosted_Flakes to see what happens.
+
+if statements have a specific form.
+Observe:
+
+if (expression){
+   statement(s) executed if expression is TRUE
+} else {
+   (optional) statement(s) executed if expression IS FALSE
+}
+
+Again, this if statement is also referred to as a control statement. PHP first evaluates the expression to see if it is true or false. If the expression is true, then the statements in blue are executed. If not, then the statements in BLUE are not executed, but the green ones are.
+Logical Operators
+Questions can be more complicated than statements. For instance, if Captain Crunch is more (expensive) than Frosted Flakes, but Fruit Loops are less (expensive) than Frosted Flakes, we might want to choose Fruit Loops. The following code can handle these kinds of complications:
+Add the colored code below into your document in CodeRunner:
+
+<?
+$Captain_Crunch = 5;
+$Frosted_Flakes = 4;
+$Fruit_Loops = 3;
+ 
+if ($Captain_Crunch < $Frosted_Flakes) {
+   echo "I'll buy Captain Crunch";
+}
+else if ($Captain_Crunch > $Frosted_Flakes && $Frosted_Flakes > $Fruit_Loops) {
+   echo "I'll buy Fruit Loops.";
+}
+else {
+   echo "I'll buy Frosted Flakes.";
+}
+
+?>
+
+Preview this code. Which cereal does PHP recommend that you buy? Try changing the numbers representing the prices and observe the results.
+
+In this example, we've added a couple of things for your consideration. First we added a logical operator. We used && which simply means AND. The other addition was the else if. We can have as many of those within an if statement as we need.
+So now the line reads:
+Observe:
+
+   else if ($Captain_Crunch > $Frosted_Flakes && $Frosted_Flakes > $Fruit_Loops) {
+      echo "I'll buy Fruit Loops.";
+   
+
+In English, the line reads:
+Observe:
+
+      "Or else if Captain Crunch is greater than Frosted Flakes, AND Frosted Flakes is greater 
+      than Froot Loops, then I'll buy Fruit Loops.
+   
+
+Notice that when Captain Crunch is 6 dollars and Frosted Flakes is 5 dollars and Fruit Loops is 4 dollars, then $Captain_Crunch > $Frosted_Flakes is TRUE, and that $Frosted_Flakes > $Fruit_Loops is TRUE. So the whole thing is TRUE and so you'll buy Fruit Loops!
+Here are some rules to remember about logical operators:
+
+    * (TRUE AND TRUE) is TRUE
+    * (TRUE AND FALSE) is FALSE
+    * (TRUE OR FALSE) is TRUE
+    * (FALSE OR FALSE) is FALSE
+
+Like comparison operators, the logical operator performs a comparison on two arguments, and returns a TRUE or FALSE (1 or null) answer. However, the logical operator compares things that are already TRUE or FALSE.
+
+Below is a list of logical operators.
+Operator	Name	Usage	Result
+AND
+&&	AND	$a AND $b
+$a && $b	TRUE if $a and $b are TRUE.
+OR
+||	OR	$a OR $b
+$a || $b	TRUE if $a or $b is TRUE.
+XOR	Exclusive OR	$a XOR $b	TRUE if $a OR $b is TRUE, but not both.
+Look again at this condition:
+
+($Captain_Crunch >= 3 && $Frosted_Flakes < 10)
+
+Remember that nested operators perform in a certain order, depending on certain rules? There are rules here too. Specifically, the comparison operators are evaluated before the logical evaluator. This way, the logical evaluator only needs to look at the TRUE or FALSE results, and act accordingly.
+Like this:
+
+   (($Captain_Crunch >= 3) && ($Frosted_Flakes < 10))
+
+((TRUE) && (TRUE))
+
+(TRUE)
+
+Operator nesting is really useful. And fortunately, you can do it with logical operators too.
+Type the following into CodeRunner:
+
+<?
+   
+$Captain_Crunch = 5;
+$Frosted_Flakes = 4;
+$Fruit_Loops = 5;
+$Oatmeal = 2;
+   
+if ($Captain_Crunch < $Frosted_Flakes) {
+   echo "I'll buy Captain Crunch";
+}
+else if ($Captain_Crunch > $Frosted_Flakes &&  $Frosted_Flakes > $Fruit_Loops) {
+   echo "I'll buy Fruit Loops.";
+}
+else if ($Captain_Crunch > 4  && $Fruit_Loops > 4 && $Oatmeal < 4 ) {
+   echo "I'll get some Oatmeal.";
+}
+      
+?>
+
+Play with this one for a while -- try entering different values for the different cereals. Be sure to PREVIEW often to see what happens.
+
+NOTICE: Before you move on, save the PHP file you've been working on as compare.php.
+A Brief Preview of Forms
+
+Before we continue on with control structures, let's make these examples a little more interesting by getting your PHP program to take input from a user on the web. We're going to make a form that will help us understand these control structures better. This is a brief introduction. We'll cover forms in much more detail later in the course.
+
+So far in this lesson, we've been changing the values in the variables $Captain_Crunch, $Frosted_Flakes, $Fruit_Loops, and $Oatmeal by hand. Typically though, control structures evaluate changes made to variables and then react to those changes. If the user changes an input, we can account for all the possibilities through control structures.
+
+To make our program more interactive, we're going to make a web page with a few input forms we'll use to submit values to our PHP program. Then we're going to take those inputs and assign them to the variables listed above.
+
+Let's make an HTML form.
+Make sure you're in HTML mode and type the following into CodeRunner:
+
+<body>
+<h3>Choosing your Cereal</h3>
+
+<form method="GET" action="compare.php">
+Enter the price of Captain Crunch:
+<input type="text" size="25" name="crunch_price" value="" />
+<br/>
+
+Enter the price of Fruit Loops:
+<input type="text" size="25" name="loops_price" value="" />
+<br/>
+
+
+Cash in my wallet:
+<select name="cash_money">
+   <option value="">How much cash?</option>
+   <option value="1">$1.00</option>
+   <option value="2">$2.00</option>
+   <option value="3">$3.00</option>
+   <option value="4">$4.00</option>
+   <option value="5">$5.00</option>
+   <option value="10">$10.00</option>
+</select>
+
+
+<input type="submit" value="SUBMIT" />
+
+</form>
+</body>
+
+Now preview this in HTML mode. If you select an item and click submit, it won't do anything. You should see a page that looks like this:
+
+SAVE this page as userinput.html, or anything you like, so long as you can remember the name.
+
+Now we've made a web page that will take input from a web user, and then send that input to the PHP program that we'll use to process it. Now we just need to make our PHP program retrieve the input. To do this, we have to use something called a superglobal array. Now that's a mouthful! We'll actually study superglobals in detail in a later lesson. For now let's just try it!
+
+Switch back to PHP mode with the compare.php PHP program we've been using, and make the following changes.
+Type the changes in BLUE into CodeRunner:
+
+<?
+   $Captain_Crunch = $_GET["crunch_price"];
+   $Frosted_Flakes = 4;
+   $Fruit_Loops = $_GET["loops_price"];
+   $Oatmeal = 2;
+   $my_cash = $_GET["cash_money"];
+   
+   $total = $Captain_Crunch + $Frosted_Flakes;
+   
+ 
+      if ($total < $my_cash) {
+      echo "I'll buy both Captain Crunch and Frosted Flakes!";
+      }
+      else if ($Captain_Crunch < $my_cash ) {
+      echo "I'll buy Captain Crunch.";
+      }
+      else if ($Captain_Crunch > $my_cash && $Fruit_Loops < $my_cash ){ 
+         echo "I'll buy some Fruit Loops.";
+      }
+      else {
+         echo "Forget it, I'm going home.";
+      }
+      
+?>
+
+Now SAVE this PHP program as compare.php, then go back to your userinput.html file in HTML mode. Preview it. Enter different prices for the two cereals, select the amount of cash you have in your wallet, then click submit. Now your program should change according to the input you submitted in the form. Cool, huh?
+
+We're just getting started with control structures, so be sure to SAVE your work and hand in your assignments. See you in the next lesson!
+© O'Reilly Media, Inc. - 1998-2010. All rights reserved.
+

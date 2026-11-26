@@ -1,0 +1,516 @@
+Font Size: AA	Functions
+Introduction to PHP Lesson 5
+
+A function acts like a small program within your larger program. You invoke a function, send it information, and get something back. A great way to learn to use functions, is to create one and use it. Let's go!
+Creating Code Reusability with Functions
+
+Let's create a new program so we can practice using functions. Our new program will take user input just like our previous programs, only this time we'll inquire about the user's state of mind and recommend a mantra for them to repeat.
+Make sure you're in HTML Mode and type the following into CodeRunner:
+
+<body>
+      
+   <h3>OST's Mantra generator</h3>
+      
+   <form method="GET" action="mantra.php">
+         
+   My current mood:
+      <select name="my_mood">
+         <option value="">Please choose...</option>
+         <option value="happy">I'm happy.</option>
+         <option value="sad">I'm sad.</option>
+         <option value="angry">I'm angry.</option>
+         <option value="indifferent">I'm indifferent.</option>
+      </select>
+      
+      
+      <input type="submit" value="SUBMIT" />
+      
+   </form>
+      
+   </body>
+
+Save this HTML file as moodinput.html
+In PHP Mode, type the following FOR statements highlighted in BLUE into CodeRunner:
+
+<?
+$my_mood = $_GET["my_mood"];
+
+   if ($my_mood == "happy") {
+   
+      echo "Repeat the following: <br><br>";
+
+      for ($chant = 1; $chant <= 10; $chant++) {
+         echo " OM...  ";
+      }      
+   
+   }
+   else if ($my_mood == "sad") {
+   
+      echo "Repeat the following: <br><br>";
+
+      for ($chant = 1; $chant <= 10; $chant++) {
+         echo " okay... ";
+      }      
+   
+   }
+   else if ($my_mood == "angry") {
+   
+      echo "Repeat the following: <br><br>";
+
+      for ($chant = 1; $chant <= 10; $chant++) {
+         echo " Mississippi... ";
+      }
+   
+   }
+   else if ($my_mood == "indifferent") {
+   
+      echo "Repeat the following: <br><br>";
+
+      for ($chant = 1; $chant <= 10; $chant++) {
+         echo " Wake up... ";
+      }      
+   
+   }
+   else {
+   
+      echo "Repeat the following: <br><br>";
+
+      for ($chant = 1; $chant <= 10; $chant++) {
+         echo " Try harder... ";
+      }
+   
+   }   
+
+?>
+
+Save this code as mantra.php and, once again, open up the HTML file moodinput.html. Preview the HTML. Enter different values for your mood (after all, we're all pretty moody).
+
+We have used pretty much the same PHP code in several places. When you have the same code or similar code in lots of different places, use a function. It will make your program more readable and save time. Say we decided to recommend chanting our mantra 20 times instead of 10. Unless we used a function, we'd have to change the code by hand in each of the "for" loops. Even for a simple code like ours, that would be truly annoying. You can imagine trying to do this with long and complicated code--it could get downright ugly. Fortunately, functions enable us to avoid such unpleasantness. We can create a function to execute a particular task each time we enter the name of the function into our program. This is referred to as "calling" a function. Change your program so it looks like the stuff below -- be sure to remove the "for" loops within the "else if" statements.
+Switch back to PHP mode and add the following code in BLUE into CodeRunner:
+
+<?
+
+function mantra($the_sound) {
+
+   for ($chant = 1; $chant <= 10; $chant++) {
+       echo "$the_sound... ";
+   }
+  
+
+}
+
+      
+$my_mood = $_GET["my_mood"];
+      
+   if ($my_mood == "happy") {
+      
+      mantra("OM");      
+      
+   }
+   else if ($my_mood == "sad") {
+      
+      mantra("okay");         
+      
+   }
+   else if ($my_mood == "angry") {
+      
+      mantra("mississippi");       
+            
+   }
+   else if ($my_mood == "indifferent") {
+      
+      mantra("Wake up");        
+      
+   }
+   else {
+      
+      mantra("Try harder");
+      
+   }      
+?>
+
+Save this file as mantra.php and then switch back to your moodinput.html file. Try entering different moods. You should get the same results as before, but this time you used functions.
+
+Each time the mantra("something") function is encountered by PHP, it calls the function definition function mantra($the_sound). The variable ($the_sound in this case) is set to whatever is in between the parentheses when mantra("something") is encountered. For instance, mantra("OM") is calling the function mantra($the_sound) and setting $the_sound = "OM". This is known in functions as "setting a parameter." This particular function takes one parameter: $the_sound. However, functions can take no parameters at all or many different parameters.
+
+Much like a variable holds values, functions hold processes (snippets of code) that we want to reuse. So instead of having to add the same code over and over again, we can simply call the function. In this case, when mantra() is encountered, the code inside of the brackets { and } in the definition function mantra(){ } is executed. Functions will only be executed when they are called. Try removing the calls to mantra(). You'll see that the function doesn't do anything then.
+Note	If the function you've created doesn't have any parameters, you still need to have the parentheses in place, they just won't contain anything. Notice how no dollar signs ($) are used in the function name mantra, but instead we follow the name with parentheses(()). They need to be there, that's just the way it is.
+
+Congratulations - you've just worked through your first example of code reusability!
+Function and Variable Scopes
+
+Scope refers to a variable's area of influence. If a variable is defined inside of a function, then its area of influence is only within that function. That means we can use that variable name again in another function--setting values to it in one function won't effect the setting in another function. Let's try using a function to encapsulate those "if" statements in our example from the last section. In the process, we can see how scope may effect the outcome of our program.
+Revise your PHP program so it looks like this in CodeRunner:
+
+<?
+
+function mantra($the_sound) {
+
+   for ($chant = 1; $chant <= 10; $chant++) {
+       echo "$the_sound... ";
+   }  
+
+}
+
+function Mood_Chant(){
+      
+           
+   if ($my_mood == "happy") {
+         
+      mantra("OM");
+      
+   }
+   else if ($my_mood == "sad") {
+
+      mantra("okay");
+         
+   }
+   else if ($my_mood == "angry") {
+     
+      mantra("mississippi");
+               
+   }
+   else if ($my_mood == "indifferent") {
+      
+      mantra("Wake up");
+ 
+   }
+   else {
+     
+      mantra("Try harder");
+      
+   }
+      
+}
+      
+$my_mood = $_GET["my_mood"]; 
+      
+Mood_Chant();
+      
+?>
+
+Save this as mantra.php, then open up your moodinput.html file. Try altering ANY of the moods on the list. No matter what you choose, this code will always return Try Harder as the output.
+
+So why is the program returning Try Harder as a result, no matter what we select? Let's perform some diagnostic tests to find out. We'll enter some echo statements to print out variable values in different parts of our program. Then we can use the information we get to determine the path our program is taking and the steps we need to take to correct our problem. Let's try it.
+Add some echo statements into CodeRunner:
+
+<?
+function mantra($the_sound) {
+
+   for ($chant = 1; $chant <= 10; $chant++) {
+       echo "$the_sound... ";
+   }
+  
+}
+
+function Mood_Chant(){
+   
+echo "INSIDE the Mood_Chant function, your mood is ".$my_mood.".<br>";
+    
+   if ($my_mood == "happy") {
+         
+      mantra("OM");
+         
+   }
+   else if ($my_mood == "sad") {
+
+      mantra("okay");
+         
+   }
+   else if ($my_mood == "angry") {
+     
+      mantra("mississippi");
+               
+   }
+   else if ($my_mood == "indifferent") {
+      
+         mantra("Wake up");
+
+   }
+   else {
+     
+         mantra("Try harder");
+      
+   }
+      
+}           
+           
+$my_mood = $_GET["my_mood"]; 
+
+echo "OUTSIDE the Mood_Chant function, your mood is ".$my_mood.".<br>";
+
+Mood_Chant();
+      
+ ?>
+
+
+Once again, save this as mantra.php, then go back to your moodinput.html page. Select angry from the drop down list and submit it.
+
+You should get something like this:
+
+Look closely. What printed out? What didn't? The first result printed out OUTSIDE the Mood_Chant function, your mood is angry. We asked PHP to print it with the statement echo "OUTSIDE the Mood_Chant function, your mood is ".$my_mood.".";. So as expected, the variable $my_mood was defined as angry. However, the second result printed INSIDE the Mood_Chant function, your mood is . Even though we asked PHP to print echo "INSIDE the Mood_Chant function, your mood is ".$my_mood."."; , it didn't print a value for $my_mood.
+
+In the above example, you would think the value of $my_mood ("angry") would print both inside and outside of the function Mood_Chant(). But, once the function was called, the value $my_mood wasn't seen INSIDE of the Mood_Chant() function at all. This is because the variable $my_mood is completely different depending on whether it is located outside or inside of the function. Although variables may share the same name, their location determines their effect on the program. When a variable within a function is encapsulated, as if the function was its own program, this is referred to in programming as the function's scope.
+
+In the next section, we'll learn to set parameters so that scope doesn't prevent us from using functions to the fullest.
+Note	PHP isn't as strict with scope as some other languages are. Since PHP isn't strongly typed, you're not required to declare variables before you use them. Therefore, within a PHP function, a variable declared within a loop will retain its value outside of that loop. To see this concept at work, try using echo to output $chant after the for loop is finished in mantra().)
+Using Functions with Parameters and Return Values
+
+As interesting as scope can be, it doesn't help lighten your work load. What's the use of reusing your code in a function, if you have to re-define $my_mood within the function? Worse, what if you want to have different values for $my_mood anytime you use the function Mood_Chant()? We could save ourselves a lot of work if we could feed our function different values and get an output each time. We already did this in the first section above using parameters.
+Sneaking In with Parameters
+Type the following into CodeRunner:
+
+<?
+
+function mantra($the_sound) {
+
+   for ($chant = 1; $chant <= 10; $chant++) {
+       echo "$the_sound... ";
+   }  
+
+}
+
+function Mood_Chant($my_mood){
+   
+echo "INSIDE the Mood_Chant function, your mood is ".$my_mood.".<br>";
+   
+   if ($my_mood == "happy") {
+         
+      mantra("OM");
+         
+   }
+   else if ($my_mood == "sad") {
+
+      mantra("okay");
+         
+   }
+   else if ($my_mood == "angry") {
+     
+      mantra("mississippi");
+               
+   }
+   else if ($my_mood == "indifferent") {
+      
+      mantra("Wake up");
+
+   }
+   else {
+     
+      mantra("Try harder");
+          
+   }
+      
+}
+                 
+$my_mood = $_GET["my_mood"]; 
+
+echo "OUTSIDE the Mood_Chant function, your mood is ".$my_mood.".<br>";
+Mood_Chant($my_mood);
+      
+ ?>
+
+Save this as mantra.php, open up moodinput.html, and select angry from the drop down list. This time, you should have gotten the results you expected.
+Look at your function again:
+
+function Mood_Chant($my_mood) {  
+
+//code that processes the value of $my_mood
+
+}
+
+.
+.
+.
+
+
+//passing the value of $my_mood UP to the Mood_Chant function above
+Mood_Chant($my_mood);  
+
+Passing a parameter essentially drills through the wall of your function's scope, making it a more useful machine.
+Whatever parameter we call to Mood_Chant(parameter); becomes the value for $my_mood. And you don't even have to use the name $my_mood, since it's a completely different variable within the function and outside the function. Try using this on your own.
+Look at your function again:
+
+function Mood_Chant($my_mood) {  
+
+//code that processes the value of $my_mood
+}
+
+.
+.
+.
+
+
+//passing the value of $my_mood up to the Mood_Chant function above
+Mood_Chant("happy");  
+
+The value of $my_mood inside of the function Mood_Chant($my_mood) is "happy". It's like setting $my_mood = "happy" INSIDE of the function.
+
+Now that we've snuck in with parameters, let's sneak out with return values.
+Sneaking out with Return Values
+
+In the examples above, we saw that we can sneak into a function using parameters. We can also sneak out using return values. The best way to understand "return" is to use it. Let's get to it.
+Type the following into CodeRunner:
+
+<?
+
+function mantra($the_sound) {
+
+   for ($chant = 1; $chant <= 10; $chant++) {
+       echo "$the_sound... ";
+   }
+  
+}
+
+function Mood_Chant($my_mood){
+
+   if ($my_mood == "happy") {
+         
+      mantra("OM");
+      $after_chant = "<br>I feel serene now.";
+           
+   }
+   else if ($my_mood == "sad") {
+
+      mantra("okay");
+      $after_chant = "<br>I feel better now.";
+
+   }
+   else if ($my_mood == "angry") {
+     
+      mantra("mississippi");
+      $after_chant = "<br>I've calmed down now.";
+             
+   }
+   else if ($my_mood == "indifferent") {
+      
+      mantra("Wake up");
+      $after_chant = "<br>I'm awake now.";
+         
+   }         
+   else {
+     
+      mantra("Try harder");
+      $after_chant = "<br>I'll try harder now.";
+           
+   }
+   
+   return $after_chant;  
+}
+               
+$my_mood = $_GET["my_mood"]; 
+
+$after_chant_mood = Mood_Chant($my_mood);
+    
+echo $after_chant_mood;
+
+?>
+
+Save this as mantra.php, open up moodinput.html, and select anything you like from the drop down list. Now you should get the chant and at the end you should have an "after-chant mood" expressed. All we did here was add some statements into the variable $after_chant and then use return $afterchant at the end of the function. When we use return, we are setting a value in place of the function.
+
+But instead of just letting a parameter sneak in, you've allowed a return value to sneak out of the function scope. Suddenly, your function is an efficient factory, taking in raw ingredients (parameters) and spitting out a refined product -- that is, it returned a value. Allowing a return value to sneak out of the function scope is used often in programming to return true or false values in functions that perform tests.
+Multiple Parameters and Default Values
+
+We practiced using parameters earlier in the lesson and now we can pass parameters to a function. Let's change our function so that the end user can set how many times we chant our mantra.
+Type the following code into your moodinput.html file in CodeRunner:
+
+      
+      <body>
+       
+      <h3>OST's Mantra generator</h3>
+      
+      <form method="GET" action="mantra.php">      
+      
+      My current mood:
+      <select name="my_mood">
+         <option value="">Please choose...</option>
+         <option value="happy">I'm happy.</option>
+         <option value="sad">I'm sad.</option>
+         <option value="angry">I'm angry.</option>
+         <option value="indifferent">I'm indifferent.</option>
+      </select>
+      
+      Pick a number:
+      <select name="my_number">
+         <option value="2">Please choose...</option>
+         <option value="10">10</option>
+         <option value="20">20</option>
+         <option value="30">30</option>
+         <option value="40">40</option>
+      </select>
+          
+      
+      <input type="submit" value="SUBMIT" />
+      
+      </form>
+      </body>
+      
+   
+
+Save this as moodinput.html again. We've added the option of selecting a number, so let's change our program to accept this information and process it.
+Type the following in your PHP file in CodeRunner:
+
+<?
+
+function mantra($the_sound,$the_number = 10) {
+
+   for ($chant = 1; $chant <= $the_number; $chant++) {
+       echo "$the_sound... ";
+   }
+  
+}
+
+function Mood_Chant($my_mood, $chant_number = 10){
+
+   if ($my_mood == "happy") {
+         
+      mantra("OM",$chant_number);
+      $after_chant = "<br>I feel serene now.";
+         
+   }
+   else if ($my_mood == "sad") {
+
+      mantra("okay",$chant_number);
+      $after_chant = "<br>I feel better now.";
+      
+   }
+   else if ($my_mood == "angry") {
+     
+      mantra("mississippi",$chant_number);
+      $after_chant = "<br>I've calmed down now.";
+               
+   }
+   else if ($my_mood == "indifferent") {
+      
+      mantra("Wake up",$chant_number);
+      $after_chant = "<br>I'm awake now.";
+         
+   }
+   else {
+     
+      mantra("Try harder",$chant_number);
+      $after_chant = "<br>I'll try harder now.";
+           
+   }
+   
+   return $after_chant;  
+}
+               
+$my_mood = $_GET["my_mood"]; 
+$chant_number = $_GET["my_number"];
+
+$after_chant_mood = Mood_Chant($my_mood, $chant_number);
+    
+echo $after_chant_mood;
+
+?>
+
+Save this as mantra.php, open it up moodinput.html, and preview.
+
+In this program we let the user select a number. Then inside of the mood_chant function we call Mantra(first parameter, second paramter) where the second parameter is the number the end user chose on the form in the first place. Notice we changed the function Mantra() to accept two parameters.
+
+By adding a default value to the parameter $the_number, you made that parameter completely optional when you call Mantra. To see this in action, try changing the program so that one of the calls to Mantra() has only one parameter being set.
+Note	You can have as many parameters and default values as you want in a function. But you have to make sure that the default-valued parameters are at the end of the parameter list. Any idea why? Experiment to find out!
+
+Be sure to SAVE your work and hand in your assignments. See you in the next lesson!
+© O'Reilly Media, Inc. - 1998-2010. All rights reserved.
+

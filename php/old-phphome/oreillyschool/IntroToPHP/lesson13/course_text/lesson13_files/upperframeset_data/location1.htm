@@ -1,0 +1,166 @@
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+
+<script>
+<!--
+
+  clientID = top.clientID;
+  brows = top.browser;
+  browser = brows;
+
+  
+
+  if (!top.directory) {
+    eval ( "top.location.href = "+top.mainpageURL+"/newindex.html" );
+  }
+  isNav4=false;
+  isIE4=false;
+
+  if (navigator.appVersion.indexOf("4.") >= 0||navigator.appVersion.indexOf("5.")||navigator.appVersion.indexOf("6.") >= 0) {
+    if (navigator.appName == "Netscape") {
+      isNav4 = true;
+      NavDocCorrection = "document.";
+    }
+    if (navigator.userAgent.indexOf("MSIE") > 0) {
+      isIE4 = true;
+    }
+  }
+
+function back() {
+  top.frames[1].frames[0].checksize();
+  currentlesson = eval(top.frames[1].frames[0].flag+".document.URL");
+
+  partA = currentlesson.substring(0, currentlesson.lastIndexOf("/"));
+  partB = currentlesson.substring(currentlesson.lastIndexOf("/"));
+
+  partC = partB.substring(partB.lastIndexOf(".")-2, partB.lastIndexOf("."));
+  partD = partC.substring(0,1);
+  partE = partC.substring(1);
+  partF = partB.substring(0, partB.lastIndexOf(".")-2);
+  partG = partB.substring(partB.lastIndexOf("."));
+
+  if (partD >= "0" && partD <= "9") {
+    IsDigit = true;
+  } else {
+    IsDigit = false;
+  }
+
+  if ((IsDigit && partC == "01") || (!IsDigit && partE == "1")) {
+    course();
+  } else {
+    if (IsDigit) {
+      if (partC <= "10") {
+        backlesson = partA + partF + "0" + (partC - 1) + partG;
+      } else {
+        backlesson = partA + partF + (partC - 1) + partG;
+      }
+    } else {
+      backlesson = partA + partF + partD + (partE - 1) + partG;
+    }
+  }
+arent = backlesson.indexOf("lesson");
+  if (backlesson) {
+    eval(top.frames[1].frames[0].flag+".document.location = backlesson;");
+  }
+}
+
+function main(){
+  top.frames[1].frames[0].checksize();
+  top.frames[1].frames[0].flag;
+  if (top.clientID == 107) {
+    eval(flag + ".location = '/devry/opening.php3?clientID=" + clientID + "&browser=" + browser + "';");
+    top.frames[0].frames[0].location = '/devry/uppermenu.php3?clientID=' + clientID + '&browser=' + browser;
+  } else {
+    eval(flag + ".location = '/opening.php3?clientID=" + clientID + "&browser=" + browser + "';");
+    top.frames[0].frames[0].location = '/uppermenu.php3?clientID=' + clientID + '&browser=' + browser;
+  }
+}
+
+function next(){
+  top.frames[1].frames[0].checksize();
+  flag=top.frames[1].frames[0].flag;
+  nextone = eval(flag + ".nextone");
+if(nextone){
+  eval(flag + ".location ='" + nextone + "';");
+ }
+}
+
+function course(){
+  top.frames[1].frames[0].checksize();
+  flag=top.frames[1].frames[0].flag;
+  eval(flag + ".location = 'http://coderunner.oreillyschool.com/lessons.php?tem=1'");
+}
+
+function forum(){
+  top.frames[1].frames[0].checksize();
+  flag=top.frames[1].frames[0].flag;
+  where= eval(flag + ".location");
+  is = where.pathname;
+  isindex = is.lastIndexOf("/");
+  ispathbefore = is.substring(0,isindex);
+  ispathindex = ispathbefore.lastIndexOf("/");
+  lastindex = ispathbefore.length;
+  ispath = ispathbefore.substring(ispathindex + 1,lastindex);
+
+  if (ispath == "cgitest") {
+    ispath = eval(flag + ".document.flagform.CLASS.value");
+  }
+  if (ispath == "perl") {
+    ispath = "cgiperl";
+  }
+  eval(flag + ".location = '/newsgroups/news/newsproxy.php3?TYPE=certificate&HANDLE=" + ispath + "&chframe=2'");
+}
+
+function mystuff(){
+  top.frames[1].frames[0].checksize();
+  flag=top.frames[1].frames[0].flag;
+  if (top.clientID == 107) {
+    eval(flag + ".location = '/devry/cgitest/filesv4.cgi?FLAG=1'");
+  } else {
+    eval(flag + ".location = 'http://coderunner.oreillyschool.com/files.php?FLAG=1&clientID=' + clientID + '&browser=' + browser;");
+  }
+}
+
+val=null;
+
+function chat(){
+  top.frames[1].frames[0].checksize();
+  flag=top.frames[1].frames[0].flag;
+  where= eval(flag + ".location");
+  is = where.pathname;
+  isindex = is.lastIndexOf("/");
+  ispathbefore = is.substring(0,isindex);
+  ispathindex = ispathbefore.lastIndexOf("/");
+  lastindex = ispathbefore.length;
+  ispath = ispathbefore.substring(ispathindex + 1,lastindex);
+  eval("winda" + ispath + " = window.open('/certificate/chat/chat.pl?whichchat=" + ispath + "','winda','directories=no,toolbar=no,menubar=no,location=no,status=yes,width=630,height=450');");
+  eval("winda" + ispath + ".focus();");
+}
+
+
+
+function index(){
+  top.frames[1].frames[0].checksize();
+  flag = top.frames[1].frames[0].flag;
+  where= eval(flag + ".location");
+  is = where.pathname;
+  isindex = is.lastIndexOf("/");
+  ispath = is.substring(0,isindex);
+  eval(flag + ".location = 'http://coderunner.oreillyschool.com/"+ispath+"/index.php'"); 
+}
+
+flag = "top.frames[0].frames[1].frames[0]";
+
+//-->
+</script>
+</head><body margin="0" topmargin="0" leftmargin="0" marginheight="0" marginwidth="0" bgcolor="#e9e6d4">
+
+<div id="backbtn" style="position: absolute; left: 12px; top: 0pt; z-index: 3;"><a href="javascript:back();"><img src="location1_data/back.gif" border="0" height="23" width="60"></a></div>
+<div id="backbtn" style="position: absolute; left: 72px; top: 0pt; z-index: 3;"><a href="javascript:course();"><img src="location1_data/course.gif" border="0" height="23" width="106"></a></div>
+<div id="backbtn" style="position: absolute; left: 177px; top: 0pt; z-index: 3;"><a href="javascript:mystuff();"><img src="location1_data/mystuff.gif" border="0" height="23" width="83"></a></div>
+<div id="backbtn" style="position: absolute; left: 259px; top: 0pt; z-index: 3;"><a href="javascript:main();"><img src="location1_data/main.gif" border="0" height="23" width="60"></a></div>
+<div id="backbtn" style="position: absolute; left: 319px; top: 0pt; z-index: 3;"><a href="javascript:next();"><img src="location1_data/next.gif" border="0" height="23" width="60"></a></div>
+
+<div id="line" style="position: absolute; left: 0pt; top: 20px; z-index: 4;"><img src="location1_data/blackdot.htm" height="5" width="1600"></div>
+
+</body></html>

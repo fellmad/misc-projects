@@ -1,0 +1,410 @@
+Array
+(
+    [0] => struct Include {
+ <anyXML> any;
+ anyURI href;
+}
+    [1] => string anonymous1
+    [2] => struct base64Binary {
+ base64Binary _;
+ anonymous1 contentType;
+}
+    [3] => struct hexBinary {
+ hexBinary _;
+ anonymous1 contentType;
+}
+    [4] => struct Track {
+ string stringData;
+ base64Binary base64Data;
+ unsignedInt number;
+}
+    [5] => struct MagStripe {
+ Track track;
+}
+    [6] => struct Status {
+ string currentValue;
+ string historyValue;
+ string description;
+ string name;
+}
+    [7] => struct Sensors {
+ Status status;
+}
+    [8] => QName ValueType
+    [9] => QName Category
+    [10] => struct Attributes {
+ string range;
+ ValueType valueType;
+ Category category;
+ string units;
+ string description;
+ boolean writable;
+ boolean authorized;
+ string defVal;
+ string accessLevel;
+}
+    [11] => struct Authorization {
+ string code;
+}
+    [12] => struct Element {
+ string value;
+ Attributes attributes;
+ Authorization authorization;
+ string name;
+}
+    [13] => struct Subsystem {
+ Element element;
+ string name;
+}
+    [14] => struct Module {
+ Subsystem subsystem;
+ string name;
+}
+    [15] => struct Source {
+ string serialNumber;
+ string settingsGroup;
+}
+    [16] => struct Settings {
+ Module module;
+ Source source;
+}
+    [17] => string ConditionSeverity
+    [18] => string StatusTrigger
+    [19] => string PrinterMode
+    [20] => string JobType
+    [21] => string ParameterValueType
+    [22] => string PrinterState
+    [23] => string JobState
+    [24] => string ActionState
+    [25] => string DataState
+    [26] => string ConditionState
+    [27] => struct Attachment {
+ Include Include;
+ base64Binary base64;
+ anonymous1 contentType;
+}
+    [28] => struct Counter {
+ string name;
+ unsignedInt value;
+ <anyXML> any;
+}
+    [29] => struct Parameter {
+ string name;
+ string value;
+ <anyXML> any;
+}
+    [30] => struct Option {
+ string name;
+ <anyXML> any;
+}
+    [31] => struct Serialization {
+ string name;
+ string value;
+ <anyXML> any;
+}
+    [32] => struct Version {
+ string name;
+ string value;
+ <anyXML> any;
+}
+    [33] => struct Condition {
+ unsignedInt code;
+ ConditionSeverity severity;
+ ConditionState state;
+ string module;
+ string client;
+ unsignedInt jobId;
+ unsignedInt actionId;
+ unsignedInt dataId;
+ unsignedInt startMarker;
+ unsignedInt endMarker;
+ boolean primary;
+ <anyXML> any;
+}
+    [34] => struct SupplyStatus {
+ string actionSequence;
+ boolean installed;
+ boolean supported;
+ unsignedInt supplyCode;
+ unsignedInt productCode;
+ unsignedInt specialCode;
+ unsignedInt regionCode;
+ unsignedInt mfgCode;
+ string module;
+ unsignedInt percentRemain;
+ unsignedInt percentReady;
+ unsignedInt maxLength;
+ unsignedInt partNumber;
+ string lotCode;
+ string serialNumber;
+ <anyXML> any;
+}
+    [35] => struct DataStatus {
+ Parameter parameter;
+ unsignedInt id;
+ DataState state;
+ int queuePosition;
+ string type;
+ <anyXML> any;
+}
+    [36] => struct ActionStatus {
+ Parameter parameter;
+ DataStatus requestData;
+ DataStatus respondData;
+ unsignedInt id;
+ string type;
+ string module;
+ int queuePosition;
+ ActionState state;
+ <anyXML> any;
+}
+    [37] => struct JobStatus {
+ ActionStatus action;
+ string client;
+ unsignedInt id;
+ JobState state;
+ JobType type;
+ int queuePosition;
+ string settingsGroup;
+ unsignedInt settingsHash;
+ unsignedInt restartCount;
+ boolean takingActions;
+ <anyXML> any;
+}
+    [38] => struct PrinterStatus {
+ Counter counter;
+ Condition condition;
+ SupplyStatus supply;
+ JobStatus job;
+ PrinterMode mode;
+ PrinterState state;
+ unsignedInt secondsOn;
+ unsignedInt optionsHash;
+ <anyXML> any;
+}
+    [39] => struct ParameterInfo {
+ string valueList;
+ ParameterValueType valueType;
+ string valueDefault;
+ string name;
+ <anyXML> any;
+}
+    [40] => struct DataInfo {
+ ParameterInfo parameter;
+ string name;
+ <anyXML> any;
+}
+    [41] => struct ActionInfo {
+ ParameterInfo parameter;
+ DataInfo requestData;
+ DataInfo respondData;
+ string name;
+ <anyXML> any;
+}
+    [42] => struct StartJobInput {
+ string client;
+ unsignedInt jobId;
+ string settingsGroup;
+ boolean exceptionJob;
+ <anyXML> any;
+}
+    [43] => struct StartJobOutput {
+ boolean success;
+ unsignedInt millisecondsToWait;
+ unsignedInt optionsHash;
+ unsignedInt settingsHash;
+ <anyXML> any;
+}
+    [44] => struct EndJobInput {
+ string client;
+ unsignedInt jobId;
+ <anyXML> any;
+}
+    [45] => struct EndJobOutput {
+ boolean success;
+ boolean checkStatus;
+ <anyXML> any;
+}
+    [46] => struct CancelJobInput {
+ string client;
+ unsignedInt jobId;
+ <anyXML> any;
+}
+    [47] => struct CancelJobOutput {
+ boolean success;
+ boolean checkStatus;
+ <anyXML> any;
+}
+    [48] => struct ResumeJobInput {
+ string client;
+ unsignedInt jobId;
+ <anyXML> any;
+}
+    [49] => struct ResumeJobOutput {
+ boolean success;
+ boolean checkStatus;
+ <anyXML> any;
+}
+    [50] => struct RestartJobInput {
+ string client;
+ unsignedInt jobId;
+ <anyXML> any;
+}
+    [51] => struct RestartJobOutput {
+ boolean success;
+ boolean checkStatus;
+ <anyXML> any;
+}
+    [52] => struct SubmitActionInput {
+ Parameter parameter;
+ string client;
+ unsignedInt jobId;
+ unsignedInt actionId;
+ string type;
+ <anyXML> any;
+}
+    [53] => struct SubmitActionOutput {
+ boolean success;
+ boolean checkStatus;
+ <anyXML> any;
+}
+    [54] => struct SubmitDataInput {
+ Parameter parameter;
+ string client;
+ unsignedInt jobId;
+ unsignedInt actionId;
+ unsignedInt dataId;
+ Attachment attachment;
+ boolean moreData;
+ <anyXML> any;
+}
+    [55] => struct SubmitDataOutput {
+ boolean success;
+ boolean checkStatus;
+ <anyXML> any;
+}
+    [56] => struct RetrieveDataInput {
+ string client;
+ unsignedInt jobId;
+ unsignedInt actionId;
+ <anyXML> any;
+}
+    [57] => struct RetrieveDataOutput {
+ Parameter parameter;
+ boolean success;
+ boolean checkStatus;
+ Attachment attachment;
+ <anyXML> any;
+}
+    [58] => struct WaitForStatusInput {
+ unsignedInt maxSeconds;
+ unsignedInt minMarker;
+ ConditionSeverity minSeverity;
+ string client;
+ unsignedInt jobId;
+ boolean jobHistory;
+ <anyXML> any;
+}
+    [59] => struct WaitForStatusOutput {
+ StatusTrigger trigger;
+ unsignedInt nextMarker;
+ PrinterStatus status;
+ <anyXML> any;
+}
+    [60] => struct DiscoverPrinterInput {
+ boolean includeActions;
+ <anyXML> any;
+}
+    [61] => struct DiscoverPrinterOutput {
+ ActionInfo action;
+ Option option;
+ Serialization serialization;
+ Version version;
+ string manufacturer;
+ string model;
+ string agencyModel;
+ <anyXML> any;
+}
+    [62] => struct StartJob {
+ StartJobInput StartJobInput;
+}
+    [63] => struct StartJobResponse {
+ StartJobOutput output;
+}
+    [64] => struct EndJob {
+ EndJobInput EndJobInput;
+}
+    [65] => struct EndJobResponse {
+ EndJobOutput output;
+}
+    [66] => struct CancelJob {
+ CancelJobInput CancelJobInput;
+}
+    [67] => struct CancelJobResponse {
+ CancelJobOutput output;
+}
+    [68] => struct ResumeJob {
+ ResumeJobInput ResumeJobInput;
+}
+    [69] => struct ResumeJobResponse {
+ ResumeJobOutput output;
+}
+    [70] => struct RestartJob {
+ RestartJobInput RestartJobInput;
+}
+    [71] => struct RestartJobResponse {
+ RestartJobOutput output;
+}
+    [72] => struct SubmitAction {
+ SubmitActionInput SubmitActionInput;
+}
+    [73] => struct SubmitActionResponse {
+ SubmitActionOutput output;
+}
+    [74] => struct SubmitData {
+ SubmitDataInput SubmitDataInput;
+}
+    [75] => struct SubmitDataResponse {
+ SubmitDataOutput output;
+}
+    [76] => struct RetrieveData {
+ RetrieveDataInput RetrieveDataInput;
+}
+    [77] => struct RetrieveDataResponse {
+ RetrieveDataOutput output;
+}
+    [78] => struct WaitForStatus {
+ WaitForStatusInput WaitForStatusInput;
+}
+    [79] => struct WaitForStatusResponse {
+ WaitForStatusOutput output;
+}
+    [80] => struct DiscoverPrinter {
+ DiscoverPrinterInput DiscoverPrinterInput;
+}
+    [81] => struct DiscoverPrinterResponse {
+ DiscoverPrinterOutput output;
+}
+)
+Array
+(
+    [0] => StartJobResponse StartJob(StartJob $parameters)
+    [1] => EndJobResponse EndJob(EndJob $parameters)
+    [2] => CancelJobResponse CancelJob(CancelJob $parameters)
+    [3] => ResumeJobResponse ResumeJob(ResumeJob $parameters)
+    [4] => RestartJobResponse RestartJob(RestartJob $parameters)
+    [5] => SubmitActionResponse SubmitAction(SubmitAction $parameters)
+    [6] => SubmitDataResponse SubmitData(SubmitData $parameters)
+    [7] => RetrieveDataResponse RetrieveData(RetrieveData $parameters)
+    [8] => WaitForStatusResponse WaitForStatus(WaitForStatus $parameters)
+    [9] => DiscoverPrinterResponse DiscoverPrinter(DiscoverPrinter $parameters)
+)
+
+
+// <complexType name="DiscoverPrinterInput">
+//  <sequence>
+//      <element name="includeActions" type="xsd:boolean" minOccurs="1" maxOccurs="1" />
+//      <any processContents="lax" minOccurs="0" maxOccurs="unbounded" />
+//  </sequence>
+//  <anyAttribute processContents="lax" />
+// </complexType>

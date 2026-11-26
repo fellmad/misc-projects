@@ -1,0 +1,980 @@
+<html><head><!-- Copyright (c) 1998-2010 O'Reilly Media, Inc. Unauthorized use is strictly
+                prohibited. None of this code or content can by copied without the express written
+                permission from O'Reilly Media, Inc. --><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="location2_data/Lab.css"><script type="text/javascript" src="location2_data/Lab.js"></script><script language="javascript"> var nextone = "http://" + window.location.hostname + "/cert/introphp/introphp14.html";
+                            </script><title>Introduction to PHP
+            Lesson 13</title></head><body style="font-size: 12px;" id="body"><a name="top"></a><table><tbody><tr><td class="resize">Font Size: <a href="#top" onclick="changeSize('smaller');" class="aS" title="Keep clicking to make fonts smaller">A</a><a href="#top" onclick="changeSize('larger');" class="aL" title="Keep clicking to make fonts larger">A</a></td><td class="title" widht="90%">Cookies and Sessions<br>Introduction to PHP
+            Lesson 13</td></tr></tbody></table><hr>
+
+
+<p>
+Learning about <b>cookies</b> and <b>sessions</b> is essential for programming PHP in the 21st century.  You see, 
+web users just aren't as patient as they used to be - they want websites that are incredibly easy for them to use and 
+reuse, without having to repeat themselves over and over again.  And their attention spans are shorter as well, meaning 
+corporate websites in particular must compete by targeting the user as specifically as possible.
+</p>
+<p>
+<i>"Know Thy User"</i>, as they say.  But how?
+</p>
+
+<a name="h_01"></a><div class="heading">Using Cookies</div><div class="headingText">
+<p>
+<img src="location2_data/cookie_plate.jpg" align="LEFT">
+   <br><br>
+Mmmm, cookies.  Well, no, not <i>those</i> kinds of cookies.  Although 
+we would certainly revisit a web site for free cookies any day, 
+unfortunately, downloading chocolate-chip goodness just hasn't been 
+invented yet.  <i>Sigh...</i>
+
+</p><div style="clear: both;"></div><p></p>
+
+<p>
+Okay, so what <i>are</i> <b>browser cookies</b>?  Let's find out.  Fire up CodeRunner in <b>PHP</b> mode, 
+and <i><b>open</b></i> your files <b>contact_form.php</b> and <b>contact.php</b>.
+</p>
+
+<div class="listingBox"><div class="listingTitle">In PHP Mode, add the following to contact_form.php, in green and blue:</div><div class="listing"><pre>&lt;?php
+
+
+require($_SERVER['DOCUMENT_ROOT']."/template_top.inc"); 
+
+
+if ($_GET['error'] == "1") {
+   $error_code = 1;  //this means that there's been an error and we need to notify the customer
+}
+
+
+?&gt;
+
+&lt;h3&gt;Contact ACME Corporation&lt;/h3&gt;
+&lt;?
+if ($error_code) {
+echo "&lt;div style='color:red'&gt;Please help us with the following:&lt;/div&gt;";
+}
+?&gt;
+&lt;form method="GET" action="contact.php"&gt;
+&lt;table&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Name:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+<span class="green"><b>&lt;?
+if ($_COOKIE['name']) {
+   echo $_COOKIE['name'];
+}
+else {
+?&gt;</b></span>
+&lt;input type="text" size="25" name="name" value="&lt;? echo $_GET['name']; ?&gt;" /&gt;
+<span class="blue"><b>&lt;input type="checkbox" name="remember" /&gt; Remember me on this computer</b></span>
+&lt;?
+<span class="green"><b>}</b></span>
+if ($error_code &amp;&amp; !($_GET['name'] <span class="green"><b>|| $_COOKIE['name']</b></span>)) {
+   echo "&lt;b&gt;Please include your name.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Email:
+&lt;/td&gt;&lt;td align="left"&gt;
+<span class="green"><b>&lt;?
+if ($_COOKIE['email']) {
+   echo $_COOKIE['email'];
+}
+else {
+?&gt;</b></span>
+&lt;input type="text" size="25" name="email" value="&lt;? echo $_GET['email']; ?&gt;" /&gt;
+&lt;?
+<span class="green"><b>}</b></span>
+if ($error_code &amp;&amp; !($_GET['email'] <span class="green"><b>|| $_COOKIE['email']</b></span>)) {
+   echo "&lt;b&gt;Please include your email address.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Type of Request:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+&lt;select name="whoami"&gt;
+&lt;option value="" /&gt;Please choose...
+&lt;option value="newcustomer"&lt;? 
+if ($_GET['whoami'] == "newcustomer") {
+   echo " selected";
+} 
+?&gt; /&gt;I am interested in becoming a customer.
+&lt;option value="customer"&lt;? 
+if ($_GET['whoami'] == "customer") {
+   echo " selected";
+} 
+?&gt; /&gt;I am a customer with a general question.
+&lt;option value="support"&lt;? 
+if ($_GET['whoami'] == "support") {
+   echo " selected";
+} 
+?&gt; /&gt;I need technical help using the website.
+&lt;option value="billing"&lt;? 
+if ($_GET['whoami'] == "billing") {
+   echo " selected";
+} 
+?&gt; /&gt;I have a billing question.
+&lt;/select&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['whoami'])) {
+   echo "&lt;b&gt;Please choose a request type.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Subject:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+&lt;input type="text" size="50" max="50" name="subject" value="&lt;? echo $_GET['subject']; ?&gt;" /&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['subject'])) {
+   echo "&lt;b&gt;Please add a subject for your request.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right" valign="top"&gt;
+Message:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+&lt;textarea name="message" cols="50" rows="8"&gt;
+&lt;? echo $_GET['message']; ?&gt;
+&lt;/textarea&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['message'])) {
+   echo "&lt;b&gt;Please fill in a message for us.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan="2" align="left"&gt;
+How did you hear about us?
+&lt;ul&gt;
+&lt;input type="radio" name="found" value="wordofmouth" /&gt;Word of Mouth&lt;br/&gt;
+&lt;input type="radio" name="found" value="search" /&gt;Online Search&lt;br/&gt;
+&lt;input type="radio" name="found" value="article" /&gt;Printed publication/article&lt;br/&gt;
+&lt;input type="radio" name="found" value="website" /&gt;Online link/article&lt;br/&gt;
+&lt;input type="radio" name="found" value="other" /&gt;Other
+&lt;/ul&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan="2"&gt;
+&lt;input type="checkbox" name="update1" checked="checked" /&gt;Please email me updates about your products.&lt;br/&gt;
+&lt;input type="checkbox" name="update2" /&gt;Please email me updates about products from third-party partners.
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan="2" align="center"&gt;
+&lt;input type="submit" value="SUBMIT" /&gt;
+&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/form&gt;
+
+&lt;?
+   require($_SERVER['DOCUMENT_ROOT']."/template_bottom.inc"); 
+?&gt;
+
+</pre></div></div>
+
+<p>
+Be sure and <b><i>SAVE</i> contact_form.php</b>, then PREVIEW.
+</p>
+   
+   <p>You should see something like this:
+      <iframe src="location2_data/lesson13example1.htm" id="d25e424" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="650px" width="100%"></iframe>
+      
+   </p>
+
+
+
+
+<div class="listingBox"><div class="listingTitle">Now, switch back to contact.php and make the following changes, in green:</div><div class="listing"><pre>&lt;?php
+
+function mail_message($data_array, $template_file, $deadline_str<span class="green"><b>, $myname, $myemail</b></span>) {
+
+   #get template contents, and replace variables with data
+   $email_message = file_get_contents($template_file);
+   $email_message = str_replace("#DEADLINE#", $deadline_str, $email_message);
+   $email_message = str_replace("#WHOAMI#", $data_array['whoami'], $email_message);
+   $email_message = str_replace("#DATE#", date("F d, Y h:i a"), $email_message);
+   $email_message = str_replace("#NAME#", <span class="green"><b>$myname</b></span>, $email_message);
+   $email_message = str_replace("#EMAIL#", <span class="green"><b>$myemail</b></span>, $email_message);
+   $email_message = str_replace("#IP#", $_SERVER['REMOTE_ADDR'], $email_message);
+   $email_message = str_replace("#AGENT#", $_SERVER['HTTP_USER_AGENT'], $email_message);
+   $email_message = str_replace("#SUBJECT#", $data_array['subject'], $email_message);
+   $email_message = str_replace("#MESSAGE#", $data_array['message'], $email_message);
+   $email_message = str_replace("#FOUND#", $data_array['found'], $email_message);
+    
+   #include whether or not to contact the customer with offers in the future
+   $contact = "";
+   if (isset($data_array['update1'])) {
+      $contact = $contact." Please email updates about your products.&lt;br/&gt;";
+   }   
+   if (isset($data_array['update2'])) {
+      $contact = $contact." Please email updates about products from third-party partners.&lt;br/&gt;";
+   }
+   $email_message = str_replace("#CONTACT#", $contact, $email_message);
+  
+
+   #construct the email headers
+   $to = " ReplaceWithYourOwnEmailAddress@oreillyschool.com";  //for testing purposes, this should be YOUR email address.
+   $from = $data_array['email'];
+   $email_subject = "CONTACT #".time().": ".$data_array['subject'];
+
+   #now mail
+   mail($to, $email_subject, $email_message, "From: ".$from);
+  
+}
+
+<span class="green"><b>
+$customer_name = $_COOKIE['name'];
+if (!($customer_name)) {
+   $customer_name = $_GET['name'];
+}
+$customer_email = $_COOKIE['email'];
+if (!($customer_email)) {
+   $customer_email = $_GET['email'];
+}
+</b></span>
+
+#Remember, if you place any output before a <b>header()</b> call, you'll get an error.
+#We used the superglobal $_GET here 
+if (!(<span class="green"><b>$customer_name</b></span> &amp;&amp; <span class="green"><b>$customer_email</b></span> &amp;&amp; $_GET['whoami'] 
+      &amp;&amp; $_GET['subject'] &amp;&amp; $_GET['message'])) {
+
+   #with the header() function, no output can come before it.
+   #echo "Please make sure you've filled in all required information.";
+
+   $query_string = $_SERVER['QUERY_STRING'];
+   #add a flag called "error" to tell contact_form.php that something needs fixed
+   $url = "http://".$_SERVER['HTTP_HOST']."/contact_form.php?".$query_string."&amp;error=1";
+   header("Location: ".$url);
+   exit();  //stop the rest of the program from happening
+   
+}
+
+#we want a deadline 2 days after the message date.
+   $deadline_array = getdate();
+   $deadline_day = $deadline_array['mday'] + 2;
+
+   $deadline_stamp = mktime($deadline_array['hours'],$deadline_array['minutes'],$deadline_array['seconds'],
+       $deadline_array['mon'],$deadline_day,$deadline_array['year']);
+   $deadline_str = date("F d, Y", $deadline_stamp);
+
+<span class="green"><b>
+if (isset($_GET['remember'])) {
+   #the customer wants us to remember him/her for next time
+   ### set errcode cookie
+                /*
+                cookie expires in one year
+                365 days in a year
+                24 hours in a day
+                60 minutes in an hour
+                60 seconds in a minute
+                */
+   $mytime = time() + (365 * 24 * 60 * 60);
+   setcookie("name",$customer_name,$mytime);
+   setcookie("email",$customer_email,$mytime);
+}
+</b></span>
+
+//DOCUMENT_ROOT is the file path leading up to the template name.
+mail_message($_GET, $_SERVER['DOCUMENT_ROOT']."/email_template.txt", $deadline_str<span class="green"><b>, $customer_name, $customer_email</b></span>);
+
+include($_SERVER['DOCUMENT_ROOT']."/template_top.inc");
+
+echo "&lt;h3&gt;Thank you!&lt;/h3&gt;";
+echo "We'll get back to you by ".$deadline_str.".&lt;br/&gt;";
+echo "Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;";
+echo "CONTACT #".time().":&lt;br/&gt;";
+echo "Message Date: ".date("F d, Y h:i a")."&lt;br/&gt;";
+echo "Name: ".$name."&lt;br/&gt;";
+echo "Email: ".$email."&lt;br/&gt;";
+echo "Type of Request: ".$whoami."&lt;br/&gt;";
+echo "Subject: ".$subject."&lt;br/&gt;";
+echo "Message: ".$message."&lt;br/&gt;";
+echo "How you heard about us: ".$found."&lt;br/&gt;";
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = "update".$i;
+   echo $element_name.": ";
+   echo $$element_name;
+   echo "&lt;br/&gt;";
+}
+
+echo "You are currently working on ".$_SERVER['HTTP_USER_AGENT'];
+echo "&lt;br/&gt;The IP address of the computer you're working on is ".$_SERVER['REMOTE_ADDR'];
+
+?&gt;
+&lt;br/&gt;&lt;br/&gt;&lt;a href="download.php"&gt;&lt;b&gt;Download our PDF brochure!&lt;/b&gt;&lt;/a&gt;
+&lt;?
+
+
+include($_SERVER['DOCUMENT_ROOT']."/template_bottom.inc");
+
+
+?&gt;
+
+</pre></div></div>
+
+<p><b><i>SAVE</i> contact.php</b>, switch to <b>contact_form.php</b>, and PREVIEW.  This time, however, when you submit 
+the form, be sure to check the box that says "Remember me on this computer."
+</p>
+
+   <p>
+      <iframe src="location2_data/lesson13example2.htm" id="d25e550" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="525px" width="100%"></iframe>
+      
+      
+   </p>
+   
+   
+
+<p>
+Looks pretty much the same as before.  What's changed?  To find out, now go back to <b>contact_form.php</b> 
+and <i>RELOAD</i> the page:
+</p>
+   <p>
+      <iframe src="location2_data/lesson13example3.htm" id="d25e564" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="650px" width="100%"></iframe>
+      
+   </p>
+
+   
+
+<p>
+And there we are!  The form is indeed remembering us, and even if you exit your browser entirely and come back, your name and 
+email would still be there.  But how were we able to do it?  Using <b>cookies</b>.
+</p>
+
+<div class="observeBox"><div class="observeTitle">Take another look at the code in contact.php:</div><div class="observe"><pre>if (isset($_GET['remember'])) {
+   #the customer wants us to remember him/her for next time
+   ### set errcode cookie
+                /*
+                cookie expires in one year
+                365 days in a year
+                24 hours in a day
+                60 minutes in an hour
+                60 seconds in a minute
+                */
+   <span class="green">$mytime</span> = time() + (365 * 24 * 60 * 60);
+   <span class="red">setcookie(</span><span class="blue">"name",$customer_name,</span><span class="green">$mytime</span><span class="red">)</span>;
+   <span class="red">setcookie(</span><span class="blue">"email",$customer_email,</span><span class="green">$mytime</span><span class="red">)</span>;
+}
+</pre></div></div>
+
+<p>
+Here, we're using the built-in PHP function <span class="red">setcookie()</span> with three parameters: <span class="blue">"name"</span> 
+and <span class="blue">"email"</span> are the names we're giving the respective cookies, and <span class="blue">$customer_name</span> 
+and <span class="blue">$customer_email</span> are the values that we got from the <span class="red">$_GET</span> superglobal.  
+<span class="green">$mytime</span> is the <b>timestamp</b> at which we want the cookies to expire - since it's measured in 
+seconds, we simply took <b>time()</b> and added enough seconds to make 1 year.
+
+</p>
+
+<p>
+<b>Browser cookies</b> are simply variables that are stored within the user's browser on his/her computer.  If you look 
+in your own browser preferences, you can actually view all the cookies that are set:
+</p>
+<div class="c"><img src="location2_data/cookie_screen.jpg"></div>
+
+<div class="observeBox"><div class="observeTitle">Now take another look at the code in contact_form.php</div><div class="observe"><pre>if (<span class="red">$_COOKIE[</span><span class="blue">'name'</span><span class="red">]</span>) {
+   echo <span class="red">$_COOKIE[</span><span class="blue">'name'</span><span class="red">]</span>;
+}
+</pre></div></div>
+
+<p>
+Just like <b>$_GET</b> and <b>$_POST</b> store values set by the user, and <b>$_SERVER</b> and <b>$_ENV</b> store values 
+set by the environment, <b><span class="red">$_COOKIE</span></b> is a <b>superglobal array</b> -- but this time the values being stored 
+are set by you, the programmer. 
+</p>
+
+<p>
+Before cookies, once a user left a website, that site had no way recognizing that user when she came back.  
+Basically, the user had to start from scratch every time.  No shopping carts, personalized home pages, or pre-filled forms.  
+So as you can see, introducing cookies opened up a world of power and convenience that have made them invaluable to web 
+programming.
+</p>
+</div>
+
+<a name="h_02"></a><div class="heading">Knowing the User through Sessions</div><div class="headingText">
+
+<p>
+Of course, there are a couple of downfalls to using cookies.  One is that different browsers have different restrictions 
+on the number and size of cookies - some allow unlimited numbers but small sizes, others allow large cookies but only up 
+to 10.  
+</p>
+
+<p>
+But the main problem with cookies is privacy.  Anyone who uses the same browser that you used - unless you deleted your 
+cookies before you left - can now view your name and email in the browser cookie list.  Think if that had been even more 
+sensitive information, like usernames or financial information.  Yikes!  Let's try fixing this.
+</p>
+
+<div class="listingBox"><div class="listingTitle">In PHP Mode, add the following to contact_form.php, in green:</div><div class="listing"><pre>&lt;?php
+<span class="green"><b>
+#start the session before any output
+session_start();
+</b></span>
+
+require($_SERVER['DOCUMENT_ROOT']."/template_top.inc"); 
+
+
+if ($_GET['error'] == "1") {
+   $error_code = 1;  //this means that there's been an error and we need to notify the customer
+}
+
+?&gt;
+
+&lt;h3&gt;Contact ACME Corporation&lt;/h3&gt;
+&lt;?
+if ($error_code) {
+echo "&lt;div style='color:red'&gt;Please help us with the following:&lt;/div&gt;";
+}
+?&gt;
+&lt;form method="GET" action="contact.php"&gt;
+&lt;table&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Name:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+<span class="green"><b>&lt;?
+if ($_SESSION['name']) {
+   echo $_SESSION['name'];
+}
+else {
+?&gt;</b></span>
+&lt;input type="text" size="25" name="name" value="&lt;? echo $_GET['name']; ?&gt;" /&gt;
+&lt;input type="checkbox" name="remember" /&gt; Remember me on this computer
+&lt;?
+}
+if ($error_code &amp;&amp; !($_GET['name'] <span class="green"><b>|| $_SESSION['name']</b></span>)) {
+   echo "&lt;b&gt;Please include your name.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Email:
+&lt;/td&gt;&lt;td align="left"&gt;
+<span class="green"><b>&lt;?
+if ($_SESSION['email']) {
+   echo $_SESSION['email'];
+}
+else {
+?&gt;</b></span>
+&lt;input type="text" size="25" name="email" value="&lt;? echo $_GET['email']; ?&gt;" /&gt;
+&lt;?
+}
+if ($error_code &amp;&amp; !($_GET['email'] <span class="green"><b>|| $_SESSION['email']</b></span>)) {
+   echo "&lt;b&gt;Please include your email address.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Type of Request:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+&lt;select name="whoami"&gt;
+&lt;option value="" /&gt;Please choose...
+&lt;option value="newcustomer"&lt;? 
+if ($_GET['whoami'] == "newcustomer") {
+   echo " selected";
+} 
+?&gt; /&gt;I am interested in becoming a customer.
+&lt;option value="customer"&lt;? 
+if ($_GET['whoami'] == "customer") {
+   echo " selected";
+} 
+?&gt; /&gt;I am a customer with a general question.
+&lt;option value="support"&lt;? 
+if ($_GET['whoami'] == "support") {
+   echo " selected";
+} 
+?&gt; /&gt;I need technical help using the website.
+&lt;option value="billing"&lt;? 
+if ($_GET['whoami'] == "billing") {
+   echo " selected";
+} 
+?&gt; /&gt;I have a billing question.
+&lt;/select&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['whoami'])) {
+   echo "&lt;b&gt;Please choose a request type.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Subject:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+&lt;input type="text" size="50" max="50" name="subject" value="&lt;? echo $_GET['subject']; ?&gt;" /&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['subject'])) {
+   echo "&lt;b&gt;Please add a subject for your request.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right" valign="top"&gt;
+Message:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+&lt;textarea name="message" cols="50" rows="8"&gt;
+&lt;? echo $_GET['message']; ?&gt;
+&lt;/textarea&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['message'])) {
+   echo "&lt;b&gt;Please fill in a message for us.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan="2" align="left"&gt;
+How did you hear about us?
+&lt;ul&gt;
+&lt;input type="radio" name="found" value="wordofmouth" /&gt;Word of Mouth&lt;br/&gt;
+&lt;input type="radio" name="found" value="search" /&gt;Online Search&lt;br/&gt;
+&lt;input type="radio" name="found" value="article" /&gt;Printed publication/article&lt;br/&gt;
+&lt;input type="radio" name="found" value="website" /&gt;Online link/article&lt;br/&gt;
+&lt;input type="radio" name="found" value="other" /&gt;Other
+&lt;/ul&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan="2"&gt;
+&lt;input type="checkbox" name="update1" checked="checked" /&gt;Please email me updates about your products.&lt;br/&gt;
+&lt;input type="checkbox" name="update2" /&gt;Please email me updates about products from third-party partners.
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan="2" align="center"&gt;
+&lt;input type="submit" value="SUBMIT" /&gt;
+&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/form&gt;
+
+&lt;?
+   require($_SERVER['DOCUMENT_ROOT']."/template_bottom.inc"); 
+?&gt;
+
+</pre></div></div>
+
+<p>Be sure to <b><i>SAVE</i> contact_form.php.</b></p>
+
+<div class="listingBox"><div class="listingTitle">Now switch to contact.php and make the following changes, in green:</div><div class="listing"><pre>&lt;?php
+
+function mail_message($data_array, $template_file, $deadline_str, $myname, $myemail) {
+
+   #get template contents, and replace variables with data
+   $email_message = file_get_contents($template_file);
+   $email_message = str_replace("#DEADLINE#", $deadline_str, $email_message);
+   $email_message = str_replace("#WHOAMI#", $data_array['whoami'], $email_message);
+   $email_message = str_replace("#DATE#", date("F d, Y h:i a"), $email_message);
+   $email_message = str_replace("#NAME#", $myname, $email_message);
+   $email_message = str_replace("#EMAIL#", $myemail, $email_message);
+   $email_message = str_replace("#IP#", $_SERVER['REMOTE_ADDR'], $email_message);
+   $email_message = str_replace("#AGENT#", $_SERVER['HTTP_USER_AGENT'], $email_message);
+   $email_message = str_replace("#SUBJECT#", $data_array['subject'], $email_message);
+   $email_message = str_replace("#MESSAGE#", $data_array['message'], $email_message);
+   $email_message = str_replace("#FOUND#", $data_array['found'], $email_message);
+    
+   #include whether or not to contact the customer with offers in the future
+   $contact = "";
+   if (isset($data_array['update1'])) {
+      $contact = $contact." Please email updates about your products.&lt;br/&gt;";
+   }   
+   if (isset($data_array['update2'])) {
+      $contact = $contact." Please email updates about products from third-party partners.&lt;br/&gt;";
+   }
+   $email_message = str_replace("#CONTACT#", $contact, $email_message);
+  
+
+   #construct the email headers
+   $to = " ReplaceWithYourOwnEmailAddress@oreillyschool.com";  //for testing purposes, this should be YOUR email address.
+   $from = $data_array['email'];
+   $email_subject = "CONTACT #".time().": ".$data_array['subject'];
+
+   #now mail
+   mail($to, $email_subject, $email_message, "From: ".$from);
+  
+}
+
+<span class="green"><b>
+#start the session
+session_start();
+
+$customer_name = $_SESSION['name'];</b></span>
+if (!($customer_name)) {
+   $customer_name = $_GET['name'];
+}
+<span class="green"><b>
+$customer_email = $_SESSION['email'];</b></span>
+if (!($customer_email)) {
+   $customer_email = $_GET['email'];
+}
+
+#Remember, if you place any output before a <b>header()</b> call, you'll get an error.
+#We used the superglobal $_GET here 
+if (!($customer_name &amp;&amp; $customer_email &amp;&amp; $_GET['whoami'] 
+      &amp;&amp; $_GET['subject'] &amp;&amp; $_GET['message'])) {
+
+   #with the header() function, no output can come before it.
+   #echo "Please make sure you've filled in all required information.";
+
+   $query_string = $_SERVER['QUERY_STRING'];
+   #add a flag called "error" to tell contact_form.php that something needs fixed
+   $url = "http://".$_SERVER['HTTP_HOST']."/contact_form.php?".$query_string."&amp;error=1";
+   header("Location: ".$url);
+   exit();  //stop the rest of the program from happening
+   
+}
+
+#we want a deadline 2 days after the message date.
+   $deadline_array = getdate();
+   $deadline_day = $deadline_array['mday'] + 2;
+
+   $deadline_stamp = mktime($deadline_array['hours'],$deadline_array['minutes'],$deadline_array['seconds'],
+       $deadline_array['mon'],$deadline_day,$deadline_array['year']);
+   $deadline_str = date("F d, Y", $deadline_stamp);
+
+<span class="green"><b>
+if (isset($_GET['remember'])) {
+   #the customer wants us to remember him/her for next time
+   $_SESSION['name'] = $customer_name;
+   $_SESSION['email'] = $customer_email;
+}
+</b></span>
+
+//DOCUMENT_ROOT is the file path leading up to the template name.
+mail_message($_GET, $_SERVER['DOCUMENT_ROOT']."/email_template.txt", $deadline_str, $customer_name, $customer_email);
+
+include($_SERVER['DOCUMENT_ROOT']."/template_top.inc");
+
+echo "&lt;h3&gt;Thank you!&lt;/h3&gt;";
+echo "We'll get back to you by ".$deadline_str.".&lt;br/&gt;";
+echo "Here is a copy of your request:&lt;br/&gt;&lt;br/&gt;";
+echo "CONTACT #".time().":&lt;br/&gt;";
+echo "Message Date: ".date("F d, Y h:i a")."&lt;br/&gt;";
+echo "Name: ".$name."&lt;br/&gt;";
+echo "Email: ".$email."&lt;br/&gt;";
+echo "Type of Request: ".$whoami."&lt;br/&gt;";
+echo "Subject: ".$subject."&lt;br/&gt;";
+echo "Message: ".$message."&lt;br/&gt;";
+echo "How you heard about us: ".$found."&lt;br/&gt;";
+
+for ($i = 1; $i &lt;= 2; $i++) {
+   $element_name = "update".$i;
+   echo $element_name.": ";
+   echo $$element_name;
+   echo "&lt;br/&gt;";
+}
+
+echo "You are currently working on ".$_SERVER['HTTP_USER_AGENT'];
+echo "&lt;br/&gt;The IP address of the computer you're working on is ".$_SERVER['REMOTE_ADDR'];
+
+?&gt;
+&lt;br/&gt;&lt;br/&gt;&lt;a href="download.php"&gt;&lt;b&gt;Download our PDF brochure!&lt;/b&gt;&lt;/a&gt;
+&lt;?
+
+
+include($_SERVER['DOCUMENT_ROOT']."/template_bottom.inc");
+
+
+?&gt;
+
+</pre></div></div>
+
+<p>
+<b><i>SAVE</i> contact.php</b>, then switch to contact_form.php and PREVIEW.  
+You'll notice that you have to re-enter your name and email address again, but not for long.  
+   Be sure to click the "Remember me on this computer" checkbox when you submit the form.  What did you get?
+</p>
+
+   <p>It should look something like this:
+     <iframe src="location2_data/lesson13example4.htm" id="d25e1148" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="500px" width="100%"></iframe> 
+      
+   </p>
+   
+<p>
+Again, it looks exactly the same as always.  But, if you go back to <b>contact_form.php</b> and <i>RELOAD</i>, you'll get:
+</p>
+   
+   <p>Something like this:
+      <iframe src="location2_data/lesson13example5.htm" id="d25e1162" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="600px" width="100%"></iframe>
+      
+   </p>
+
+
+<p>
+Yes, it's exactly the same output as when you used <b>cookies</b> -- your name and email address are now magically 
+saved within the browser.
+</p>
+
+<p>
+So what's the difference?   If you check out your browser's preferences and view the cookies stored there, you won't 
+see your name and email address in there anymore.  Instead, you'll see something like this:
+</p>
+<div class="c"><img src="location2_data/php_session.jpg"></div>
+
+<div class="observeBox"><div class="observeTitle">Take another look at the code in contact.php:</div><div class="observe"><pre>#start the session
+<span class="red"><b>session_start()</b></span>;
+
+$customer_name = <span class="red">$_SESSION[</span><span class="blue">'name'</span><span class="red">]</span>;
+if (!($customer_name)) {
+   $customer_name = $_GET['name'];
+}
+
+$customer_email = <span class="red">$_SESSION[</span><span class="blue">'email'</span><span class="red">]</span>;
+if (!($customer_email)) {
+   $customer_email = $_GET['email'];
+}
+.
+.
+.
+if (isset($_GET['remember'])) {
+   #the customer wants us to remember him/her for next time
+   <span class="red">$_SESSION[</span><span class="blue">'name'</span><span class="red">]</span> = $customer_name;
+   <span class="red">$_SESSION[</span><span class="blue">'email'</span><span class="red">]</span> = $customer_email;
+}
+</pre></div></div>
+
+<p>
+Any time you want to use <b>sessions</b> in your PHP script, you must start the session first - using the PHP 
+function <b><span class="red">session_start()</span></b>.  This way, the browser knows to pull up 
+the <span class="red"><b>$_SESSION</b></span> <b>superglobal</b> using the <b>SESSION ID</b> that was set in your browser cookies.  
+Once it's been pulled up, you can not only access the values using <span class="red"><b>$_SESSION</b></span>, you can <i>set</i> the 
+values too.
+</p>
+
+<table class="noteBox fBox "><tbody><tr><td class="noteTitle">Note</td><td class="note">
+It's important to stress that <span class="red"><b>session_start()</b></span> must be called <b>before</b> any output - 
+much like <span class="red">header()</span>.
+</td></tr></tbody></table>
+
+<a name="s_01"></a><div id="s_01"><div class="subheading">Deleting Sessions</div><div class="subheadingText">
+
+<p>
+In case someone else visits our site using the same browser, we should give the user a way to end the session without 
+waiting for it to expire.
+</p>
+
+<div class="listingBox"><div class="listingTitle">In PHP Mode, add the following to contact_form.php, in green and blue:</div><div class="listing"><pre>&lt;?php
+<span class="green"><b>
+if (isset($_GET['delete_session'])) {
+   setcookie("PHPSESSID",""); //force the session to end
+}
+else {
+   #start the session before any output
+   session_start();
+}
+</b></span>
+   require($_SERVER['DOCUMENT_ROOT']."/template_top.inc"); 
+
+
+if ($_GET['error'] == "1") {
+   $error_code = 1;  //this means that there's been an error and we need to notify the customer
+}
+
+?&gt;
+
+&lt;h3&gt;Contact ACME Corporation&lt;/h3&gt;
+&lt;?
+if ($error_code) {
+   echo "&lt;div style='color:red'&gt;Please help us with the following:&lt;/div&gt;";
+}
+?&gt;
+&lt;form method="GET" action="contact.php"&gt;
+&lt;table&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Name:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+&lt;?
+if ($_SESSION['name']) {
+   echo $_SESSION['name']; 
+<span class="green"><b>?&gt;</b></span>
+<span class="blue"><b> &lt;a href="contact_form.php?delete_session=1"&gt;Not </b></span><span class="green"><b>&lt;? echo $_SESSION['name']; ?&gt;</b></span><span class="blue"><b>?&lt;/a&gt;</b></span>
+<span class="green"><b>&lt;?</b></span>
+}
+else {
+?&gt;
+&lt;input type="text" size="25" name="name" value="&lt;? echo $_GET['name']; ?&gt;" /&gt;
+&lt;input type="checkbox" name="remember" /&gt; Remember me on this computer
+&lt;?
+}
+if ($error_code &amp;&amp; !($_GET['name'] || $_SESSION['name'])) {
+   echo "&lt;b&gt;Please include your name.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Email:
+&lt;/td&gt;&lt;td align="left"&gt;
+&lt;?
+if ($_SESSION['email']) {
+   echo $_SESSION['email'];
+}
+else {
+?&gt;
+&lt;input type="text" size="25" name="email" value="&lt;? echo $_GET['email']; ?&gt;" /&gt;
+&lt;?
+}
+if ($error_code &amp;&amp; !($_GET['email'] || $_SESSION['email'])) {
+   echo "&lt;b&gt;Please include your email address.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Type of Request:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+&lt;select name="whoami"&gt;
+&lt;option value="" /&gt;Please choose...
+&lt;option value="newcustomer"&lt;? 
+if ($_GET['whoami'] == "newcustomer") {
+   echo " selected";
+} 
+?&gt; /&gt;I am interested in becoming a customer.
+&lt;option value="customer"&lt;? 
+if ($_GET['whoami'] == "customer") {
+   echo " selected";
+} 
+?&gt; /&gt;I am a customer with a general question.
+&lt;option value="support"&lt;? 
+if ($_GET['whoami'] == "support") {
+   echo " selected";
+} 
+?&gt; /&gt;I need technical help using the website.
+&lt;option value="billing"&lt;? 
+if ($_GET['whoami'] == "billing") {
+   echo " selected";
+} 
+?&gt; /&gt;I have a billing question.
+&lt;/select&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['whoami'])) {
+   echo "&lt;b&gt;Please choose a request type.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right"&gt;
+Subject:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+&lt;input type="text" size="50" max="50" name="subject" value="&lt;? echo $_GET['subject']; ?&gt;" /&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['subject'])) {
+   echo "&lt;b&gt;Please add a subject for your request.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td align="right" valign="top"&gt;
+Message:
+&lt;/td&gt;
+&lt;td align="left"&gt;
+&lt;textarea name="message" cols="50" rows="8"&gt;
+&lt;? echo $_GET['message']; ?&gt;
+&lt;/textarea&gt;
+&lt;?
+if ($error_code &amp;&amp; !($_GET['message'])) {
+   echo "&lt;b&gt;Please fill in a message for us.&lt;/b&gt;";
+}
+?&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan="2" align="left"&gt;
+How did you hear about us?
+&lt;ul&gt;
+&lt;input type="radio" name="found" value="wordofmouth" /&gt;Word of Mouth&lt;br/&gt;
+&lt;input type="radio" name="found" value="search" /&gt;Online Search&lt;br/&gt;
+&lt;input type="radio" name="found" value="article" /&gt;Printed publication/article&lt;br/&gt;
+&lt;input type="radio" name="found" value="website" /&gt;Online link/article&lt;br/&gt;
+&lt;input type="radio" name="found" value="other" /&gt;Other
+&lt;/ul&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan="2"&gt;
+&lt;input type="checkbox" name="update1" checked="checked" /&gt;Please email me updates about your products.&lt;br/&gt;
+&lt;input type="checkbox" name="update2" /&gt;Please email me updates about products from third-party partners.
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td colspan="2" align="center"&gt;
+&lt;input type="submit" value="SUBMIT" /&gt;
+&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/form&gt;
+
+&lt;?
+   require($_SERVER['DOCUMENT_ROOT']."/template_bottom.inc"); 
+?&gt;
+
+</pre></div></div>
+
+<p>
+Be sure to <b><i>SAVE</i> contact_form.php</b>, then PREVIEW.
+</p>
+
+   <p>It should look something like this:
+      
+     <iframe src="location2_data/lesson13example6.htm" id="d25e1631" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="600px" width="100%"></iframe> 
+      
+   </p>
+      
+   
+   <p>Try clicking the link to see what happens:
+      <iframe src="location2_data/lesson13example7.htm" id="d25e1636" marginheight="5px;" marginwidth="5px" scrolling="auto" frameborder="0" height="625px" width="100%"></iframe>
+      
+   </p>
+
+
+<p>
+Ending the session was pretty simple because the session was stored in a cookie called <b>PHPSESSID</b>. All we had to 
+do was set that cookie to, well, nothing (<b>""</b>).  And that's that.
+</p>
+
+</div></div>
+
+</div>
+
+<p>
+
+Congratulations!  You've now learned the PHP skills needed to make a vast range of robust, commercial applications 
+for the web.  Are you ready for those skills to be tested?  Make sure you have <b><i>SAVED</i></b> your work and 
+handed in the <b>assignments</b> for this lesson.  Then, it's time for your <b>final project</b>.  
+
+</p>
+
+<p>
+Good luck!  We know you can do it.
+</p>
+<div class="footer"><hr> © O'Reilly Media, Inc. - 1998-2010. All rights reserved. </div><script language="javascript">bodyLoaded();</script></body></html>

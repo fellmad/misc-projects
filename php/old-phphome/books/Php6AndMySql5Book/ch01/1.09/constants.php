@@ -1,0 +1,26 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+      <title>Constants</title>
+   </head>
+   <body>
+      <?php # Script 1.9 - constants.php
+
+      // Set today's date as a constant:
+      define ('TODAY', 'August 28, 2007');
+
+      // Print a message, using predefined constants and the TODAY constant:
+      echo '<p>Today is ' . TODAY . '.<br />This server is running version <b>' . PHP_VERSION . '</b> of PHP on the <b>' . PHP_OS . '</b> operating system.</p>';
+
+      $today = getdate();
+      print_r($today);
+
+      echo "<br />";
+      echo "<br />";
+
+      echo "$today[weekday], $today[month] $today[mday], $today[year]";
+
+      ?>
+   </body>
+</html>

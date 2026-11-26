@@ -1,0 +1,34 @@
+Introduction to PHP
+Lab 4, Project 2
+
+Here are your instructions:
+
+Here's a fun one. Use for loops, while loops,
+and and/or control structures to make a 10 x 15
+design of the letter "T". Here's an example
+of how we'd do something similar with a capital "O":
+
+
+&lt;?php
+#pre tags keep the asterisks more uniformly spaced
+echo "&lt;pre&gt;";
+for ($row = 0; $row &lt; 15; $row++) {
+   for ($column = 0; $column &lt;10; $column++) {
+      if (($row &lt; 2 || $row &gt;= 13) || ($column &lt; 2 || $column &gt;= 8)) {
+         echo "*";
+      }     
+      else echo " ";
+   }
+   echo "\n"; //the newline character starts the next row
+}
+echo "&lt;/pre&gt;";
+?&gt;
+
+Want to show off? Try something a bit more creative using asterisks
+or even colored <td> blocks to make an HTML design
+of some sort. Use your imagination!
+
+Copyright � 1997-2004 UserActive, Inc.
+UserActive is a registered trademark of
+UserActive, Inc.     All rights reserved.
+

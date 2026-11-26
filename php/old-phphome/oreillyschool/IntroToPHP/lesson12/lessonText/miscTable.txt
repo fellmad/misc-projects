@@ -1,0 +1,49 @@
+Learning PHP 5:
+
+Use implode() to simplify printing HTML table rows, as shown in Example
+4-21.
+
+Example 4-21. Printing HTML table rows with implode( )
+$dimsum = array('Chicken Bun','Stuffed Duck Web','Turnip Cake');
+print '<tr><td>' . implode('</td><td>',$dimsum) . '</td></tr>';
+
+Example 4-21 prints: <tr><td>Chicken Bun</td><td>Stuffed Duck
+Web</td><td>Turnip Cake</td></tr> 
+
+The implode( ) function puts its delimiter between each value, so to make a
+complete table row, you also have to print the opening tags that go before the
+first element and the closing tags that go after the last element.
+-----------------------------
+Example 1-7. Displaying information from a database
+<?php
+require 'DB.php';
+// Connect to MySQL running on localhost with username "menu"
+// and password "good2eaT", and database "dinner"
+$db = DB::connect('mysql://menu:good2eaT@localhost/dinner');
+// Define what the allowable meals are
+$meals = array('breakfast','lunch','dinner');
+// Check if submitted form parameter "meal" is one of
+// "breakfast", "lunch", or "dinner"
+if (in_array($meals, $_POST['meal'])) {
+  // If so, get all of the dishes for the specified meal
+  $q = $db->query("SELECT dish,price FROM meals WHERE meal LIKE '" .
+  $_POST['meal'] ."'");
+  // If no dishes were found in the database, say so
+  if ($q->numrows() == 0) {
+    print "No dishes available.";
+  } else {
+    // Otherwise, print out each dish and its price as a row
+    // in an HTML table
+    print '<table><tr><th>Dish</th><th>Price</th></tr>';
+    while ($row = $q->fetchRow()) {
+    print "<tr><td>$row[0]</td><td>$row[1]</td></tr>";
+  }
+print "</table>";
+}
+  } else {
+    // This message prints if the submitted parameter "meal" isn't
+    // "breakfast", "lunch", or "dinner"
+    print "Unknown meal.";
+  }
+?>
+

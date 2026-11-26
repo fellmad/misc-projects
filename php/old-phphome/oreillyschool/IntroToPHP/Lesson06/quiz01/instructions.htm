@@ -1,0 +1,297 @@
+<html>
+    <head>
+        <meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+        <meta name=Generator content="Microsoft Word 12 (filtered)">
+        <style>
+            <!--
+            /* Font Definitions */
+            @font-face
+            {font-family:"Cambria Math";
+             panose-1:2 4 5 3 5 4 6 3 2 4;}
+            @font-face
+            {font-family:Calibri;
+             panose-1:2 15 5 2 2 2 4 3 2 4;}
+            @font-face
+            {font-family:Verdana;
+             panose-1:2 11 6 4 3 5 4 4 2 4;}
+            /* Style Definitions */
+            p.MsoNormal, li.MsoNormal, div.MsoNormal
+            {margin-top:0in;
+             margin-right:0in;
+             margin-bottom:10.0pt;
+             margin-left:0in;
+             line-height:115%;
+             font-size:11.0pt;
+             font-family:"Calibri","sans-serif";}
+            a:link, span.MsoHyperlink
+            {color:blue;
+             text-decoration:underline;}
+            a:visited, span.MsoHyperlinkFollowed
+            {color:purple;
+             text-decoration:underline;}
+            p
+            {margin-right:0in;
+             margin-left:0in;
+             font-size:12.0pt;
+             font-family:"Times New Roman","serif";}
+            pre
+            {mso-style-link:"HTML Preformatted Char";
+             margin:0in;
+             margin-bottom:.0001pt;
+             font-size:10.0pt;
+             font-family:"Courier New";}
+            span.z-TopofFormChar
+            {mso-style-name:"z-Top of Form Char";
+             mso-style-link:"z-Top of Form";
+             font-family:"Arial","sans-serif";
+             display:none;}
+            span.HTMLPreformattedChar
+            {mso-style-name:"HTML Preformatted Char";
+             mso-style-link:"HTML Preformatted";
+             font-family:"Courier New";}
+            span.z-BottomofFormChar
+            {mso-style-name:"z-Bottom of Form Char";
+             mso-style-link:"z-Bottom of Form";
+             font-family:"Arial","sans-serif";
+             display:none;}
+            .MsoPapDefault
+            {margin-bottom:10.0pt;
+             line-height:115%;}
+            @page WordSection1
+            {size:8.5in 11.0in;
+             margin:.5in .5in .5in .5in;}
+            div.WordSection1
+            {page:WordSection1;}
+            -->
+        </style>
+    </head>
+
+    <body lang=EN-US link=blue vlink=purple>
+        <div class=WordSection1>
+            <p class=MsoNormal align=center style='margin-bottom:0in;margin-bottom:.0001pt;
+               text-align:center;line-height:normal'><b><span style='font-size:18.0pt;
+                       font-family:"Arial","sans-serif";color:#660000'>Introduction to PHP<br>
+                        Lab 6, Quiz 1</span></b><span style='font-size:18.0pt;font-family:"Arial","sans-serif";
+                                              color:#660000'> </span></p>
+
+            <div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0in 0in 1.0pt 0in'>
+
+                <p class=MsoNormal align=center style='margin-bottom:0in;margin-bottom:.0001pt;
+                   text-align:center;line-height:normal;border:none;padding:0in'><span
+                        style='font-size:8.0pt;font-family:"Arial","sans-serif";display:none'>Top of
+                        Form</span></p>
+
+            </div>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Times New Roman","serif"'><span
+                        style='display:none'><INPUT TYPE="hidden" NAME="ENTRYID" VALUE="3054"></span><span
+                        style='display:none'><INPUT TYPE="hidden" NAME="ANSWERS" VALUE="1"></span><span
+                        style='display:none'><INPUT TYPE="hidden" NAME="CLASS" VALUE="introphp"></span><span
+                        style='display:none'><INPUT TYPE="hidden" NAME="COURSEID" VALUE="112"></span></span></p>
+
+            <p class=MsoNormal style='line-height:normal'><b><span style='font-size:12.0pt;
+                                                                   font-family:"Arial","sans-serif";color:#660000'>Question 1:</span></b><span
+                    style='font-size:12.0pt;font-family:"Arial","sans-serif";color:#660000'> </span><span
+                    style='font-size:12.0pt;font-family:"Times New Roman","serif"'><br>
+                    <br>
+                </span><span style='font-size:12.0pt;font-family:"Arial","sans-serif";
+                             color:black'>Remember the messy Shopping Cart code from the last quiz? </span></p>
+
+            <div align=center>
+
+                <table class=MsoNormalTable border=1 cellpadding=0 style='background:white'>
+                    <tr>
+                        <td style='padding:.75pt .75pt .75pt .75pt'>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;B&gt;Checkout&lt;/B&gt;&lt;br&gt;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>Below is a
+                                    summary of the products you wish to purchase, along with totals:</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;?php</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>#tax rate is
+                                    constant</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$tax = 0.08;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_price
+                                    = 0;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_tax =
+                                    0;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_shipping
+                                    = 0;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$grand_total
+                                    = 0;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;&lt;ul&gt;&lt;?</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$product =
+                                    &quot;Candle Holder&quot;;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$price =
+                                    12.95;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$shipping =
+                                    0;  //free shipping</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                                    &quot;&lt;li&gt;&quot;.$product.&quot;: $&quot;.$price;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//tally
+                                    totals</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_price
+                                    += $price;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_tax
+                                    += $tax * $price;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_shipping
+                                    += $shipping * $price; </span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$grand_total
+                                    = ($total_price + $total_tax + $total_shipping);</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$product =
+                                    &quot;Coffee Table&quot;;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$price =
+                                    99.50;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$shipping =
+                                    0.10;  //shipping as a percentage of price</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                                    &quot;&lt;li&gt;&quot;.$product.&quot;: $&quot;.$price;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//tally
+                                    totals</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_price
+                                    += $price;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_tax
+                                    += $tax * $price;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_shipping
+                                    += $shipping * $price; </span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$grand_total
+                                    = ($total_price + $total_tax + $total_shipping);</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$product =
+                                    &quot;Lamp&quot;;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$price =
+                                    42.99;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$shipping =
+                                    0.10;  //shipping as a percentage of price</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>echo
+                                    &quot;&lt;li&gt;&quot;.$product.&quot;: $&quot;.$price;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>//tally
+                                    totals</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_price
+                                    += $price;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_tax
+                                    += $tax * $price;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$total_shipping
+                                    += $shipping * $price; </span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>$grand_total
+                                    = ($total_price + $total_tax + $total_shipping);</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&nbsp;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>?&gt;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;/ul&gt;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;hr&gt;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;br&gt;</span></p>
+                            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+                               normal'><span style='font-size:10.0pt;font-family:"Courier New"'>&lt;B&gt;Total
+                                    (including tax and shipping): $&lt;? echo number_format($grand_total, 2);
+                                    ?&gt;&lt;/B&gt;</span></p>
+                        </td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <p class=MsoNormal style='margin-bottom:0in;margin-bottom:.0001pt;line-height:
+               normal'><span style='font-size:12.0pt;font-family:"Arial","sans-serif";
+                    color:black'>In that quiz, you created functions to clean up the program. Let's
+                    go a little further with this.<br>
+                    Keep your functions, and add a two-dimensional array that acts as a product
+                    database -- it should contain the name, price, and shipping price for every
+                    product -- and use <b>list()</b> and <b>each()</b> to traverse the database.
+                    Your results should be the same as the original code. Don't forget to comment
+                    your code to explain! <span style='display:none'><INPUT TYPE="hidden" NAME="ANSWER1"></span></span></p>
+
+            <p class=MsoNormal style='line-height:normal'><span style='font-size:12.0pt;
+                                                                font-family:"Arial","sans-serif";color:black'><TEXTAREA ROWS="15" COLS="50" NAME="ANSWER1DUMMY"></TEXTAREA></span></p>
+
+            <p class=MsoNormal style='margin-bottom:12.0pt;line-height:normal'><span
+                    style='font-size:12.0pt;font-family:"Times New Roman","serif"'>&nbsp;</span></p>
+
+            <p class=MsoNormal style='margin-bottom:12.0pt;line-height:normal'><span
+                    style='font-size:12.0pt;font-family:"Times New Roman","serif"'><br>
+                    <br>
+                </span></p>
+
+            <div style='border:none;border-top:solid windowtext 1.0pt;padding:1.0pt 0in 0in 0in'>
+
+                <p class=MsoNormal align=center style='margin-bottom:0in;margin-bottom:.0001pt;
+                   text-align:center;line-height:normal;border:none;padding:0in'><span
+                        style='font-size:8.0pt;font-family:"Arial","sans-serif";display:none'>Bottom of
+                        Form</span></p>
+
+            </div>
+
+            <div class=MsoNormal align=center style='margin-bottom:0in;margin-bottom:.0001pt;
+                 text-align:center;line-height:normal'><span style='font-size:12.0pt;font-family:
+                    "Times New Roman","serif"'>
+
+                    <hr size=2 width="100%" align=center>
+
+                </span></div>
+
+            <p class=MsoNormal align=center style='margin-bottom:0in;margin-bottom:.0001pt;
+               text-align:center;line-height:normal'><i><span style='font-size:7.5pt;
+                       font-family:"Verdana","sans-serif"'>Copyright © 1997-2004 Useractive, Inc.
+                        &nbsp; &nbsp; <a href="http://www.useractive.com/">Useractive</a> is a
+                        registered trademark of Useractive, Inc. &nbsp; &nbsp; All rights reserved. </span></i></p>
+
+            <p class=MsoNormal>&nbsp;</p>
+
+        </div>
+    </body>
+</html>

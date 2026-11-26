@@ -1,0 +1,167 @@
+Font Size: AA	Multiple Control Structures and Loops
+Introduction to PHP Lesson 4
+
+Let's continue on from the last lesson. Make sure you've opened userinput.html in HTML Mode, and compare.php in PHP Mode. Ready? Let's go!
+Multiple Control Structures
+
+Last lesson we introduced the else if statement, which allows us to work with multiple conditions.
+Check out this else if statement:
+
+<? 
+      if ($total < $my_cash) {
+      echo "I'll buy both Captain Crunch and Frosted Flakes!";
+      }
+      else if ($Captain_Crunch < $my_cash ) {
+      echo "I'll buy Captain Crunch.";
+      }
+      else if ($Captain_Crunch > $my_cash && $Fruit_Loops < $my_cash ){ 
+         echo "I'll get some Fruit Loops.";
+      }
+      else {
+         echo "Forget it, I'm going home.";
+      }
+
+?>
+
+When the first if statement fails, PHP checks the else if statement before going on to else. As long as you begin with an if and end with an else, (if you have a default action), you can add any number of else if statements in the middle. This way we can check and react to a lot of conditions. Let's add some conditions to the example we worked on last lesson.
+Type the code in blue into your PHP program in CodeRunner:
+
+<?
+  
+   
+
+   $Captain_Crunch = 5;
+   $Frosted_Flakes = 4;
+   $Fruit_Loops = 3;
+   $Oatmeal = 2;
+   $my_cash = $_GET["cash_money"];
+   
+   $total = $Captain_Crunch + $Frosted_Flakes;
+   
+  
+   if ($my_cash == 10) {
+      echo "I'll buy both Captain Crunch and Frosted Flakes!";
+   }
+   else if ($my_cash == 5  ){ 
+      echo "I'll buy Captain Crunch.";
+   }
+   else if ($my_cash == 4){ 
+      echo "I'll buy Fruit Loops.";
+   }
+   else if ($my_cash == 3 ){ 
+      echo "I'll buy Frosted_Flakes.";
+   }
+   else if ($my_cash == 2){ 
+      echo "I'll buy Oatmeal.";
+   }
+   else {
+      echo "Forget it, I'm going home.";
+   }
+      
+?>
+
+SAVE this code using the filename compare.php, and open your userinput.html file in HTML mode. Try entering some numbers for the amount of money you have and preview it (the other variables are set in the program, so the input for those fields won't matter in this example).
+
+Even though the above code works just fine, the procedure could be streamlined by using a switch statement. The switch control structure is similar to the if control structure, but it's especially useful when you have one variable with many possible values. The switch control structure is a more efficient means of accomplishing the same task. It's up to you decide which control structure you like better.
+This is how we'd change our code into a switch statement:
+
+
+   switch($my_cash) {
+   case "10":
+   echo "I'll buy both Captain Crunch and Frosted Flakes.";
+   break;
+    case "5":
+    echo "I'll buy Captain Crunch.";
+      break;
+    case "4":
+      echo "I'll buy Fruit Loops.";
+      break;
+    case "3":
+      echo "I'll buy Frosted Flakes.";
+      break;
+    case "2":
+      echo "I'll buy Oatmeal.";
+      break;
+    default:
+      echo "Forget it, I'm going home.";
+   }
+
+Give it a try. Save the old file as new_file.php (don't forget to make a new HTML file as well), then replace the block of code that contains the if statements with the switch statements above. Use whichever method you prefer, it's your call.
+
+And of course we want you practice! Especially since we're going to assign this task as an objective later.
+Before we go on, experiment and find answers to these questions:
+
+    * What happens when you nest comparison operators?
+    * Would (null == 0) be TRUE or FALSE?
+    * How about (null === 0)?
+    * In an If statement, do you have to have parentheses (()) around the condition?
+    * What about brackets ({})? Hint: Try this with one action statement AND with two.
+    * Can you put the whole if control structure in one line?
+    * Do you always need to have an else statement?
+    * When nesting logical operators, do you need parentheses?
+    * What happens when you remove break; statements? 
+
+
+
+WHILE and FOR Loops
+
+A loop is a repetitive task that goes on while something is true or for some number of steps. That's why they are called "while" and "for" loops.
+
+A while loop has the following structure:
+
+while (something is true) { do some stuff };
+
+As soon as that something is false, the while loop stops.
+
+Whereas a for loop has the following structure:
+
+for (some number of steps) { do some stuff };
+Let's look at an example. Type the following into a new PHP file in CodeRunner:
+
+<?
+
+   
+   echo "Hide and go seek, I'm counting to 25:<br>";
+
+      $counts = 1;
+      while ($counts <= 25) {
+          echo $counts." Mississipi...<br>";
+          $counts++;
+      }
+
+      echo "Ready or not, here I come!<br>";
+
+   
+   
+?>
+
+In case you didn't play hide-and-seek in your childhood, this is how you'd count out loud while giving the other kids a chance to hide. Such fun!
+
+We have introduced a new form of control structure - the WHILE loop. And like with any control structure, the WHILE loop does something in response to a TRUE conditional statement. In this case, however, the loop continues to repeat the action until the conditional statement is FALSE.
+All loops have four essential parts:
+
+   1. The initial value statement, in this case $counts = 1;
+   2. The conditional statement, in this case $counts <= 25
+   3. The action statement(s), in this case echo $counts." Mississippi...<br>";
+   4. The increment statement, in this case $counts++; (Remember this unary operator?)
+
+In order for a loop to work, it has to have a starting point, an ending point, and something to do in between. What would happen if any of the four elements in our example were missing? Try messing with them, and you'll find out. (Go ahead, try. I'll wait.)
+Note	Loops follow the same scheme as any control structure, in that you can nest all kinds of conditional statements and actions within them, including more loops. This can be lots of fun -- especially for duping your buddies into thinking the computer screen is possessed by gremlins!
+
+Our counting loop example above is a really common loop--so common, in fact, that almost all programming languages have developed an alternate type of loop that can be used as a shortcut: the FOR loop.
+The FOR loop structure looks like this:
+
+      for ($counts = 1; $counts <= 25; $counts++) {
+          echo $counts." Mississippi...<br>";
+      }
+
+
+Try replacing your WHILE loop with this FOR loop, then preview the code. You should see the exact same result. In fact, the FOR loop has exactly the same four elements as the WHILE loop. The only difference is the order of the elements in the syntax. Well, that, and if you forget the increment statement in this one, PHP will yell at you. Sounds mean, but sometimes we need a little kick to keep from inadvertently causing an infinite loop. Yuck.
+
+You may think that learning both WHILE loops and FOR loops in PHP is needless and redundant, and it's true that most of the time they are interchangeable. However, as your scripts gain more complexity, you'll find that some tasks are a perfect fit for using FOR, while using WHILE is best for others.
+
+You've come really far! Now you can program the majority of what you'll need in PHP. Congratulations! You are one of the best PHP programmers in the world!
+
+...Circa 1995, that is. To create cutting-edge web software for this century, we have a ways to go. Take heart - you've accomplished a lot already. SAVE your work, and don't forget the assignments. See you in the next lesson!
+© O'Reilly Media, Inc. - 1998-2010. All rights reserved.
+

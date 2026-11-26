@@ -1,0 +1,38 @@
+<?php
+$move = 0;
+$color = "red";
+$turns = 0;
+while ($move <= 10) {
+  if ($turns > 100) {
+     #oops, infinite loop!
+     echo "Abort!";
+     break;
+  }
+  else if ($move < 4 && $turns < 2) {
+     $move += 3;
+     $color = "green";
+  }
+  else if ($move == 8 AND $color == "red") {
+     $move--;
+     $color = "yellow";
+  }
+  else if ($color == "yellow" XOR $move >= 7) {
+     $move++;
+     $color = "blue";
+  }
+  else {
+     $move += 2;
+     $color = "red";
+  }
+  $turns++;
+} 
+?>
+
+1) Which color "wins" the game? (By "winning" we mean the color that is the value of $color at the end of the loop.)
+
+
+2) How many times does this program loop? List the values of $move and $color at the end of each loop, and explain each result.
+
+3) Now cause a different color to win by changing ONLY the conditional statements. Explain what you changed and why. (HINT: hitting "Abort" doesn't count!)
+
+
