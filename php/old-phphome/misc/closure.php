@@ -1,10 +1,7 @@
 <?php
-$greet = function($name)
-{
+$greet = function ($name) {
     printf("Hello %s\r\n", $name);
 };
 
 $greet('World');
 $greet('PHP');
-?>
-

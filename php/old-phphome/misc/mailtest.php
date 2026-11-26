@@ -21,5 +21,3 @@ $subject = "Hi, how are you?";
 $message = "message from dwight. using fellmad@gmail.com as the 'from' address.";
 mail($to, $subject, $message, "From: $from");
 print "Email has been sent";
-?>
-
