@@ -51,10 +51,10 @@ $dessert_name = "Chocolate Volcano";
 $dessert_price = 8.95;
 
 $subtotal =
-        $appetizer_price +
-        $drink_price +
-        $entree_price[$entree_selection] +
-        $dessert_price;
+    $appetizer_price +
+    $drink_price +
+    $entree_price[$entree_selection] +
+    $dessert_price;
 
 $tax_amount = $subtotal * $SALES_TAX_RATE;
 $tip_amount = $subtotal * $TIP_RATE;
@@ -79,4 +79,3 @@ echo "<br/>";
 echo "grand total: " . $grand_total . "<br/>";
 
 print('</body>');
-?>

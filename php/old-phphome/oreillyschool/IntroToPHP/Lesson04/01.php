@@ -13,14 +13,13 @@
 if (null == 0) {
     print('null == 0');
 } else {
-    print ('null not == 0');
+    print('null not == 0');
 }
 
 print("<br />");
 
 if (null === 0) {
-    print ('null === 0');
+    print('null === 0');
 } else {
-    print ('null not === 0');
+    print('null not === 0');
 }
-?>
