@@ -5,7 +5,7 @@ $directory = 'e:\bitbucket_git_repos\personal-projects\php\random_mp3s';
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory));
 
 $it->rewind();
-while($it->valid()) {
+while ($it->valid()) {
     if (!$it->isDot()) {
         echo 'SubPathName: ' . $it->getSubPathName() . "\n";
         echo 'SubPath:     ' . $it->getSubPath() . "\n";

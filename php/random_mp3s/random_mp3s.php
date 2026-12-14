@@ -1,7 +1,9 @@
 <?php
-
+// sample commandline:
 // https://code.tutsplus.com/tutorials/get-command-line-arguments-with-php-argv-or-getopt--cms-39201
-
+// 
+// php random_mp3s.php -n100 -sd:\cd_music_sheet_music_bu\jazz -dd:\temp
+//
 $shortopts  = "";
 $shortopts .= "n:";     // nukmber of mp3's to collect
 $shortopts .= "s:";     // startfolder
