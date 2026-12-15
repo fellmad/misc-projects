@@ -6,10 +6,13 @@ package main
 import (
 	"fmt"
 	"math/rand"
-	"time"
 )
 
 func main() {
-	rand.Seed(time.Now().UnixNano())
+	// rand.Seed(time.Now().UnixNano())
 	fmt.Println("My favorite number is", rand.Intn(130))
+
+	for range 20 {
+		fmt.Println("rand int in 0, 130:", rand.Intn(130))
+	}
 }
